@@ -105,6 +105,22 @@ CREATE TABLE IF NOT EXISTS prospective_opens (
     FOREIGN KEY (campaign_id) REFERENCES campaigns(campaign_id),
     FOREIGN KEY (config_hash) REFERENCES configs(config_hash)
 );
+
+-- Checkpoints del generador adaptativo para reanudación exacta
+CREATE TABLE IF NOT EXISTS generation_checkpoints (
+    checkpoint_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    campaign_id TEXT NOT NULL,
+    generation INTEGER NOT NULL,  -- número de generación completada
+    seed INTEGER NOT NULL,  -- semilla usada en esta generación
+    rng_state_json TEXT NOT NULL,  -- estado del generador RNG para reproducibilidad
+    proposals_json TEXT NOT NULL,  -- propuestas generadas (serializadas)
+    metrics_json TEXT NOT NULL,  -- métricas agregadas al momento del checkpoint
+    created_at REAL NOT NULL,
+    UNIQUE(campaign_id, generation),
+    FOREIGN KEY (campaign_id) REFERENCES campaigns(campaign_id)
+);
+
+CREATE INDEX IF NOT EXISTS idx_checkpoints_campaign ON generation_checkpoints(campaign_id, generation DESC);
 """
 
 
@@ -179,6 +195,34 @@ class Evaluation:
             result_json=row["result_json"],
             error_message=row["error_message"],
             eval_id=row["eval_id"],
+        )
+
+
+@dataclass
+class GenerationCheckpoint:
+    """Checkpoint del estado del generador adaptativo."""
+    
+    campaign_id: str
+    generation: int
+    seed: int
+    rng_state_json: str  # Estado serializado del RNG (JSON)
+    proposals_json: str  # Propuestas generadas en esta generación (JSON)
+    metrics_json: str  # Métricas agregadas al momento del checkpoint (JSON)
+    created_at: float = 0.0
+    checkpoint_id: int | None = None
+    
+    @classmethod
+    def from_row(cls, row):
+        """Crea un GenerationCheckpoint desde una fila de SQLite."""
+        return cls(
+            campaign_id=row["campaign_id"],
+            generation=row["generation"],
+            seed=row["seed"],
+            rng_state_json=row["rng_state_json"],
+            proposals_json=row["proposals_json"],
+            metrics_json=row["metrics_json"],
+            created_at=row["created_at"],
+            checkpoint_id=row["checkpoint_id"],
         )
 
 
@@ -434,6 +478,94 @@ class ExperimentStore:
             "SELECT * FROM prospective_opens WHERE campaign_id = ?", (campaign_id,)
         ).fetchall()
         return [dict(row) for row in rows]
+
+    # ── Checkpoints del generador adaptativo ────────────────
+
+    def save_checkpoint(self, checkpoint: GenerationCheckpoint) -> int:
+        """Guarda un checkpoint del estado del generador.
+        
+        Args:
+            checkpoint: Checkpoint a guardar
+            
+        Returns:
+            ID del checkpoint insertado
+        """
+        conn = self._get_conn()
+        cursor = conn.execute(
+            """INSERT OR REPLACE INTO generation_checkpoints 
+               (campaign_id, generation, seed, rng_state_json, proposals_json, 
+                metrics_json, created_at)
+               VALUES (?, ?, ?, ?, ?, ?, ?)""",
+            (checkpoint.campaign_id, checkpoint.generation, checkpoint.seed,
+             checkpoint.rng_state_json, checkpoint.proposals_json,
+             checkpoint.metrics_json, checkpoint.created_at or time.time())
+        )
+        conn.commit()
+        return cursor.lastrowid
+
+    def load_checkpoint(self, campaign_id: str, generation: int) -> GenerationCheckpoint | None:
+        """Carga un checkpoint específico de una generación.
+        
+        Args:
+            campaign_id: ID de la campaña
+            generation: Número de generación
+            
+        Returns:
+            Checkpoint o None si no existe
+        """
+        conn = self._get_conn()
+        row = conn.execute(
+            """SELECT * FROM generation_checkpoints 
+               WHERE campaign_id = ? AND generation = ?""",
+            (campaign_id, generation)
+        ).fetchone()
+        
+        if row is None:
+            return None
+        
+        return GenerationCheckpoint.from_row(row)
+
+    def get_latest_checkpoint(self, campaign_id: str) -> GenerationCheckpoint | None:
+        """Obtiene el último checkpoint disponible de una campaña.
+        
+        Args:
+            campaign_id: ID de la campaña
+            
+        Returns:
+            Checkpoint más reciente o None si no hay checkpoints
+        """
+        conn = self._get_conn()
+        row = conn.execute(
+            """SELECT * FROM generation_checkpoints 
+               WHERE campaign_id = ? 
+               ORDER BY generation DESC 
+               LIMIT 1""",
+            (campaign_id,)
+        ).fetchone()
+        
+        if row is None:
+            return None
+        
+        return GenerationCheckpoint.from_row(row)
+
+    def get_all_checkpoints(self, campaign_id: str) -> list[GenerationCheckpoint]:
+        """Obtiene todos los checkpoints de una campaña ordenados por generación.
+        
+        Args:
+            campaign_id: ID de la campaña
+            
+        Returns:
+            Lista de checkpoints ordenados ascendente por generation
+        """
+        conn = self._get_conn()
+        rows = conn.execute(
+            """SELECT * FROM generation_checkpoints 
+               WHERE campaign_id = ? 
+               ORDER BY generation ASC""",
+            (campaign_id,)
+        ).fetchall()
+        
+        return [GenerationCheckpoint.from_row(row) for row in rows]
 
     # ── Utilidades ──────────────────────────────────────────
 

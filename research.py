@@ -620,8 +620,22 @@ def main():
             # Inicializar generador adaptativo
             generator = AdaptiveGenerator(store, seed=42)
             
+            # Verificar si hay checkpoint para reanudar
+            last_checkpoint_gen = generator.get_last_generation_with_checkpoint(campaign_id)
+            if last_checkpoint_gen is not None:
+                print(f"📂 Checkpoint encontrado en generación {last_checkpoint_gen + 1}")
+                print(f"   Reanudando desde la generación {last_checkpoint_gen + 2}")
+                
+                # Restaurar estado del RNG para reproducibilidad exacta
+                if generator.restore_rng_state(campaign_id, last_checkpoint_gen):
+                    print(f"   ✅ Estado del RNG restaurado correctamente")
+                
+                generation = last_checkpoint_gen + 1
+            else:
+                print("🆕 Iniciando nueva búsqueda desde generación 1")
+                generation = 0
+            
             start_time = time.time()
-            generation = 0
             
             try:
                 while generation < max_generations:
@@ -720,6 +734,30 @@ def main():
                         except Exception as e:
                             print(f"   ❌ Error: {e}")
                             continue
+                    
+                    # Guardar checkpoint cada 3 generaciones (después de completar la generación)
+                    if (generation + 1) % 3 == 0:
+                        print(f"\n💾 Guardando checkpoint después de la generación {generation + 1}...")
+                        
+                        # Recopilar métricas agregadas para el checkpoint
+                        stats = store.get_stats(campaign_id)
+                        metrics_snapshot = {
+                            'total_evaluations': stats['total_evaluations'],
+                            'completed': stats['completed'],
+                            'failed': stats['failed'],
+                            'pending': stats['pending'],
+                            'unique_configs': stats['unique_configs'],
+                            'evals_done_in_generation': evaluated_count,
+                        }
+                        
+                        generator.save_generation_state(
+                            campaign_id=campaign_id,
+                            generation=generation,
+                            proposals=proposals,
+                            metrics=metrics_snapshot
+                        )
+                        
+                        print(f"   ✅ Checkpoint guardado (generación {generation + 1})")
                     
                     print(f"\n📊 Generación {generation + 1} completada:")
                     print(f"   Evaluaciones en esta generación: {evaluated_count}")

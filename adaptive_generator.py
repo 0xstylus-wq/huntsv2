@@ -565,16 +565,49 @@ class AdaptiveGenerator:
         
         return valid_proposals
     
-    def save_generation_state(self, state: GenerationState) -> None:
+    def save_generation_state(self, campaign_id: str, generation: int, 
+                              proposals: list[Proposal], metrics: dict) -> None:
         """Guarda el estado de una generación para reanudación.
         
         Args:
             state: Estado de la generación a guardar
         """
-        # TODO: Implementar persistencia del estado en SQLite
-        # Por ahora, el estado se puede reconstruir desde las evaluaciones completadas
-        pass
-    
+        # Serializar propuestas (excluir campos no JSON-serializables si los hay)
+        proposals_data = []
+        for proposal in proposals:
+            prop_dict = {
+                'proposal_id': proposal.proposal_id,
+                'campaign_id': proposal.campaign_id,
+                'generation': proposal.generation,
+                'parent_config_hash': proposal.parent_config_hash,
+                'child_spec': proposal.child_spec,
+                'hypothesis': proposal.hypothesis,
+                'refutation_criterion': proposal.refutation_criterion,
+                'modification_type': proposal.modification_type,
+                'single_change': proposal.single_change,
+                'prior_evidence': proposal.prior_evidence,
+                'created_at': proposal.created_at,
+                'seed': proposal.seed,
+            }
+            proposals_data.append(prop_dict)
+        
+        # Capturar estado del RNG para reproducibilidad exacta
+        rng_state = self.rng.bit_generator.state
+        
+        from experiment_store import GenerationCheckpoint
+        
+        checkpoint = GenerationCheckpoint(
+            campaign_id=campaign_id,
+            generation=generation,
+            seed=self.seed + generation,  # Semilla usada en esta generación
+            rng_state_json=json.dumps(rng_state),
+            proposals_json=json.dumps(proposals_data),
+            metrics_json=json.dumps(metrics),
+            created_at=time.time()
+        )
+        
+        self.store.save_checkpoint(checkpoint)
+
     def load_generation_state(self, campaign_id: str, generation: int) -> GenerationState | None:
         """Carga el estado de una generación previa.
         
@@ -585,8 +618,74 @@ class AdaptiveGenerator:
         Returns:
             Estado de la generación o None si no existe
         """
-        # TODO: Implementar carga del estado desde SQLite
-        return None
+        from experiment_store import GenerationCheckpoint
+        
+        checkpoint = self.store.load_checkpoint(campaign_id, generation)
+        if checkpoint is None:
+            return None
+        
+        # Deserializar propuestas
+        proposals_data = json.loads(checkpoint.proposals_json)
+        
+        # Reconstruir métricas
+        metrics = json.loads(checkpoint.metrics_json)
+        
+        # Extraer información relevante para el estado
+        promising_families = []  # Se puede extraer de las métricas si es necesario
+        selected_parents = [p['parent_config_hash'] for p in proposals_data if p.get('parent_config_hash')]
+        proposal_ids = [p['proposal_id'] for p in proposals_data]
+        
+        state = GenerationState(
+            generation=generation,
+            campaign_id=campaign_id,
+            seed=checkpoint.seed,
+            previous_stats={},  # Se puede reconstruir desde metrics si es necesario
+            promising_families=promising_families,
+            selected_parents=list(set(selected_parents)),
+            proposal_ids=proposal_ids,
+            created_at=checkpoint.created_at
+        )
+        
+        return state
+    
+    def restore_rng_state(self, campaign_id: str, generation: int) -> bool:
+        """Restaura el estado del RNG desde un checkpoint para reproducibilidad.
+        
+        Args:
+            campaign_id: ID de la campaña
+            generation: Número de generación
+            
+        Returns:
+            True si se restauró correctamente, False si no había checkpoint
+        """
+        from experiment_store import GenerationCheckpoint
+        
+        checkpoint = self.store.load_checkpoint(campaign_id, generation)
+        if checkpoint is None:
+            return False
+        
+        # Restaurar estado del RNG
+        rng_state = json.loads(checkpoint.rng_state_json)
+        self.rng.bit_generator.state = rng_state
+        
+        return True
+    
+    def get_last_generation_with_checkpoint(self, campaign_id: str) -> int | None:
+        """Obtiene el número de la última generación con checkpoint disponible.
+        
+        Args:
+            campaign_id: ID de la campaña
+            
+        Returns:
+            Número de generación o None si no hay checkpoints
+        """
+        from experiment_store import GenerationCheckpoint
+        
+        latest = self.store.get_latest_checkpoint(campaign_id)
+        if latest is None:
+            return None
+        
+        return latest.generation
 
 
 # ─────────────────────────────────────────────
