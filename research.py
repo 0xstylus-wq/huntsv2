@@ -617,6 +617,22 @@ def main():
             print(f"Límite de tiempo: {time_limit_hours} horas")
             print()
             
+            # Verificar si la campaña ya está agotada
+            if store.is_exhausted(campaign_id):
+                print("⚠️  CAMPAÑA AGOTADA - El espacio de búsqueda se ha exhausto")
+                print("   No se generarán más propuestas ni evaluaciones.")
+                return
+
+            # ── Puerta de entrada: no gastar nada si ya está agotada ──
+            exhaustion = store.get_exhaustion_info(campaign_id)
+            if exhaustion["exhausted"]:
+                print("🛑 Espacio de búsqueda AGOTADO (estado persistido en SQLite)")
+                print(f"   Detectado: {time.strftime('%Y-%m-%d %H:%M:%S', time.localtime(exhaustion['exhausted_at']))}")
+                if exhaustion["reason"]:
+                    print(f"   Motivo: {exhaustion['reason']}")
+                print("   No se ejecutará ninguna evaluación.")
+                return
+
             # Inicializar generador adaptativo
             generator = AdaptiveGenerator(store, seed=42)
             
@@ -636,7 +652,8 @@ def main():
                 generation = 0
             
             start_time = time.time()
-            
+            exhausted = False
+
             try:
                 while generation < max_generations:
                     # Verificar límite de tiempo
@@ -651,6 +668,14 @@ def main():
                     
                     if evals_done >= max_evals:
                         print(f"\n💰 Presupuesto de evaluaciones alcanzado ({max_evals})")
+                        break
+
+                    # Verificar agotamiento del espacio antes de cada generación.
+                    # El generador lo persiste en SQLite, así que basta leerlo aquí.
+                    if store.is_exhausted(campaign_id):
+                        info = store.get_exhaustion_info(campaign_id)
+                        print(f"\n🛑 Espacio de búsqueda agotado: {info['reason']}")
+                        exhausted = True
                         break
                     
                     print(f"\n{'='*72}")
@@ -667,8 +692,17 @@ def main():
                     proposals = generator.propose_batch(campaign_id, generation, batch_size)
                     
                     if not proposals:
-                        print("⚠️  No se pudieron generar propuestas válidas")
-                        print("   El espacio de búsqueda puede estar agotado")
+                        # propose_batch ya marcó la campaña como agotada si el caso es ese.
+                        info = store.get_exhaustion_info(campaign_id)
+                        exhausted = info["exhausted"]
+
+                        if exhausted:
+                            print(f"\n🛑 Espacio de búsqueda AGOTADO")
+                            print(f"   Motivo: {info['reason']}")
+                            print("   Se deja de gastar evaluaciones y se sale limpiamente.")
+                        else:
+                            print("\n⚠️  No se pudieron generar propuestas válidas en este lote")
+                            print("   La campaña sigue activa; no se marca como agotada.")
                         break
                     
                     print(f"✅ Se generaron {len(proposals)} propuestas válidas")
@@ -712,7 +746,7 @@ def main():
                                 )
                                 store.save_config(new_config)
                             
-                            # Guardar evaluación
+                            # Guardar evaluación (con su resultado en la misma fila)
                             from experiment_store import Evaluation as EvalClass
                             eval_ = EvalClass(
                                 campaign_id=campaign_id,
@@ -724,7 +758,23 @@ def main():
                                 result_json=json.dumps(result)
                             )
                             store.create_evaluation(eval_)
-                            
+
+                            conn = store._get_conn()
+                            row = conn.execute(
+                                "SELECT eval_id FROM evaluations WHERE campaign_id = ? "
+                                "AND config_hash = ? AND window_id = ? AND protocol_hash = ? "
+                                "AND seed = ?",
+                                (campaign_id, config_hash, "window_all",
+                                 compute_protocol_hash(PROTOCOL), proposal.seed)
+                            ).fetchone()
+
+                            if row is None:
+                                raise ValueError("No se pudo registrar la evaluación")
+
+                            # create_evaluation hace INSERT OR IGNORE sin result_json;
+                            # si la combinación ya existía hay que escribir el resultado.
+                            store.mark_evaluation_completed(row["eval_id"], json.dumps(result))
+
                             evaluated_count += 1
                             evals_done += 1
                             
@@ -765,8 +815,11 @@ def main():
                     
                     generation += 1
                 
-                # Marcar campaña como completada si se agotó el presupuesto o las generaciones
-                if generation >= max_generations or evals_done >= max_evals:
+                # Marcar campaña como completada si se agotó el presupuesto o las generaciones.
+                # Si el espacio de búsqueda está agotado, ese estado prevalece sobre 'completed'.
+                if exhausted or store.is_exhausted(campaign_id):
+                    print("\n🛑 Campaña cerrada por AGOTAMIENTO del espacio de búsqueda")
+                elif generation >= max_generations or evals_done >= max_evals:
                     store.update_campaign_status(campaign_id, "completed")
                     print(f"\n✅ Campaña completada exitosamente")
                 else:
@@ -787,6 +840,10 @@ def main():
                 print(f"Evaluaciones totales: {stats['evals_done']}/{max_evals}")
                 print(f"Tiempo total: {total_time:.2f} horas")
                 print(f"Estado de la campaña: {stats.get('status', 'unknown')}")
+
+                if stats.get("status") == "exhausted":
+                    info = store.get_exhaustion_info(campaign_id)
+                    print(f"Espacio agotado: sí ({info['reason']})")
 
     finally:
         store.close()

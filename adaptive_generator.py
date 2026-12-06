@@ -20,6 +20,7 @@ Cada propuesta guarda:
 
 from __future__ import annotations
 
+import copy
 import json
 import time
 from dataclasses import dataclass, asdict
@@ -104,6 +105,9 @@ class AdaptiveGenerator:
     # Umbral de intentos fallidos consecutivos antes de declarar el espacio agotado.
     DEFAULT_MAX_FAILED_ATTEMPTS = 50
 
+    # Intentos internos para encontrar una configuración del vocabulario sin evaluar.
+    EXPLORATION_MAX_ATTEMPTS = 200
+
     def __init__(self, store: ExperimentStore, seed: int = 42,
                  max_failed_attempts: int | None = None):
         self.store = store
@@ -119,6 +123,10 @@ class AdaptiveGenerator:
             max_failed_attempts if max_failed_attempts is not None
             else self.DEFAULT_MAX_FAILED_ATTEMPTS
         )
+
+        # Caché de especificaciones ya evaluadas, invalidada por campaña y lote.
+        self._evaluated_cache: set[str] | None = None
+        self._evaluated_cache_campaign: str | None = None
 
     def propose_batch(self, campaign_id: str, generation: int, 
                       batch_size: int = 20) -> list[Proposal]:
@@ -139,6 +147,10 @@ class AdaptiveGenerator:
         if self.store.is_exhausted(campaign_id):
             return []
 
+        # Invalidar la caché de especificaciones evaluadas para este lote: el
+        # llamador puede haber persistido nuevas evaluaciones entre lotes.
+        self._evaluated_cache = None
+
         # 1. Recuperar estado persistido
         stats = self.store.get_stats(campaign_id)
         
@@ -148,13 +160,30 @@ class AdaptiveGenerator:
         # 3. Identificar familias prometedoras
         promising_families = self._identify_promising_families(completed_evals)
         
-        # 4. Elegir padres para explotación y ablación
+        # Verificar si el vocabulario base está completamente evaluado ANTES de generar propuestas
+        evaluated_spec_ids = self._evaluated_spec_ids(campaign_id)
+        vocabulary_exhausted = len(evaluated_spec_ids) >= len(self.base_grid)
+        
+        # Si el vocabulario está agotado, marcar como agotado y salir inmediatamente
+        if vocabulary_exhausted:
+            self.mark_exhausted(
+                campaign_id,
+                reason=(f"Vocabulario base completamente evaluado tras {len(evaluated_spec_ids)} intentos "
+                        f"({len(evaluated_spec_ids)}/{len(self.base_grid)} configs)")
+            )
+            return []
+        
+        # 4. Elegir padres para explotación y ablación (solo si el vocabulario no está agotado)
         selected_parents = self._select_parents(promising_families, 
                                                 n_needed=15)  # 10 + 5
         
         # 5. Generar propuestas según distribución (con reintento hasta llenar el lote)
         proposals: list[Proposal] = []
         seen_spec_ids: set[str] = set()
+
+        # Una especificación que ya tiene evaluación completada no aporta nada
+        # nuevo, así que se descarta igual que un duplicado del propio lote.
+        evaluated_spec_ids = self._evaluated_spec_ids(campaign_id)
         failed_attempts = 0
 
         while len(proposals) < batch_size and failed_attempts < self.max_failed_attempts:
@@ -168,7 +197,7 @@ class AdaptiveGenerator:
 
             # Reiniciar el contador de fallos cuando sí hay progreso real.
             spec_id = canonical_spec_id(proposal.child_spec)
-            if spec_id in seen_spec_ids:
+            if spec_id in seen_spec_ids or spec_id in evaluated_spec_ids:
                 failed_attempts += 1
                 continue
 
@@ -180,11 +209,22 @@ class AdaptiveGenerator:
         proposals = self._validate_and_deduplicate(proposals, campaign_id)
 
         # 7. Detección de agotamiento: sin propuestas nuevas tras muchos intentos.
+        #    También si el vocabulario base está completamente evaluado y no hay 
+        #    padres prometedoras para explotación/ablación.
         if not proposals and failed_attempts >= self.max_failed_attempts:
             self.mark_exhausted(
                 campaign_id,
                 reason=(f"Sin propuestas válidas tras {failed_attempts} intentos "
                         f"(generación {generation}, lote objetivo {batch_size})")
+            )
+        
+        # Detección adicional: si el vocabulario base está completamente evaluado
+        # y no hay padres prometedoras, marcar como agotado inmediatamente.
+        elif not proposals and len(evaluated_spec_ids) >= len(self.base_grid):
+            self.mark_exhausted(
+                campaign_id,
+                reason=(f"Vocabulario base completamente evaluado "
+                        f"({len(evaluated_spec_ids)}/{len(self.base_grid)} configs)")
             )
 
         return proposals
@@ -332,8 +372,8 @@ class AdaptiveGenerator:
         
         # Elegir una mutación aleatoria
         mutation_type = self.rng.choice(['period', 'volume_threshold', 'stop_fraction'])
-        
-        child_spec = parent_spec.copy()
+
+        child_spec = copy.deepcopy(parent_spec)
         
         if mutation_type == 'period' and 'entry' in child_spec:
             entry = child_spec['entry']
@@ -448,8 +488,8 @@ class AdaptiveGenerator:
         
         # Elegir una ablación aleatoria
         ablation_type, description, hypothesis = self.rng.choice(ablation_options)
-        
-        child_spec = parent_spec.copy()
+
+        child_spec = copy.deepcopy(parent_spec)
         
         if ablation_type == 'remove_volume_filter':
             if 'entry_filter' in child_spec:
@@ -489,33 +529,27 @@ class AdaptiveGenerator:
     def _generate_exploration_proposal(self, campaign_id: str, generation: int,
                                       stats: dict) -> Proposal | None:
         """Genera propuesta de exploración (familia nueva o combinación poco evaluada).
-        
+
         Args:
             campaign_id: ID de la campaña
             generation: Número de generación
             stats: Estadísticas actuales de la campaña
-            
+
         Returns:
             Proposal válida o None si no se puede generar
         """
-        # Elegir una configuración aleatoria de la grilla base que no haya sido evaluada
-        max_attempts = 50
-        
-        for _ in range(max_attempts):
+        # Elegir una configuración aleatoria del vocabulario base que todavía no
+        # haya sido evaluada en esta campaña.
+        evaluated_spec_ids = self._evaluated_spec_ids(campaign_id)
+
+        for _ in range(self.EXPLORATION_MAX_ATTEMPTS):
             candidate_spec = self.rng.choice(self.base_grid)
             candidate_id = canonical_spec_id(candidate_spec)
-            
-            # Verificar si ya fue evaluada en esta campaña
-            existing_evals = self.store.get_completed_evaluations(campaign_id)
-            already_evaluated = any(
-                json.loads(e.result_json).get('spec_id') == candidate_id 
-                for e in existing_evals if e.result_json
-            )
-            
-            if not already_evaluated:
+
+            if candidate_id not in evaluated_spec_ids:
                 # Crear propuesta de exploración
                 proposal_id = f"{campaign_id}_gen{generation}_{candidate_id}"
-                
+
                 return Proposal(
                     proposal_id=proposal_id,
                     campaign_id=campaign_id,
@@ -532,9 +566,46 @@ class AdaptiveGenerator:
                     created_at=time.time(),
                     seed=self.seed + generation
                 )
-        
-        # No se encontró configuración no evaluada
+
+        # No se encontró configuración no evaluada: el vocabulario está cubierto.
         return None
+
+    def _evaluated_spec_ids(self, campaign_id: str) -> set[str]:
+        """Spec IDs ya evaluados en la campaña (cacheado por lote de propuestas)."""
+        if self._evaluated_cache_campaign != campaign_id or \
+           self._evaluated_cache is None:
+            evals = self.store.get_completed_evaluations(campaign_id)
+            spec_ids = set()
+
+            for e in evals:
+                if not e.result_json:
+                    continue
+                try:
+                    result = json.loads(e.result_json)
+                except (TypeError, ValueError):
+                    continue
+
+                spec_id = result.get('spec_id')
+                if not spec_id:
+                    # Fallback: recalcular desde la especificación guardada.
+                    config = self.store.get_config(e.config_hash)
+                    if config is None:
+                        continue
+                    try:
+                        spec_id = canonical_spec_id(json.loads(config.spec_json))
+                    except (TypeError, ValueError):
+                        continue
+
+                spec_ids.add(spec_id)
+
+            self._evaluated_cache_campaign = campaign_id
+            self._evaluated_cache = spec_ids
+
+        return self._evaluated_cache
+    
+    def mark_exhausted(self, campaign_id: str, reason: str) -> None:
+        """Marca la campaña como agotada en el store."""
+        self.store.mark_exhausted(campaign_id, reason)
     
     def _mutate_parameter(self, value: float | int, min_val: float, max_val: float,
                           is_float: bool = False) -> float | int:
