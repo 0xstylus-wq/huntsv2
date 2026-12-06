@@ -293,11 +293,11 @@ class TestNoLookahead(unittest.TestCase):
         from strategy_spec import compute_relative_volume
         rel_vol = compute_relative_volume(data["Volume"], lookback=20)
 
-        # Las primeras 19 ruedas deben tener NaN (media no definida)
-        self.assertTrue(rel_vol.iloc[:19].isna().all())
+        # Las primeras 20 ruedas deben tener NaN (necesita 20 días previos excluyendo el actual)
+        self.assertTrue(rel_vol.iloc[:20].isna().all())
 
-        # A partir de la rueda 20, el valor debe estar definido
-        self.assertFalse(rel_vol.iloc[19:].isna().any())
+        # A partir de la rueda 21, el valor debe estar definido
+        self.assertFalse(rel_vol.iloc[20:].isna().any())
 
 
 # ─────────────────────────────────────────────

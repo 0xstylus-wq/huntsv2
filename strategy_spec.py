@@ -192,11 +192,22 @@ def compute_ma(close: pd.Series, ma_type: str, period: int) -> pd.Series:
 def compute_relative_volume(volume: pd.Series, lookback: int) -> pd.Series:
     """Calcula el volumen relativo: volumen actual / media de las últimas `lookback` ruedas.
 
+    El denominador EXCLUYE la rueda actual (usa solo las N ruedas anteriores).
     La primera rueda - lookback+1 sesiones tiene NaN (media no definida).
+    
+    Ejemplo con lookback=2:
+        rel_vol[0] = NaN  (no hay suficientes ruedas previas)
+        rel_vol[1] = NaN  (solo 1 rueda previa, necesita 2)
+        rel_vol[2] = volume[2] / mean(volume[0:2])
     """
     if lookback < 1:
         raise ValueError("lookback debe ser >= 1")
-    ma_volume = volume.rolling(lookback).mean()
+    
+    # Desplazar la serie una posición para excluir el día actual del denominador
+    # y luego calcular la media móvil de las N ruedas anteriores
+    volume_shifted = volume.shift(1)
+    ma_volume = volume_shifted.rolling(lookback).mean()
+    
     return volume / ma_volume
 
 
@@ -325,13 +336,17 @@ def generate_grid() -> list[dict[str, Any]]:
 def grid_config_id(spec: dict[str, Any]) -> str:
     """ID legible para una configuración de la grilla.
 
-    Ejemplo: "sma_100_vol20_stop2" o "ema_50_base"
+    Ejemplo: "sma_100_vol20_stop2" o "ema_50_base" o "always_long_stop2"
     """
     entry = spec["entry"]
-    ma_type = entry["ma"]
-    period = entry["period"]
-
-    parts = [f"{ma_type}_{period}"]
+    
+    # Si es always_long, no hay media móvil
+    if entry["rule"] == "always_long":
+        parts = ["always_long"]
+    else:
+        ma_type = entry.get("ma", "unknown")
+        period = entry.get("period", 0)
+        parts = [f"{ma_type}_{period}"]
 
     if "entry_filter" in spec and spec["entry_filter"]["rule"] == "relative_volume":
         filt = spec["entry_filter"]
