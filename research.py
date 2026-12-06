@@ -533,6 +533,19 @@ def main():
     wf_parser.add_argument("--campaign", required=True, help="ID de la campaña")
     wf_parser.add_argument("--output", help="Archivo JSON de salida (opcional)")
 
+    # continuous mode - generaciones encadenadas con adaptative generator
+    continuous_parser = subparsers.add_parser(
+        "continuous",
+        help="Ejecuta generaciones encadenadas con el generador adaptativo"
+    )
+    continuous_parser.add_argument("--campaign", required=True, help="ID de la campaña")
+    continuous_parser.add_argument("--max-generations", type=int, default=5,
+                                  help="Máximo de generaciones a ejecutar (default: 5)")
+    continuous_parser.add_argument("--max-evals", type=int, default=100,
+                                  help="Presupuesto total de evaluaciones (default: 100)")
+    continuous_parser.add_argument("--time-limit", type=float, default=2.0,
+                                  help="Límite de tiempo en horas (default: 2.0)")
+
     args = parser.parse_args()
 
     if args.command is None:
@@ -586,6 +599,156 @@ def main():
                 with open(args.output, "w") as f:
                     json.dump(results, f, indent=2, default=str)
                 print(f"\n💾 Resultados guardados en: {args.output}")
+
+        elif args.command == "continuous":
+            from adaptive_generator import AdaptiveGenerator
+            
+            campaign_id = args.campaign
+            max_generations = args.max_generations
+            max_evals = args.max_evals
+            time_limit_hours = args.time_limit
+            
+            print("=" * 72)
+            print("  MODO CONTINUO - GENERACIONES ENCADENADAS")
+            print("=" * 72)
+            print(f"Campaña: {campaign_id}")
+            print(f"Máximo de generaciones: {max_generations}")
+            print(f"Presupuesto de evaluaciones: {max_evals}")
+            print(f"Límite de tiempo: {time_limit_hours} horas")
+            print()
+            
+            # Inicializar generador adaptativo
+            generator = AdaptiveGenerator(store, seed=42)
+            
+            start_time = time.time()
+            generation = 0
+            
+            try:
+                while generation < max_generations:
+                    # Verificar límite de tiempo
+                    elapsed_hours = (time.time() - start_time) / 3600.0
+                    if elapsed_hours >= time_limit_hours:
+                        print(f"\n⏱️  Límite de tiempo alcanzado ({time_limit_hours}h)")
+                        break
+                    
+                    # Verificar presupuesto de evaluaciones
+                    stats = store.get_stats(campaign_id)
+                    evals_done = stats['evals_done']
+                    
+                    if evals_done >= max_evals:
+                        print(f"\n💰 Presupuesto de evaluaciones alcanzado ({max_evals})")
+                        break
+                    
+                    print(f"\n{'='*72}")
+                    print(f"GENERACIÓN {generation + 1}/{max_generations}")
+                    print(f"{'='*72}")
+                    print(f"Evaluaciones completadas: {evals_done}/{max_evals}")
+                    print(f"Tiempo transcurrido: {elapsed_hours:.2f}h/{time_limit_hours}h")
+                    
+                    # Generar propuestas
+                    remaining_budget = max_evals - evals_done
+                    batch_size = min(20, remaining_budget)
+                    
+                    print(f"\n🔬 Generando lote de hasta {batch_size} propuestas...")
+                    proposals = generator.propose_batch(campaign_id, generation, batch_size)
+                    
+                    if not proposals:
+                        print("⚠️  No se pudieron generar propuestas válidas")
+                        print("   El espacio de búsqueda puede estar agotado")
+                        break
+                    
+                    print(f"✅ Se generaron {len(proposals)} propuestas válidas")
+                    
+                    # Evaluar cada propuesta
+                    evaluated_count = 0
+                    for i, proposal in enumerate(proposals, 1):
+                        if evals_done + evaluated_count >= max_evals:
+                            print(f"\n⚠️  Presupuesto alcanzado tras {evaluated_count} evaluaciones")
+                            break
+                        
+                        print(f"\n[{i}/{len(proposals)}] Evaluando propuesta ({proposal.modification_type})...")
+                        print(f"   Cambio: {proposal.single_change}")
+                        
+                        # Ejecutar evaluación (usar la primera ventana disponible)
+                        try:
+                            # Cargar datos
+                            data_path = get_data_path()
+                            data = load_data_with_volume(data_path)
+                            
+                            # Ejecutar especificación
+                            result = run_spec_on_data(
+                                proposal.child_spec,
+                                data,
+                                cost_bps=PROTOCOL["cost_bps"],
+                                initial_capital=PROTOCOL["initial_capital"]
+                            )
+                            
+                            # Guardar configuración si no existe
+                            config_hash = canonical_spec_id(proposal.child_spec)
+                            existing_config = store.get_config(config_hash)
+                            if not existing_config:
+                                from experiment_store import Config as ConfigClass
+                                new_config = ConfigClass(
+                                    config_hash=config_hash,
+                                    spec_json=json.dumps(proposal.child_spec),
+                                    config_id=grid_config_id(proposal.child_spec),
+                                    parent_hash=proposal.parent_config_hash,
+                                    mutation_operator=proposal.modification_type,
+                                    created_at=time.time()
+                                )
+                                store.save_config(new_config)
+                            
+                            # Guardar evaluación
+                            from experiment_store import Evaluation as EvalClass
+                            eval_ = EvalClass(
+                                campaign_id=campaign_id,
+                                config_hash=config_hash,
+                                window_id="window_all",  # Ventana completa por ahora
+                                protocol_hash=compute_protocol_hash(PROTOCOL),
+                                seed=proposal.seed,
+                                status="completed",
+                                result_json=json.dumps(result)
+                            )
+                            store.create_evaluation(eval_)
+                            
+                            evaluated_count += 1
+                            evals_done += 1
+                            
+                            print(f"   ✅ Completada: retorno={result['metrics']['total_return_pct']:.2f}%, "
+                                  f"trades={result['n_trades']}")
+                        
+                        except Exception as e:
+                            print(f"   ❌ Error: {e}")
+                            continue
+                    
+                    print(f"\n📊 Generación {generation + 1} completada:")
+                    print(f"   Evaluaciones en esta generación: {evaluated_count}")
+                    print(f"   Total evaluaciones: {evals_done}/{max_evals}")
+                    
+                    generation += 1
+                
+                # Marcar campaña como completada si se agotó el presupuesto o las generaciones
+                if generation >= max_generations or evals_done >= max_evals:
+                    store.update_campaign_status(campaign_id, "completed")
+                    print(f"\n✅ Campaña completada exitosamente")
+                else:
+                    print(f"\n⏸️  Campaña pausada (interrumpida o límite de tiempo)")
+            
+            except KeyboardInterrupt:
+                print("\n\n⚠️  Interrumpido por el usuario")
+                print("   Use 'resume' para continuar desde donde se quedó")
+            
+            finally:
+                total_time = (time.time() - start_time) / 3600.0
+                stats = store.get_stats(campaign_id)
+                
+                print(f"\n{'='*72}")
+                print("RESUMEN DE LA EJECUCIÓN")
+                print(f"{'='*72}")
+                print(f"Generaciones completadas: {generation}/{max_generations}")
+                print(f"Evaluaciones totales: {stats['evals_done']}/{max_evals}")
+                print(f"Tiempo total: {total_time:.2f} horas")
+                print(f"Estado de la campaña: {stats.get('status', 'unknown')}")
 
     finally:
         store.close()

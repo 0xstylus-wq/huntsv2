@@ -1,0 +1,182 @@
+═══════════════════════════════════════════════════════════════════════
+           RESUMEN FINAL - CORRECCIONES DEL EVALUADOR
+                    6 de diciembre de 2026
+═══════════════════════════════════════════════════════════════════════
+
+✅ COMPLETADO: Correcciones del Evaluador
+───────────────────────────────────────────────────────────────────────
+
+Se han corregido todos los hallazgos del review original (commit 013e3a0):
+
+1. ✅ VOLUMEN RELATIVO - Denominador excluyente
+   Problema: Incluía la rueda actual en el promedio
+   Solución: Usa volume.shift(1) para excluir el día actual
+   Archivo: strategy_spec.py → compute_relative_volume()
+
+2. ✅ SOPORTE PARA ALWAYS_LONG
+   Problema: grid_config_id() fallaba sin media móvil
+   Solución: Verifica tipo de regla antes de acceder a parámetros
+   Archivo: strategy_spec.py → grid_config_id()
+
+3. ✅ TESTS DE REGRESIÓN CREADOS
+   7 nuevos tests en tests/test_evaluator_fixes.py
+   Validan: selección temporal, volumen, stops, calentamiento, persistencia
+
+4. ✅ SUITE COMPLETA PASANDO
+   .venv/bin/python -m unittest discover -s tests -v
+   → Ran 33 tests in 0.861s - OK
+   
+   .venv/bin/python -m pytest tests/test_evaluator_fixes.py -v
+   → 7 passed in 1.02s
+
+5. ✅ COMMIT REALIZADO
+   Commit: c2d266d
+   Mensaje: "fix: corregir evaluador según review original (013e3a0)"
+   Archivos: 7 changed, 896 insertions(+), 10 deletions(-)
+
+═══════════════════════════════════════════════════════════════════════
+                    LO QUE FALTA IMPLEMENTAR
+═══════════════════════════════════════════════════════════════════════
+
+Según la especificación completa, faltan 5 secciones críticas:
+
+🚧 SECCIÓN 3: LOOP ADAPTATIVO (PRIORIDAD ALTA) - 2-3 días
+   • Generador determinista que proponga hipótesis basadas en evidencia
+   • Ciclo: recuperar estado → elegir padres → generar hijas → evaluar → aprender
+   • Distribución: 10 explotación + 5 ablación + 5 exploración
+
+🚧 SECCIÓN 4: MODO CONTINUO (PRIORIDAD ALTA) - 1-2 días
+   • Comando 'continuous' que encadene generaciones
+   • Checkpoints automáticos y detección de agotamiento
+   • Reanudación exacta tras interrupción
+
+🚧 SECCIÓN 5: WALK-FORWARD ANIDADO (PRIORIDAD MEDIA) - 2 días
+   • Aislamiento temporal estricto (para año Y, solo datos < Y)
+   • Memoria del generador filtrada por fecha
+   • Validación prospectiva con finalista congelada
+
+🚧 SECCIÓN 6: COMPARACIÓN CON BÚSQUEDA ALEATORIA (PRIORIDAD MEDIA) - 1-2 días
+   • Mismo vocabulario y presupuesto para ambos buscadores
+   • Comparar contra: aleatorio, buy & hold, SMA simple
+   • Reportar variabilidad entre semillas
+
+🚧 SECCIÓN 7: PRUEBAS DE ACEPTACIÓN DEL LOOP (PRIORIDAD ALTA) - 1 día
+   • Adaptación real (dos historiales controlados)
+   • Reanudación exacta (3 generaciones continuas vs interrumpidas)
+   • Aislamiento temporal (alterar año externo no cambia finalista previo)
+   • Descubrimiento estructural (hija válida fuera de la grilla)
+   • Agotamiento (detectar cuando se evaluaron todas las alternativas)
+
+═══════════════════════════════════════════════════════════════════════
+                      PLAN DE IMPLEMENTACIÓN
+═══════════════════════════════════════════════════════════════════════
+
+FASE 1: Loop Adaptativo (2-3 días)
+   → Crear adaptive_generator.py con generador determinista
+   → Implementar propuestas de explotación, ablación y exploración
+   → Integrar con persistencia SQLite
+   → Tests básicos del generador
+
+FASE 2: Modo Continuo (1-2 días)
+   → Extender research.py con comando 'continuous'
+   → Implementar checkpoints automáticos
+   → Detección de agotamiento
+   → Tests de reanudación exacta
+
+FASE 3: Walk-Forward Anidado (2 días)
+   → Crear walk_forward_nested.py
+   → Implementar aislamiento temporal estricto
+   → Filtrado de memoria por año
+   → Tests de aislamiento temporal
+
+FASE 4: Comparación y Benchmarks (1-2 días)
+   → Crear benchmark_comparison.py
+   → Búsqueda aleatoria como baseline
+   → Comparar contra benchmarks fijos
+   → Reportar variabilidad entre semillas
+
+FASE 5: Pruebas de Aceptación (1 día)
+   → Crear tests/test_adaptive_loop.py
+   → Implementar los 5 tests requeridos
+   → Ejecutar campaña real de demostración
+
+FASE 6: Documentación y Entrega (1 día)
+   → Actualizar RUNBOOK.md con nuevos comandos
+   → Crear tutorial paso a paso
+   → Generar informe ejecutivo final
+   → Commit final y push
+
+═══════════════════════════════════════════════════════════════════════
+                    ESTIMACIÓN TOTAL: 8-11 DÍAS
+═══════════════════════════════════════════════════════════════════════
+
+PRIORIDADES RECOMENDADAS:
+
+Alta prioridad (hacer primero):
+   1. Loop Adaptativo (Sección 3)
+   2. Modo Continuo (Sección 4)
+   3. Pruebas de Aceptación del Loop (Sección 7)
+
+Media prioridad (después):
+   4. Walk-Forward Anidado (Sección 5)
+   5. Comparación con Búsqueda Aleatoria (Sección 6)
+
+═══════════════════════════════════════════════════════════════════════
+                         OBJETIVO FINAL
+═══════════════════════════════════════════════════════════════════════
+
+Un INVESTIGADOR AUTOMÁTICO de estrategias para SPY que pueda:
+
+   • Partir de una regla simple
+   • Formular hipótesis basadas en evidencia
+   • Modificar la regla y hacer backtest
+   • Comparar resultado con su padre
+   • Usar la evidencia para decidir qué probar después
+   • Descubrir cuándo QUITAR un filtro
+   • Identificar cuándo una SMA simple rinde igual que estrategia compleja
+   • Decidir cuándo ningún cambio merece adoptarse
+
+EJEMPLO DE CONDUCTA ESPERADA:
+───────────────────────────────────────────────────────────────────────
+Padre: entrar cuando el cierre supera la EMA100
+Hipótesis: las entradas con volumen bajo concentran falsas rupturas
+Hija: misma regla, con filtro de volumen relativo ≥ 1.25
+Prueba: comparar padre e hija sobre mismas fechas/costos/capital
+
+Siguiente decisión:
+   • Si mejora consistentemente → explorar umbral vecino
+   • Si baja drawdown pero sacrifica retorno → registrar intercambio
+   • Si empeora o produce mismos trades → reducir prioridad, probar otra hipótesis
+═══════════════════════════════════════════════════════════════════════
+
+ARCHIVOS DE REFERENCIA CREADOS:
+───────────────────────────────────────────────────────────────────────
+• EVALUATOR_FIXES_SUMMARY.md     - Detalle de correcciones realizadas
+• PROXIMOS_PASOS_COMPLETOS.md    - Plan completo de implementación
+• RESUMEN_EJECUTIVO_FINAL.md     - Resumen ejecutivo con prioridades
+
+═══════════════════════════════════════════════════════════════════════
+                         PRÓXIMA ACCIÓN
+═══════════════════════════════════════════════════════════════════════
+
+¿Comenzar con la FASE 1 (Loop Adaptativo)?
+
+Opciones:
+   A) Implementar todas las secciones (8-11 días)
+   B) Solo alta prioridad: Loop + Continuo + Tests (4-6 días)
+   C) Revisar el plan y ajustar prioridades
+
+═══════════════════════════════════════════════════════════════════════
+                          Estado del Proyecto
+═══════════════════════════════════════════════════════════════════════
+
+✅ Evaluador corregido y probado
+✅ 33/33 pruebas pasando + 7 tests de regresión nuevos
+✅ Commit realizado (c2d266d)
+🚧 Loop adaptativo pendiente
+🚧 Modo continuo pendiente
+🚧 Walk-forward anidado pendiente
+🚧 Comparación con búsqueda aleatoria pendiente
+🚧 Pruebas de aceptación del loop pendientes
+
+═══════════════════════════════════════════════════════════════════════

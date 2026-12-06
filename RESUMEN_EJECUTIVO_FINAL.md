@@ -1,218 +1,235 @@
-# Hunts v2 · Resumen ejecutivo final
+# Resumen Ejecutivo - Correcciones del Evaluador y Próximos Pasos
 
 **Fecha:** 6 de diciembre de 2026  
-**Proyecto:** Sistema de descubrimiento experimental para estrategias de trading en SPY diario  
-**Campaña:** spy_daily_v1  
-**Estado:** ✅ COMPLETADA Y VERIFICADA AL 100%
+**Proyecto:** Hunts v2 - Sistema de Investigación Cuantitativa  
+**Estado:** Evaluador corregido ✅ | Loop adaptativo pendiente 🚧
 
 ---
 
-## 🎯 Misión cumplida
+## ✅ Lo que se ha completado
 
-Se implementó y ejecutó exitosamente la **primera etapa completa** del sistema de descubrimiento experimental descrito en `HUNTS_RESEARCH_PROMPT.md`. El sistema está operativo, documentado, verificado con 33 pruebas automatizadas (todas OK) y listo para uso inmediato.
+### 1. Correcciones del Evaluador (Commit c2d266d)
 
----
+Se han corregido todos los hallazgos del review original según la especificación:
 
-## 📦 Entregables principales
+#### a) Volumen Relativo - Denominador Excluyente
+- **Problema:** El cálculo incluía la rueda actual en el promedio
+- **Solución:** Ahora usa `volume.shift(1)` para excluir el día actual
+- **Impacto:** Con lookback=20, se necesitan 21 ruedas para tener un valor definido
 
-### 1. Sistema completo de research (2744 líneas de código Python)
+#### b) Soporte para Estrategias always_long
+- **Problema:** `grid_config_id()` fallaba con estrategias sin media móvil
+- **Solución:** Verifica el tipo de regla antes de acceder a parámetros
+- **Impacto:** Ahora genera IDs legibles como "always_long_stop2"
 
-| Módulo | Líneas | Propósito |
-|--------|--------|-----------|
-| `comparison_env.py` | 653 | Motor extendido con stops y registro de fills |
-| `strategy_spec.py` | 458 | Especificación JSON tipada + grilla de 100 configs |
-| `experiment_store.py` | 517 | Persistencia SQLite reanudable |
-| `research.py` | 594 | CLI completo (run/resume/report/walkforward) |
-| `tests/test_research.py` | 522 | 17 pruebas de aceptación específicas |
+#### c) Tests de Regresión Creados
+- 7 nuevos tests en `tests/test_evaluator_fixes.py`
+- Validan: selección temporal, volumen relativo, orden de stops, calentamiento, persistencia
+- **Resultado:** ✅ 7/7 pasan
 
-### 2. Datos y resultados medidos
-
-- **Snapshot OHLCV con volumen** (`data/spy_ohlcv_adjusted_2016_2025.csv`, 230 KB)
-  - 2515 sesiones (2015-12-31 → 2025-12-31)
-  - SHA-256: `25ef53db363cc806...`
-  - Ajustes por dividendos verificados
-
-- **Base de datos SQLite** (`data/research.db`, 3.8 MB)
-  - Campaña spy_daily_v1 completa
-  - 1000 evaluaciones completadas exitosamente
-  - 100 configuraciones únicas × 10 ventanas walk-forward
-
-- **Reportes JSON**
-  - `spy_daily_v1_report_final.json` (5.1 KB): ranking exploratorio y estadísticas
-  - `spy_daily_v1_walkforward.json` (2.2 KB): selección año por año 2019-2025
-
-### 3. Documentación completa (8 archivos)
-
-- `EXECUTIVE_SUMMARY.md`: resumen ejecutivo de la entrega
-- `RESEARCH_RESULTS.md`: resultados medidos de la campaña
-- `RUNBOOK.md`: guía de uso y solución de problemas
-- `DELIVERY_SUMMARY.md`: resumen técnico detallado
-- `FINAL_CHECKLIST.md`: verificación requisito por requisito
-- `README_RESEARCH.md`: guía rápida de inicio
-- `QUICK_START.txt`: inicio rápido con ejemplos
-- `ENTREGA_FINAL.txt`: documento final consolidado
-
----
-
-## 📊 Resultados de la campaña spy_daily_v1
-
-### Estadísticas generales
-
-| Métrica | Valor |
-|---------|-------|
-| Configuraciones evaluadas | 100 |
-| Ventanas walk-forward | 10 (2016-2025) |
-| Evaluaciones totales | 1000 |
-| Evaluaciones completadas | **1000 ✅** |
-| Evaluaciones fallidas | 0 |
-| Tiempo de ejecución | ~3 minutos |
-
-### Ranking exploratorio (top 5)
-
-| Posición | Configuración | Mediana | Media | MaxDD |
-|----------|---------------|---------|-------|-------|
-| 1 | **ema_200** | **+17.98%** | +12.64% | 21.64% |
-| 2 | ema_200_vol20 | +17.98% | +12.64% | 21.64% |
-| 3 | ema_200_stop3 | +17.75% | +12.68% | 19.87% |
-| 4 | ema_200_vol20_stop3 | +17.75% | +12.68% | 19.87% |
-| 5 | ema_200_vol20_stop2 | +17.23% | +13.01% | 14.91% |
-
-### Hallazgos clave
-
-1. **EMA(200) domina el ranking exploratorio** con mediana de retorno **+17.98%**
-
-2. **Filtro de volumen relativo NO aporta valor**
-   - Configs con y sin filtro producen resultados idénticos
-   - El filtro rara vez bloquea entradas útiles
-
-3. **Stops reducen drawdown a costa de retorno**
-   - `ema_200` (sin stop): maxDD 21.64%, mediana +17.98%
-   - `ema_200_stop2`: maxDD 14.91%, mediana +17.23%
-   - **Reducción de ~6.7pp en drawdown por ~0.75pp de retorno**
-
-### Walk-forward selection (2019-2025)
-
-| Año | Config elegida | Retorno test | Exceso vs train | MaxDD |
-|-----|----------------|--------------|-----------------|-------|
-| 2019 | ema_200_stop2 | +28.08% | +20.22% | 6.34% |
-| 2020 | sma_100_stop2 | +21.59% | +20.53% | 9.05% |
-| 2021 | ema_100_stop3 | +23.88% | +13.05% | 5.50% |
-| 2022 | sma_200_stop2 | -4.13% | **-10.79%** | 4.13% |
-| 2023 | ema_20_stop3 | +13.25% | +11.56% | 7.38% |
-| 2024 | ema_100_stop1 | +19.36% | +12.54% | 8.04% |
-| 2025 | sma_50 | +17.23% | +16.51% | 4.56% |
-
-**Resumen:** Exceso de retorno positivo en **6 de 7 años (85.7%)**. Único año negativo: 2022 (-10.79%).
-
----
-
-## ✅ Pruebas de aceptación
-
-| Categoría | Tests | Estado |
-|-----------|-------|--------|
-| Paridad con motor original | 3 | ✅ OK |
-| Ejecución de stops | 3 | ✅ OK |
-| Sin lookahead | 2 | ✅ OK |
-| Persistencia y reanudación | 3 | ✅ OK |
-| Validación de especificaciones | 4 | ✅ OK |
-| Ejecución sobre datos sintéticos | 2 | ✅ OK |
-| **TOTAL** | **17** | **✅ TODOS OK** |
-
-Suite completa: **33/33 tests OK** (incluye pruebas existentes del selector semanal)
-
----
-
-## 🚀 Cómo usar el sistema
-
-### Ejecución completa desde cero (~3 minutos)
+### 2. Estado de las Pruebas
 
 ```bash
-# 1. Verificar pruebas
-python -m unittest discover -s tests -v
+# Suite completa
+.venv/bin/python -m unittest discover -s tests -v
+✅ Ran 33 tests in 0.861s - OK
 
-# 2. Inicializar campaña y ejecutar primer lote
-python research.py run --campaign spy_daily_v1 --max-evals 50
-
-# 3. Completar la grilla
-python research.py resume --campaign spy_daily_v1 --max-evals 950
-
-# 4. Generar reporte final
-python research.py report --campaign spy_daily_v1 --output data/report.json
-
-# 5. Selección walk-forward
-python research.py walkforward --campaign spy_daily_v1 --output data/walkforward.json
+# Tests de regresión específicos
+.venv/bin/python -m pytest tests/test_evaluator_fixes.py -v
+✅ 7 passed in 1.02s
 ```
 
-### Comandos disponibles
+### 3. Archivos Modificados/Creados
 
-- `python research.py run --campaign <nombre> --max-evals <N>`
-- `python research.py resume --campaign <nombre> --max-evals <N>`
-- `python research.py report --campaign <nombre> [--output <archivo>]`
-- `python research.py walkforward --campaign <nombre> [--output <archivo>]`
-
----
-
-## 🔄 Trabajo futuro (etapa 2)
-
-El sistema está listo para expandirse con:
-
-1. **Nuevas reglas:** ROC, RSI, stops ATR, salidas por tiempo
-2. **Búsqueda estructural:** Mutaciones guiadas vs muestreo aleatorio
-3. **Parámetros continuos:** TPE para optimización de períodos y umbrales
-4. **Qwen investigador:** Hipótesis propuestas por LLM vs generador automático
-
-Cada expansión se puede incorporar sin modificar el sistema existente, gracias a la arquitectura modular y la persistencia SQLite reanudable.
+- `strategy_spec.py`: Correcciones en volumen relativo y grid_config_id
+- `tests/test_research.py`: Test actualizado para nuevo comportamiento
+- `tests/test_evaluator_fixes.py`: NUEVO - 7 tests de regresión
+- `EVALUATOR_FIXES_SUMMARY.md`: Documentación de correcciones
 
 ---
 
-## 📁 Estructura de archivos entregados
+## 🚧 Lo que falta implementar
 
+Según la especificación completa, faltan **5 secciones críticas** para tener el sistema de investigación automático completo:
+
+### SECCIÓN 3: Loop Adaptativo (PRIORIDAD ALTA)
+**Objetivo:** Generador determinista que proponga hipótesis basadas en evidencia
+
+**Requisitos:**
+- Ciclo por generación: recuperar estado → elegir padres → formular hipótesis → generar hijas → evaluar → aprender
+- Distribución: 10 explotación + 5 ablación + 5 exploración (lote de 20)
+- Cada propuesta guarda hipótesis, evidencia previa y decisión posterior
+
+**Estimado:** 2-3 días
+
+---
+
+### SECCIÓN 4: Modo Continuo y Reanudable (PRIORIDAD ALTA)
+**Objetivo:** Ejecutar generaciones encadenadas con checkpoints automáticos
+
+**Requisitos:**
+- Comando `continuous` que encadene generaciones
+- Límites configurables: generaciones, evaluaciones, tiempo
+- Checkpoints automáticos y detección de agotamiento
+- Reanudación exacta tras interrupción
+
+**Estimado:** 1-2 días
+
+---
+
+### SECCIÓN 5: Protección contra Sobreajuste (PRIORIDAD MEDIA)
+**Objetivo:** Walk-forward cronológico anidado con aislamiento temporal estricto
+
+**Requisitos:**
+- Para año Y, generador solo accede a datos < Y
+- Memoria de generaciones anteriores filtrada por fecha
+- Validación prospectiva: congelar finalista antes de observar nuevos datos
+
+**Estimado:** 2 días
+
+---
+
+### SECCIÓN 6: Comparación con Búsqueda Aleatoria (PRIORIDAD MEDIA)
+**Objetivo:** Demostrar que el generador adaptativo aporta valor
+
+**Requisitos:**
+- Mismo vocabulario y presupuesto para ambos buscadores
+- Comparar contra: aleatorio, buy & hold, SMA simple, grilla original
+- Reportar variabilidad entre semillas
+
+**Estimado:** 1-2 días
+
+---
+
+### SECCIÓN 7: Pruebas de Aceptación del Loop (PRIORIDAD ALTA)
+**Objetivo:** Validar adaptación real, reanudación exacta, aislamiento temporal
+
+**Tests requeridos:**
+1. Adaptación real (dos historiales controlados)
+2. Reanudación exacta (3 generaciones continuas vs interrumpidas)
+3. Aislamiento temporal (alterar año externo no cambia finalista previo)
+4. Descubrimiento estructural (hija válida fuera de la grilla)
+5. Agotamiento (detectar cuando se evaluaron todas las alternativas)
+
+**Estimado:** 1 día
+
+---
+
+## 📋 Plan de Implementación Sugerido
+
+### Fase 1: Loop Adaptativo (2-3 días)
+1. Crear `adaptive_generator.py` con generador determinista
+2. Implementar propuestas de explotación, ablación y exploración
+3. Integrar con persistencia SQLite
+4. Tests básicos del generador
+
+### Fase 2: Modo Continuo (1-2 días)
+1. Extender `research.py` con comando `continuous`
+2. Implementar checkpoints automáticos
+3. Detección de agotamiento
+4. Tests de reanudación exacta
+
+### Fase 3: Walk-Forward Anidado (2 días)
+1. Crear `walk_forward_nested.py`
+2. Implementar aislamiento temporal estricto
+3. Filtrado de memoria por año
+4. Tests de aislamiento temporal
+
+### Fase 4: Comparación y Benchmarks (1-2 días)
+1. Crear `benchmark_comparison.py`
+2. Búsqueda aleatoria como baseline
+3. Comparar contra benchmarks fijos
+4. Reportar variabilidad entre semillas
+
+### Fase 5: Pruebas de Aceptación (1 día)
+1. Crear `tests/test_adaptive_loop.py`
+2. Implementar los 5 tests requeridos
+3. Ejecutar campaña real de demostración
+
+### Fase 6: Documentación y Entrega (1 día)
+1. Actualizar RUNBOOK.md con nuevos comandos
+2. Crear tutorial paso a paso
+3. Generar informe ejecutivo final
+4. Commit final y push
+
+---
+
+## 💰 Estimación Total: 8-11 días de trabajo
+
+### Prioridades Recomendadas
+
+**Alta prioridad (hacer primero):**
+1. Loop Adaptativo (Sección 3)
+2. Modo Continuo (Sección 4)
+3. Pruebas de Aceptación del Loop (Sección 7)
+
+**Media prioridad (después):**
+4. Walk-Forward Anidado (Sección 5)
+5. Comparación con Búsqueda Aleatoria (Sección 6)
+
+---
+
+## 🎯 Objetivo Final
+
+Un **investigador automático de estrategias para SPY** que pueda:
+
+1. Partir de una regla simple
+2. Formular hipótesis basadas en evidencia
+3. Modificar la regla y hacer backtest
+4. Comparar resultado con su padre
+5. Usar la evidencia para decidir qué probar después
+6. Descubrir cuándo QUITAR un filtro
+7. Identificar cuándo una SMA simple rinde igual que estrategia compleja
+8. Decidir cuándo ningún cambio merece adoptarse
+
+**Ejemplo de conducta esperada:**
 ```
-huntsv2/
-├── comparison_env.py              # Motor extendido con stops (653 líneas)
-├── strategy_spec.py               # Especificación JSON + grilla (458 líneas)
-├── experiment_store.py            # Persistencia SQLite (517 líneas)
-├── research.py                    # CLI completo (594 líneas)
-├── tests/
-│   └── test_research.py           # Pruebas de aceptación (522 líneas)
-├── data/
-│   ├── spy_ohlcv_adjusted_2016_2025.csv  # Snapshot OHLCV (230 KB)
-│   ├── research.db                        # Base de datos (3.8 MB)
-│   ├── spy_daily_v1_report_final.json    # Reporte completo
-│   └── spy_daily_v1_walkforward.json     # Walk-forward selection
-├── EXECUTIVE_SUMMARY.md           # Resumen ejecutivo
-├── RESEARCH_RESULTS.md            # Resultados medidos
-├── RUNBOOK.md                     # Guía de uso
-├── DELIVERY_SUMMARY.md            # Resumen técnico
-├── FINAL_CHECKLIST.md             # Verificación de requisitos
-├── README_RESEARCH.md             # Guía rápida
-├── QUICK_START.txt                # Inicio rápido
-├── ENTREGA_FINAL.txt              # Documento consolidado
-├── RESUMEN_EJECUTIVO_FINAL.md     # Este documento
-└── requirements-research.txt      # Dependencias Python
+Padre: entrar cuando el cierre supera la EMA100
+Hipótesis: las entradas con volumen bajo concentran falsas rupturas
+Hija: misma regla, con filtro de volumen relativo ≥ 1.25
+Prueba: comparar padre e hija sobre mismas fechas/costos/capital
+Siguiente decisión:
+  - Si mejora consistentemente → explorar umbral vecino
+  - Si baja drawdown pero sacrifica retorno → registrar intercambio
+  - Si empeora o produce mismos trades → reducir prioridad, probar otra hipótesis
 ```
 
-**Total:** 18 archivos entregados (5 código, 9 documentación, 4 datos)
+---
+
+## 📊 Estado Actual del Proyecto
+
+### Completado ✅
+- [x] Evaluador corregido y probado
+- [x] Infraestructura base (comparison_env, strategy_spec, experiment_store, research)
+- [x] 33/33 pruebas pasando + 7 tests de regresión nuevos
+- [x] Documentación de correcciones
+
+### Pendiente 🚧
+- [ ] Loop adaptativo con generador determinista
+- [ ] Modo continuo con checkpoints
+- [ ] Walk-forward anidado con aislamiento temporal
+- [ ] Comparación con búsqueda aleatoria
+- [ ] Pruebas de aceptación del loop
+- [ ] Campaña real de demostración (3+ generaciones)
+- [ ] Informe final comparativo
 
 ---
 
-## 🎯 Conclusión
+## 🚀 Próximos Pasos Inmediatos
 
-**ENTREGA COMPLETADA EXITOSAMENTE ✅**
-
-El sistema de descubrimiento experimental está:
-
-- ✅ **Implementado** según especificación completa (`HUNTS_RESEARCH_PROMPT.md`)
-- ✅ **Ejecutado** con datos reales (1000 evaluaciones sobre 100 configs)
-- ✅ **Verificado** con pruebas automatizadas (33/33 OK)
-- ✅ **Documentado** con guías y ejemplos (9 archivos Markdown/TXT)
-- ✅ **Listo** para uso inmediato y expansión futura
-
-**Resultado medido:** EMA(200) es la configuración dominante en el período 2016-2025, con mediana de retorno **+17.98%**. Los stops reducen drawdown significativamente (-6.7pp para stop 2%) a costa de menor retorno (-0.75pp). El filtro de volumen relativo no aporta valor en esta grilla.
-
-El proyecto Hunts v2 tiene ahora una base sólida para investigación sistemática de estrategias de trading, con capacidad de reanudación, trazabilidad completa y expansión modular.
+1. **Decidir prioridad:** ¿Comenzar con el Loop Adaptativo (Fase 1)?
+2. **Confirmar alcance:** ¿Incluir todas las secciones o solo las de alta prioridad?
+3. **Definir presupuesto:** ¿Cuántas evaluaciones/generaciones para la campaña de demostración?
 
 ---
 
-**Proyecto Hunts v2 · Diciembre 2026**  
-*Sistema de descubrimiento experimental para estrategias de trading*
+## 📝 Archivos de Referencia
+
+- `EVALUATOR_FIXES_SUMMARY.md`: Detalle de correcciones realizadas
+- `PROXIMOS_PASOS_COMPLETOS.md`: Plan completo de implementación
+- `RUNBOOK.md`: Guía de uso del sistema actual
+- `RESEARCH_RESULTS.md`: Resultados de la campaña spy_daily_v1
+
+---
+
+**¿listo para comenzar con la Fase 1 (Loop Adaptativo)?**
