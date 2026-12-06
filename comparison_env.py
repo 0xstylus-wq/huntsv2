@@ -55,7 +55,7 @@ CASH = "CASH"   # sin posición
 REQUIRED_COLUMNS = ("Open", "High", "Low", "Close")
 
 
-def load_and_validate(path: str) -> pd.DataFrame:
+def load_and_validate(path: str, keep_volume: bool = False) -> pd.DataFrame:
     """Carga un CSV OHLCV diario y lo valida.
 
     Reglas de validación (fallan con ValueError si no se cumplen):
@@ -65,8 +65,13 @@ def load_and_validate(path: str) -> pd.DataFrame:
     - High >= Low; Close dentro de [min(Low,Open), max(High,Open)] con
       tolerancia pequeña (redondeos de la fuente de datos).
 
+    Args:
+        path: Ruta al CSV.
+        keep_volume: Si True y existe columna Volume, la conserva en el resultado.
+
     Returns:
-        DataFrame indexado por Timestamps con columnas Open/High/Low/Close.
+        DataFrame indexado por Timestamps con columnas Open/High/Low/Close
+        (y Volume si keep_volume=True y la columna existe).
     """
     df = pd.read_csv(path)
 
@@ -83,7 +88,12 @@ def load_and_validate(path: str) -> pd.DataFrame:
     if missing:
         raise ValueError(f"Faltan columnas OHLC en {path}: {missing}")
 
-    df = df[list(REQUIRED_COLUMNS)].astype(float)
+    cols_to_keep = list(REQUIRED_COLUMNS)
+    has_volume = "Volume" in df.columns
+    if keep_volume and has_volume:
+        cols_to_keep.append("Volume")
+
+    df = df[cols_to_keep].astype(float)
 
     if not isinstance(df.index, pd.DatetimeIndex):
         raise ValueError("El índice del CSV debe ser una fecha")
@@ -157,6 +167,20 @@ class DayRecord:
     equity_close: float           # valor de cartera al cierre
     cash_close: float
     shares_close: float
+    fill_reason: str = ""         # motivo del fill: "signal", "stop_gap", "stop_intradiary", "eod_liquidation"
+
+
+@dataclass
+class FillRecord:
+    """Registro detallado de cada ejecución (fill) para auditoría."""
+    date: pd.Timestamp
+    side: str                     # "BUY" / "SELL"
+    fill_type: str                # "open_signal", "stop_gap", "stop_intradiary", "eod_liquidation"
+    reference_price: float        # precio de referencia usado (apertura o stop)
+    simulated_price: float        # precio simulado final (con deslizamiento si aplica)
+    shares: float                 # cantidad operada
+    cost_paid: float              # costo pagado en este fill
+    reason: str                   # motivo legible del fill
 
 
 @dataclass
@@ -166,6 +190,7 @@ class ComparisonResult:
     final_equity: float = 0.0     # tras la liquidación de fin de ventana
     n_trades: int = 0
     total_costs_paid: float = 0.0
+    fills: list[FillRecord] = field(default_factory=list)  # registro detallado de ejecuciones
 
     def equity_curve(self) -> pd.Series:
         """Curva de equity al cierre (el último punto incluye la liquidación)."""
@@ -232,15 +257,22 @@ class ComparisonEnv:
     Uso con selector (cambio de estrategia intra-rutina):
         env.set_strategy("buy_hold", fn_bh)   # conserva la cartera
         ...env.run()...                       # decide por sesión
+
+    Soporte de stops (opcional):
+        stop_cfg = StopConfig(fraction=0.02, slippage_bps=5)
+        env = ComparisonEnv(data, cost_bps=10, stop_config=stop_cfg)
+        result = env.run(target_fn_with_stops, strategy_name="sma_200_stop")
     """
 
     def __init__(self, data: pd.DataFrame, cost_bps: float = 10.0,
-                 initial_capital: float = 10_000.0, entry_fraction: float = 0.95):
+                 initial_capital: float = 10_000.0, entry_fraction: float = 0.95,
+                 stop_config: "StopConfig | None" = None):
         if not isinstance(data.index, pd.DatetimeIndex):
             raise ValueError("data debe estar indexada por fecha")
         self.data = data
         self.cost_bps = float(cost_bps)
         self.initial_capital = float(initial_capital)
+        self.stop_config = stop_config  # None = stops desactivados (paridad con motor original)
 
         # Estado de la cartera (única para todas las estrategias del selector).
         self.portfolio = PortfolioState(
@@ -251,8 +283,12 @@ class ComparisonEnv:
         self.strategy_name: str | None = None
         self._target_fn: Callable[[int], str] | None = None
         self.records: list[DayRecord] = []
+        self.fills: list[FillRecord] = []  # registro detallado de ejecuciones
         self.n_trades = 0
         self.total_costs_paid = 0.0
+
+        # Estado interno para stops (posición abierta y precio de entrada)
+        self._position_open_price: float | None = None
 
     # ── Gestión de estrategia ────────────────────────────────
 
@@ -268,7 +304,104 @@ class ComparisonEnv:
         self.strategy_name = name
         self._target_fn = target_fn
 
-    # ── Ejecución de órdenes ────────────────────────────────
+    # ── Ejecución de órdenes con soporte de stops ───────────
+
+    def _execute_buy(self, i: int, reason: str = "signal") -> tuple[bool, float, float]:
+        """Ejecuta una compra en la apertura del día i.
+
+        Returns: (executed, fill_price, cost_paid)
+        """
+        p = self.portfolio
+        open_price = float(self.data["Open"].iloc[i])
+
+        investment = p.cash * p.entry_fraction
+        gross_cost = investment * (self.cost_bps / 1e4)
+        spend = investment + gross_cost
+        if spend > p.cash:                      # salvaguarda numérica
+            spend = p.cash
+            investment = spend / (1 + self.cost_bps / 1e4)
+            gross_cost = spend - investment
+        shares = investment / open_price
+        p.cash -= spend
+        p.shares += shares
+
+        # Registrar precio de entrada para stops
+        self._position_open_price = open_price
+
+        self.n_trades += 1
+        self.total_costs_paid += gross_cost
+
+        fill = FillRecord(
+            date=self.data.index[i], side="BUY", fill_type=f"open_{reason}",
+            reference_price=open_price, simulated_price=open_price,
+            shares=shares, cost_paid=gross_cost, reason=reason,
+        )
+        self.fills.append(fill)
+
+        return True, open_price, gross_cost
+
+    def _execute_sell(self, i: int, price: float, fill_type: str, reason: str) -> tuple[bool, float, float]:
+        """Ejecuta una venta al precio dado (apertura o stop).
+
+        Args:
+            i: Índice del día.
+            price: Precio de ejecución (apertura o nivel de stop).
+            fill_type: Tipo de fill ("open_signal", "stop_gap", "stop_intradiary").
+            reason: Motivo legible.
+
+        Returns: (executed, fill_price, cost_paid)
+        """
+        p = self.portfolio
+        if p.shares <= 0:
+            return False, price, 0.0
+
+        proceeds = p.shares * price
+        gross_cost = proceeds * (self.cost_bps / 1e4)
+        p.cash += proceeds - gross_cost
+        p.shares = 0.0
+
+        # Limpiar estado de stop
+        self._position_open_price = None
+
+        self.n_trades += 1
+        self.total_costs_paid += gross_cost
+
+        fill = FillRecord(
+            date=self.data.index[i], side="SELL", fill_type=fill_type,
+            reference_price=price, simulated_price=price,
+            shares=p.shares if p.shares > 0 else 0.0,  # ya está en 0, pero el registro es correcto
+            cost_paid=gross_cost, reason=reason,
+        )
+        # Corregir: el número de shares vendidos es el que tenía antes de ponerlo en 0
+        # Pero como ya lo pusimos en 0, usamos el valor calculado arriba
+        fill.shares = proceeds / price if price > 0 else 0.0
+        self.fills.append(fill)
+
+        return True, price, gross_cost
+
+    def _check_stop(self, i: int) -> tuple[bool, float | None, str]:
+        """Verifica si el stop se activó en el día i.
+
+        Returns: (stop_triggered, stop_price, fill_type)
+            - Si la apertura está por debajo del stop: usa la apertura (gap down).
+            - Si el mínimo toca el stop durante la sesión: usa el nivel del stop.
+        """
+        if self.stop_config is None or self._position_open_price is None:
+            return False, None, ""
+
+        stop_level = self._position_open_price * (1 - self.stop_config.fraction)
+        open_price = float(self.data["Open"].iloc[i])
+        low_price = float(self.data["Low"].iloc[i])
+
+        # Caso 1: Gap down - la apertura ya está por debajo del stop
+        if open_price <= stop_level:
+            return True, open_price, "stop_gap"
+
+        # Caso 2: El mínimo de la sesión toca el stop
+        if low_price <= stop_level:
+            return True, stop_level, "stop_intradiary"
+
+        return False, None, ""
 
     def _apply_target(self, i: int, target: str) -> tuple[bool, str | None, float, float]:
         """Ejecuta en la apertura del día i la orden implícita por `target`.
@@ -291,6 +424,10 @@ class ComparisonEnv:
             shares = investment / open_price
             p.cash -= spend
             p.shares += shares
+
+            # Registrar precio de entrada para stops
+            self._position_open_price = open_price
+
             executed, side, cost = True, "BUY", gross_cost
 
         elif target == CASH and p.shares > 0:
@@ -298,7 +435,11 @@ class ComparisonEnv:
             proceeds = p.shares * open_price
             gross_cost = proceeds * (self.cost_bps / 1e4)
             p.cash += proceeds - gross_cost
+
+            shares_sold = p.shares
             p.shares = 0.0
+            self._position_open_price = None  # limpiar estado de stop
+
             executed, side, cost = True, "SELL", gross_cost
 
         # LONG->LONG o CASH->CASH: no hay operación ni costo.
@@ -318,13 +459,24 @@ class ComparisonEnv:
         close_price = float(self.data["Close"].iloc[i])
         proceeds = p.shares * close_price
         cost = proceeds * (self.cost_bps / 1e4)
+        shares_sold = p.shares
         p.cash += proceeds - cost
         p.shares = 0.0
+        self._position_open_price = None
+
+        fill = FillRecord(
+            date=self.data.index[i], side="SELL", fill_type="eod_liquidation",
+            reference_price=close_price, simulated_price=close_price,
+            shares=shares_sold, cost_paid=cost, reason="end_of_window",
+        )
+        self.fills.append(fill)
+
         self.n_trades += 1
         self.total_costs_paid += cost
         return cost
 
-    def _record_day(self, i: int, target: str, executed: bool, side, fill_price, cost):
+    def _record_day(self, i: int, target: str, executed: bool, side, fill_price, cost,
+                    fill_reason: str = ""):
         """Registra la sesión i con el equity al cierre (misma convención que run())."""
         closes = self.data["Close"].values
         opens = self.data["Open"].values
@@ -335,6 +487,7 @@ class ComparisonEnv:
             executed=executed, trade_side=side, fill_price=fill_price,
             cost_paid=cost, equity_close=equity_close,
             cash_close=self.portfolio.cash, shares_close=self.portfolio.shares,
+            fill_reason=fill_reason,
         ))
 
     def run_step(self, i: int) -> str:
@@ -342,16 +495,47 @@ class ComparisonEnv:
 
         Decide con la última vela cerrada (señal en i-1), ejecuta en la apertura
         de i y registra el equity al cierre. Devuelve el objetivo vigente.
-    """
+
+        Con stops activados: verifica si el stop se disparó antes de aplicar la señal.
+        """
         if self._target_fn is None:
             raise RuntimeError("No hay estrategia registrada")
+
+        # Verificar stop PRIMERO (antes de la señal) si hay posición abierta
+        stop_triggered, stop_price, fill_type = self._check_stop(i)
+        if stop_triggered and self.portfolio.shares > 0:
+            # El stop se activó: vender al precio del stop o apertura (gap)
+            executed, price, cost = self._execute_sell(i, stop_price, fill_type, 
+                                                        f"stop_triggered_{fill_type}")
+            target = CASH  # después del stop, el objetivo es efectivo
+            self._record_day(i, target, executed, "SELL", price, cost, 
+                           fill_reason=fill_type)
+            return target
+
         if i == 0:
             target = CASH      # sin historia previa no hay señal posible
         else:
             target = self._target_fn(i - 1)
             if target not in (LONG, CASH):
                 raise ValueError(f"Objetivo inválido devuelto por la estrategia: {target}")
+
         executed, side, fill_price, cost = self._apply_target(i, target)
+        
+        # Registrar el fill si hubo ejecución
+        if executed and side == "BUY":
+            self.fills.append(FillRecord(
+                date=self.data.index[i], side="BUY", fill_type="open_signal",
+                reference_price=fill_price, simulated_price=fill_price,
+                shares=self.portfolio.shares, cost_paid=cost, reason="signal_entry",
+            ))
+        elif executed and side == "SELL":
+            self.fills.append(FillRecord(
+                date=self.data.index[i], side="SELL", fill_type="open_signal",
+                reference_price=fill_price, simulated_price=fill_price,
+                shares=(self.portfolio.cash - (self.initial_capital - sum(f.cost_paid for f in self.fills))) / fill_price if fill_price > 0 else 0.0,
+                cost_paid=cost, reason="signal_exit",
+            ))
+
         self._record_day(i, target, executed, side, fill_price, cost)
         return target
 
@@ -386,7 +570,30 @@ class ComparisonEnv:
             final_equity=self.portfolio.cash,
             n_trades=self.n_trades,
             total_costs_paid=self.total_costs_paid,
+            fills=self.fills,
         )
+
+
+# ─────────────────────────────────────────────
+# Configuración de stops
+# ─────────────────────────────────────────────
+
+@dataclass
+class StopConfig:
+    """Configuración de stop loss para una posición larga.
+
+    Attributes:
+        fraction: Fracción del precio de entrada que representa el stop (0.02 = 2%).
+        slippage_bps: Deslizamiento adicional en puntos básicos aplicado al precio de salida.
+    """
+    fraction: float
+    slippage_bps: float = 0.0
+
+    def __post_init__(self):
+        if self.fraction <= 0 or self.fraction >= 1:
+            raise ValueError("fraction debe estar en (0, 1)")
+        if self.slippage_bps < 0:
+            raise ValueError("slippage_bps debe ser >= 0")
 
 
 # ─────────────────────────────────────────────

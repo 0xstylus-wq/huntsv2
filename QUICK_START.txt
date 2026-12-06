@@ -1,0 +1,197 @@
+================================================================================
+HUNTS V2 · GUÍA DE INICIO RÁPIDO
+Sistema de descubrimiento experimental para estrategias de trading
+================================================================================
+
+INSTALACIÓN
+================================================================================
+
+1. Crear entorno virtual (Python 3.14+)
+   $ python3.14 -m venv .venv
+   $ source .venv/bin/activate
+
+2. Instalar dependencias
+   $ pip install -r requirements-research.txt
+
+3. Verificar instalación
+   $ python -m unittest discover -s tests -v
+   
+   Esperado: "Ran 33 tests in X.XXXs ... OK"
+
+
+EJECUCIÓN COMPLETA (PRIMERA VEZ)
+================================================================================
+
+# Paso 1: Inicializar campaña y ejecutar primer lote (50 evaluaciones)
+$ python research.py run --campaign spy_daily_v1 --max-evals 50
+
+Salida esperada:
+  ✅ Campaña 'spy_daily_v1' inicializada:
+     - 100 configuraciones
+     - 10 ventanas walk-forward
+     - 1000 evaluaciones pendientes
+  🔄 Ejecutando 50 evaluaciones (máximo 50)...
+  ✅ Ejecutadas 50 evaluaciones
+
+# Paso 2: Completar la grilla (950 evaluaciones restantes)
+$ python research.py resume --campaign spy_daily_v1 --max-evals 950
+
+Salida esperada:
+  🔄 Ejecutando 950 evaluaciones (máximo 950)...
+     ... 10/950 completadas
+     ... 20/950 completadas
+     ...
+  ✅ Ejecutadas 950 evaluaciones
+
+# Paso 3: Ver reporte completo
+$ python research.py report --campaign spy_daily_v1
+
+Salida esperada:
+  ========================================================================
+    REPORTE DE CAMPAÑA: spy_daily_v1
+  ========================================================================
+  
+  📊 Estado: active
+  
+  📈 Estadísticas:
+     Total evaluaciones: 1000
+     Completadas:        1000
+     Fallidas:           0
+     Pendientes:         0
+     Configs únicas:     100
+  
+  🏆 Ranking exploratorio (top 10 por mediana de retorno):
+     1. ema_200                        mediana= +17.98% ...
+
+
+GUÍA DE USO RÁPIDO
+================================================================================
+
+COMANDO: run
+------------
+Inicializa una campaña nueva y ejecuta evaluaciones pendientes.
+
+$ python research.py run --campaign <nombre> --max-evals <N>
+
+Ejemplo:
+$ python research.py run --campaign mi_campaigna --max-evals 100
+
+
+COMANDO: resume
+---------------
+Reanuda una campaña interrumpida o ejecuta más evaluaciones.
+
+$ python research.py resume --campaign <nombre> --max-evals <N>
+
+Ejemplo:
+$ python research.py resume --campaign mi_campaigna --max-evals 200
+
+
+COMANDO: report
+---------------
+Genera reporte con estadísticas y ranking exploratorio.
+
+$ python research.py report --campaign <nombre> [--output <archivo.json>]
+
+Ejemplos:
+$ python research.py report --campaign spy_daily_v1
+$ python research.py report --campaign spy_daily_v1 --output data/mi_reporte.json
+
+
+COMANDO: walkforward
+--------------------
+Ejecuta selección walk-forward año por año (2019-2025).
+
+$ python research.py walkforward --campaign <nombre> [--output <archivo.json>]
+
+Ejemplos:
+$ python research.py walkforward --campaign spy_daily_v1
+$ python research.py walkforward --campaign spy_daily_v1 --output data/walkforward.json
+
+
+PRUEBAS
+================================================================================
+
+Ejecutar todas las pruebas (33 tests):
+$ python -m unittest discover -s tests -v
+
+Ejecutar solo las pruebas de research:
+$ python -m unittest tests.test_research -v
+
+Ejecutar una prueba específica:
+$ python -m unittest tests.test_research.TestStopExecution.test_gap_down_uses_open_price -v
+
+
+ESTRUCTURA DE ARCHIVOS
+================================================================================
+
+huntsv2/
+├── research.py              # CLI principal (run/resume/report/walkforward)
+├── comparison_env.py        # Motor de ejecución con stops
+├── strategy_spec.py         # Especificación JSON + grilla de 100 configs
+├── experiment_store.py      # Persistencia SQLite reanudable
+├── tests/
+│   └── test_research.py     # Pruebas de aceptación (17 tests)
+├── data/
+│   ├── spy_ohlcv_adjusted_2016_2025.csv  # Datos OHLCV con volumen
+│   ├── research.db                        # Base de datos SQLite
+│   └── *.json                             # Reportes generados
+└── *.md                     # Documentación
+
+
+DOCUMENTACIÓN DISPONIBLE
+================================================================================
+
+- EXECUTIVE_SUMMARY.md    → Resumen ejecutivo de la entrega
+- RESEARCH_RESULTS.md     → Resultados medidos de la campaña spy_daily_v1
+- RUNBOOK.md              → Guía completa de uso y solución de problemas
+- DELIVERY_SUMMARY.md     → Resumen técnico detallado
+- FINAL_CHECKLIST.md      → Verificación requisito por requisito
+- README_RESEARCH.md      → Guía rápida de inicio
+- DELIVERY_MANIFEST.txt   → Manifiesto completo de archivos entregados
+
+
+SOLUCIÓN DE PROBLEMAS
+================================================================================
+
+Problema: "La campaña ya existe"
+Solución: Eliminar la base de datos y reinicializar
+  $ rm data/research.db
+  $ python research.py run --campaign spy_daily_v1 --max-evals 50
+
+Problema: "No se encuentran las dependencias"
+Solución: Reinstalar dependencias
+  $ pip install -r requirements-research.txt --upgrade
+
+Problema: "Las pruebas fallan"
+Solución: Verificar que el entorno virtual esté activado
+  $ source .venv/bin/activate
+  $ python -m unittest discover -s tests -v
+
+
+RESULTADOS ESPERADOS
+================================================================================
+
+Campaña spy_daily_v1 (ya ejecutada):
+- 100 configuraciones evaluadas
+- 1000 evaluaciones completadas exitosamente
+- Mejor config: EMA(200) con mediana de retorno +17.98%
+- Stops reducen drawdown ~6.7pp a costa de ~0.75pp de retorno
+- Filtro de volumen no aporta valor en esta grilla
+
+Walk-forward selection (2019-2025):
+- 7 años seleccionados
+- Exceso de retorno positivo en 6 de 7 años
+- Único año negativo: 2022 (-10.79% de exceso)
+
+
+SOPORTE
+================================================================================
+
+Para más detalles, consultar:
+1. RUNBOOK.md - Guía completa de uso
+2. RESEARCH_RESULTS.md - Resultados medidos
+3. EXECUTIVE_SUMMARY.md - Resumen ejecutivo
+
+Proyecto Hunts v2 · Diciembre 2026
+================================================================================
