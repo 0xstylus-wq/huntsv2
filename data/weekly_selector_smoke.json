@@ -1,0 +1,1068 @@
+{
+  "experiment": "weekly_strategy_selector",
+  "generated_at": "2026-12-06T05:53:18",
+  "data_file": "data/spy_2011_2025-12-31.csv",
+  "csv_sha256": "b12bb112defee40c578696f9f0fe2b33a7c245da662ec56c677fce11ccc061e5",
+  "n_sessions": 3772,
+  "data_range": [
+    "2011-01-03",
+    "2025-12-31"
+  ],
+  "params": {
+    "first_test_year": 2025,
+    "end": "2025-12-31",
+    "seeds": [
+      11
+    ],
+    "timesteps": 512,
+    "cost_bps": 10.0,
+    "initial_capital": 10000.0,
+    "train_years": 3,
+    "sma_variants": [
+      100,
+      150,
+      200
+    ],
+    "momentum_variants": [
+      21,
+      63,
+      126
+    ],
+    "simple_selector_weeks": 8,
+    "ppo_policy": "MLP [32, 32]",
+    "ppo_n_steps": 128,
+    "ppo_batch_size": 32,
+    "ppo_learning_rate": 0.0003,
+    "ppo_gamma": 0.97
+  },
+  "folds": [
+    {
+      "year": 2025,
+      "train_range": [
+        "2022-01-03",
+        "2024-12-31"
+      ],
+      "test_range": [
+        "2025-01-02",
+        "2025-12-31"
+      ],
+      "variant_selection": {
+        "eval_window": [
+          "2024-01-02",
+          "2024-12-31"
+        ],
+        "all_variants": {
+          "sma": [
+            {
+              "name": "sma_100",
+              "net_return_pct": 23.9201,
+              "sharpe": 1.2868,
+              "max_drawdown_pct": 8.0812,
+              "n_trades": 6,
+              "turnover_flips": 5,
+              "costs_paid": 61.18
+            },
+            {
+              "name": "sma_150",
+              "net_return_pct": 30.9298,
+              "sharpe": 1.6341,
+              "max_drawdown_pct": 8.0838,
+              "n_trades": 4,
+              "turnover_flips": 3,
+              "costs_paid": 40.89
+            },
+            {
+              "name": "sma_200",
+              "net_return_pct": 22.7081,
+              "sharpe": 1.316,
+              "max_drawdown_pct": 8.0579,
+              "n_trades": 2,
+              "turnover_flips": 1,
+              "costs_paid": 21.29
+            }
+          ],
+          "momentum": [
+            {
+              "name": "momentum_21",
+              "net_return_pct": 19.5242,
+              "sharpe": 1.121,
+              "max_drawdown_pct": 9.3944,
+              "n_trades": 30,
+              "turnover_flips": 30,
+              "costs_paid": 309.21
+            },
+            {
+              "name": "momentum_63",
+              "net_return_pct": 24.5333,
+              "sharpe": 1.2616,
+              "max_drawdown_pct": 8.0735,
+              "n_trades": 6,
+              "turnover_flips": 5,
+              "costs_paid": 58.46
+            },
+            {
+              "name": "momentum_126",
+              "net_return_pct": 29.538,
+              "sharpe": 1.4722,
+              "max_drawdown_pct": 8.0976,
+              "n_trades": 4,
+              "turnover_flips": 3,
+              "costs_paid": 39.76
+            }
+          ]
+        },
+        "best_sma": "sma_150",
+        "best_momentum": "momentum_126"
+      },
+      "menu": [
+        "buy_hold",
+        "sma_150",
+        "momentum_126",
+        "cash"
+      ],
+      "best_fixed_rule_train": "buy_hold",
+      "test_fixed_rules": {
+        "fixed:buy_hold": {
+          "strategy": "buy_hold",
+          "net_return_pct": 15.057,
+          "sharpe": 0.8611,
+          "max_drawdown_pct": 18.103,
+          "n_trades": 2,
+          "costs_paid": 20.53,
+          "exposure_fraction": 0.996,
+          "final_equity": 11505.7
+        },
+        "fixed:sma_150": {
+          "strategy": "sma_150",
+          "net_return_pct": 6.4292,
+          "sharpe": 0.9739,
+          "max_drawdown_pct": 4.8396,
+          "n_trades": 2,
+          "costs_paid": 19.66,
+          "exposure_fraction": 0.4,
+          "final_equity": 10642.92
+        },
+        "fixed:momentum_126": {
+          "strategy": "momentum_126",
+          "net_return_pct": 8.824,
+          "sharpe": 1.2154,
+          "max_drawdown_pct": 4.8447,
+          "n_trades": 2,
+          "costs_paid": 19.9,
+          "exposure_fraction": 0.492,
+          "final_equity": 10882.4
+        },
+        "fixed:cash": {
+          "strategy": "cash",
+          "net_return_pct": 0.0,
+          "sharpe": 0.0,
+          "max_drawdown_pct": 0.0,
+          "n_trades": 0,
+          "costs_paid": 0.0,
+          "exposure_fraction": 0.0,
+          "final_equity": 10000.0
+        }
+      },
+      "test_simple_selector": {
+        "net_return_pct": 9.5813,
+        "sharpe": 0.9671,
+        "max_drawdown_pct": 7.5829,
+        "n_trades": 6,
+        "costs_paid": 59.11,
+        "exposure_fraction": 0.804,
+        "n_strategy_switches": 6,
+        "final_equity": 10947.71,
+        "weekly_log": [
+          {
+            "week": 0,
+            "start": "2025-01-02",
+            "end": "2025-01-03",
+            "strategy": "buy_hold",
+            "reason": "fallback_train",
+            "equity_close": 10061.97
+          },
+          {
+            "week": 1,
+            "start": "2025-01-06",
+            "end": "2025-01-10",
+            "strategy": "buy_hold",
+            "reason": "fallback_train",
+            "equity_close": 9876.67
+          },
+          {
+            "week": 2,
+            "start": "2025-01-13",
+            "end": "2025-01-17",
+            "strategy": "buy_hold",
+            "reason": "fallback_train",
+            "equity_close": 10153.0
+          },
+          {
+            "week": 3,
+            "start": "2025-01-21",
+            "end": "2025-01-24",
+            "strategy": "buy_hold",
+            "reason": "fallback_train",
+            "equity_close": 10321.0
+          },
+          {
+            "week": 4,
+            "start": "2025-01-27",
+            "end": "2025-01-31",
+            "strategy": "buy_hold",
+            "reason": "fallback_train",
+            "equity_close": 10221.56
+          },
+          {
+            "week": 5,
+            "start": "2025-02-03",
+            "end": "2025-02-07",
+            "strategy": "buy_hold",
+            "reason": "fallback_train",
+            "equity_close": 10204.58
+          },
+          {
+            "week": 6,
+            "start": "2025-02-10",
+            "end": "2025-02-14",
+            "strategy": "buy_hold",
+            "reason": "fallback_train",
+            "equity_close": 10348.98
+          },
+          {
+            "week": 7,
+            "start": "2025-02-18",
+            "end": "2025-02-21",
+            "strategy": "buy_hold",
+            "reason": "fallback_train",
+            "equity_close": 10191.16
+          },
+          {
+            "week": 8,
+            "start": "2025-02-24",
+            "end": "2025-02-28",
+            "strategy": "buy_hold",
+            "reason": "tie_keep_active",
+            "equity_close": 10098.03
+          },
+          {
+            "week": 9,
+            "start": "2025-03-03",
+            "end": "2025-03-07",
+            "strategy": "buy_hold",
+            "reason": "tie_keep_active",
+            "equity_close": 9802.77
+          },
+          {
+            "week": 10,
+            "start": "2025-03-10",
+            "end": "2025-03-14",
+            "strategy": "sma_150",
+            "reason": "best_8w",
+            "equity_close": 9658.9
+          },
+          {
+            "week": 11,
+            "start": "2025-03-17",
+            "end": "2025-03-21",
+            "strategy": "sma_150",
+            "reason": "best_8w",
+            "equity_close": 9658.9
+          },
+          {
+            "week": 12,
+            "start": "2025-03-24",
+            "end": "2025-03-28",
+            "strategy": "sma_150",
+            "reason": "best_8w",
+            "equity_close": 9658.9
+          },
+          {
+            "week": 13,
+            "start": "2025-03-31",
+            "end": "2025-04-04",
+            "strategy": "sma_150",
+            "reason": "best_8w",
+            "equity_close": 9658.9
+          },
+          {
+            "week": 14,
+            "start": "2025-04-07",
+            "end": "2025-04-11",
+            "strategy": "sma_150",
+            "reason": "best_8w",
+            "equity_close": 9658.9
+          },
+          {
+            "week": 15,
+            "start": "2025-04-14",
+            "end": "2025-04-17",
+            "strategy": "sma_150",
+            "reason": "best_8w",
+            "equity_close": 9658.9
+          },
+          {
+            "week": 16,
+            "start": "2025-04-21",
+            "end": "2025-04-25",
+            "strategy": "sma_150",
+            "reason": "best_8w",
+            "equity_close": 9658.9
+          },
+          {
+            "week": 17,
+            "start": "2025-04-28",
+            "end": "2025-05-02",
+            "strategy": "sma_150",
+            "reason": "best_8w",
+            "equity_close": 9658.9
+          },
+          {
+            "week": 18,
+            "start": "2025-05-05",
+            "end": "2025-05-09",
+            "strategy": "sma_150",
+            "reason": "best_8w",
+            "equity_close": 9658.9
+          },
+          {
+            "week": 19,
+            "start": "2025-05-12",
+            "end": "2025-05-16",
+            "strategy": "buy_hold",
+            "reason": "tie_keep_active",
+            "equity_close": 9850.62
+          },
+          {
+            "week": 20,
+            "start": "2025-05-19",
+            "end": "2025-05-23",
+            "strategy": "buy_hold",
+            "reason": "tie_keep_active",
+            "equity_close": 9612.49
+          },
+          {
+            "week": 21,
+            "start": "2025-05-27",
+            "end": "2025-05-30",
+            "strategy": "buy_hold",
+            "reason": "tie_keep_active",
+            "equity_close": 9774.71
+          },
+          {
+            "week": 22,
+            "start": "2025-06-02",
+            "end": "2025-06-06",
+            "strategy": "buy_hold",
+            "reason": "tie_keep_active",
+            "equity_close": 9928.57
+          },
+          {
+            "week": 23,
+            "start": "2025-06-09",
+            "end": "2025-06-13",
+            "strategy": "buy_hold",
+            "reason": "tie_keep_active",
+            "equity_close": 9894.8
+          },
+          {
+            "week": 24,
+            "start": "2025-06-16",
+            "end": "2025-06-20",
+            "strategy": "buy_hold",
+            "reason": "tie_keep_active",
+            "equity_close": 9851.88
+          },
+          {
+            "week": 25,
+            "start": "2025-06-23",
+            "end": "2025-06-27",
+            "strategy": "buy_hold",
+            "reason": "tie_keep_active",
+            "equity_close": 10177.43
+          },
+          {
+            "week": 26,
+            "start": "2025-06-30",
+            "end": "2025-07-03",
+            "strategy": "buy_hold",
+            "reason": "tie_keep_active",
+            "equity_close": 10342.03
+          },
+          {
+            "week": 27,
+            "start": "2025-07-07",
+            "end": "2025-07-11",
+            "strategy": "buy_hold",
+            "reason": "tie_keep_active",
+            "equity_close": 10314.88
+          },
+          {
+            "week": 28,
+            "start": "2025-07-14",
+            "end": "2025-07-18",
+            "strategy": "buy_hold",
+            "reason": "tie_keep_active",
+            "equity_close": 10377.37
+          },
+          {
+            "week": 29,
+            "start": "2025-07-21",
+            "end": "2025-07-25",
+            "strategy": "buy_hold",
+            "reason": "tie_keep_active",
+            "equity_close": 10527.61
+          },
+          {
+            "week": 30,
+            "start": "2025-07-28",
+            "end": "2025-08-01",
+            "strategy": "buy_hold",
+            "reason": "tie_keep_active",
+            "equity_close": 10284.9
+          },
+          {
+            "week": 31,
+            "start": "2025-08-04",
+            "end": "2025-08-08",
+            "strategy": "buy_hold",
+            "reason": "tie_keep_active",
+            "equity_close": 10528.87
+          },
+          {
+            "week": 32,
+            "start": "2025-08-11",
+            "end": "2025-08-15",
+            "strategy": "buy_hold",
+            "reason": "tie_keep_active",
+            "equity_close": 10627.65
+          },
+          {
+            "week": 33,
+            "start": "2025-08-18",
+            "end": "2025-08-22",
+            "strategy": "buy_hold",
+            "reason": "tie_keep_active",
+            "equity_close": 10657.16
+          },
+          {
+            "week": 34,
+            "start": "2025-08-25",
+            "end": "2025-08-29",
+            "strategy": "buy_hold",
+            "reason": "tie_keep_active",
+            "equity_close": 10653.06
+          },
+          {
+            "week": 35,
+            "start": "2025-09-02",
+            "end": "2025-09-05",
+            "strategy": "momentum_126",
+            "reason": "best_8w",
+            "equity_close": 10687.62
+          },
+          {
+            "week": 36,
+            "start": "2025-09-08",
+            "end": "2025-09-12",
+            "strategy": "buy_hold",
+            "reason": "tie_keep_active",
+            "equity_close": 10848.11
+          },
+          {
+            "week": 37,
+            "start": "2025-09-15",
+            "end": "2025-09-19",
+            "strategy": "buy_hold",
+            "reason": "tie_keep_active",
+            "equity_close": 10947.37
+          },
+          {
+            "week": 38,
+            "start": "2025-09-22",
+            "end": "2025-09-26",
+            "strategy": "buy_hold",
+            "reason": "tie_keep_active",
+            "equity_close": 10917.7
+          },
+          {
+            "week": 39,
+            "start": "2025-09-29",
+            "end": "2025-10-03",
+            "strategy": "buy_hold",
+            "reason": "tie_keep_active",
+            "equity_close": 11034.32
+          },
+          {
+            "week": 40,
+            "start": "2025-10-06",
+            "end": "2025-10-10",
+            "strategy": "buy_hold",
+            "reason": "tie_keep_active",
+            "equity_close": 10778.83
+          },
+          {
+            "week": 41,
+            "start": "2025-10-13",
+            "end": "2025-10-17",
+            "strategy": "buy_hold",
+            "reason": "tie_keep_active",
+            "equity_close": 10958.26
+          },
+          {
+            "week": 42,
+            "start": "2025-10-20",
+            "end": "2025-10-24",
+            "strategy": "buy_hold",
+            "reason": "tie_keep_active",
+            "equity_close": 11161.2
+          },
+          {
+            "week": 43,
+            "start": "2025-10-27",
+            "end": "2025-10-31",
+            "strategy": "buy_hold",
+            "reason": "tie_keep_active",
+            "equity_close": 11237.1
+          },
+          {
+            "week": 44,
+            "start": "2025-11-03",
+            "end": "2025-11-07",
+            "strategy": "buy_hold",
+            "reason": "tie_keep_active",
+            "equity_close": 11062.09
+          },
+          {
+            "week": 45,
+            "start": "2025-11-10",
+            "end": "2025-11-14",
+            "strategy": "buy_hold",
+            "reason": "tie_keep_active",
+            "equity_close": 11077.24
+          },
+          {
+            "week": 46,
+            "start": "2025-11-17",
+            "end": "2025-11-21",
+            "strategy": "buy_hold",
+            "reason": "tie_keep_active",
+            "equity_close": 10873.68
+          },
+          {
+            "week": 47,
+            "start": "2025-11-24",
+            "end": "2025-11-28",
+            "strategy": "cash",
+            "reason": "best_8w",
+            "equity_close": 10920.97
+          },
+          {
+            "week": 48,
+            "start": "2025-12-01",
+            "end": "2025-12-05",
+            "strategy": "buy_hold",
+            "reason": "tie_keep_active",
+            "equity_close": 11015.75
+          },
+          {
+            "week": 49,
+            "start": "2025-12-08",
+            "end": "2025-12-12",
+            "strategy": "buy_hold",
+            "reason": "tie_keep_active",
+            "equity_close": 10955.69
+          },
+          {
+            "week": 50,
+            "start": "2025-12-15",
+            "end": "2025-12-19",
+            "strategy": "buy_hold",
+            "reason": "tie_keep_active",
+            "equity_close": 10937.81
+          },
+          {
+            "week": 51,
+            "start": "2025-12-22",
+            "end": "2025-12-26",
+            "strategy": "buy_hold",
+            "reason": "tie_keep_active",
+            "equity_close": 11086.37
+          },
+          {
+            "week": 52,
+            "start": "2025-12-29",
+            "end": "2025-12-31",
+            "strategy": "buy_hold",
+            "reason": "tie_keep_active",
+            "equity_close": 10958.13
+          }
+        ]
+      },
+      "test_ppo_seeds": [
+        {
+          "net_return_pct": 8.928,
+          "sharpe": 1.2304,
+          "max_drawdown_pct": 4.8447,
+          "n_trades": 2,
+          "costs_paid": 19.9,
+          "exposure_fraction": 0.492,
+          "n_strategy_switches": 0,
+          "final_equity": 10882.4,
+          "weekly_log": [
+            {
+              "week": 0,
+              "start": "2025-01-02",
+              "end": "2025-01-03",
+              "strategy": "momentum_126",
+              "reason": "ppo",
+              "equity_close": 10000.0
+            },
+            {
+              "week": 1,
+              "start": "2025-01-06",
+              "end": "2025-01-10",
+              "strategy": "momentum_126",
+              "reason": "ppo",
+              "equity_close": 10000.0
+            },
+            {
+              "week": 2,
+              "start": "2025-01-13",
+              "end": "2025-01-17",
+              "strategy": "momentum_126",
+              "reason": "ppo",
+              "equity_close": 10000.0
+            },
+            {
+              "week": 3,
+              "start": "2025-01-21",
+              "end": "2025-01-24",
+              "strategy": "momentum_126",
+              "reason": "ppo",
+              "equity_close": 10000.0
+            },
+            {
+              "week": 4,
+              "start": "2025-01-27",
+              "end": "2025-01-31",
+              "strategy": "momentum_126",
+              "reason": "ppo",
+              "equity_close": 10000.0
+            },
+            {
+              "week": 5,
+              "start": "2025-02-03",
+              "end": "2025-02-07",
+              "strategy": "momentum_126",
+              "reason": "ppo",
+              "equity_close": 10000.0
+            },
+            {
+              "week": 6,
+              "start": "2025-02-10",
+              "end": "2025-02-14",
+              "strategy": "momentum_126",
+              "reason": "ppo",
+              "equity_close": 10000.0
+            },
+            {
+              "week": 7,
+              "start": "2025-02-18",
+              "end": "2025-02-21",
+              "strategy": "momentum_126",
+              "reason": "ppo",
+              "equity_close": 10000.0
+            },
+            {
+              "week": 8,
+              "start": "2025-02-24",
+              "end": "2025-02-28",
+              "strategy": "momentum_126",
+              "reason": "ppo",
+              "equity_close": 10000.0
+            },
+            {
+              "week": 9,
+              "start": "2025-03-03",
+              "end": "2025-03-07",
+              "strategy": "momentum_126",
+              "reason": "ppo",
+              "equity_close": 10000.0
+            },
+            {
+              "week": 10,
+              "start": "2025-03-10",
+              "end": "2025-03-14",
+              "strategy": "momentum_126",
+              "reason": "ppo",
+              "equity_close": 10000.0
+            },
+            {
+              "week": 11,
+              "start": "2025-03-17",
+              "end": "2025-03-21",
+              "strategy": "momentum_126",
+              "reason": "ppo",
+              "equity_close": 10000.0
+            },
+            {
+              "week": 12,
+              "start": "2025-03-24",
+              "end": "2025-03-28",
+              "strategy": "momentum_126",
+              "reason": "ppo",
+              "equity_close": 10000.0
+            },
+            {
+              "week": 13,
+              "start": "2025-03-31",
+              "end": "2025-04-04",
+              "strategy": "momentum_126",
+              "reason": "ppo",
+              "equity_close": 10000.0
+            },
+            {
+              "week": 14,
+              "start": "2025-04-07",
+              "end": "2025-04-11",
+              "strategy": "momentum_126",
+              "reason": "ppo",
+              "equity_close": 10000.0
+            },
+            {
+              "week": 15,
+              "start": "2025-04-14",
+              "end": "2025-04-17",
+              "strategy": "momentum_126",
+              "reason": "ppo",
+              "equity_close": 10000.0
+            },
+            {
+              "week": 16,
+              "start": "2025-04-21",
+              "end": "2025-04-25",
+              "strategy": "momentum_126",
+              "reason": "ppo",
+              "equity_close": 10000.0
+            },
+            {
+              "week": 17,
+              "start": "2025-04-28",
+              "end": "2025-05-02",
+              "strategy": "momentum_126",
+              "reason": "ppo",
+              "equity_close": 10000.0
+            },
+            {
+              "week": 18,
+              "start": "2025-05-05",
+              "end": "2025-05-09",
+              "strategy": "momentum_126",
+              "reason": "ppo",
+              "equity_close": 10000.0
+            },
+            {
+              "week": 19,
+              "start": "2025-05-12",
+              "end": "2025-05-16",
+              "strategy": "momentum_126",
+              "reason": "ppo",
+              "equity_close": 10000.0
+            },
+            {
+              "week": 20,
+              "start": "2025-05-19",
+              "end": "2025-05-23",
+              "strategy": "momentum_126",
+              "reason": "ppo",
+              "equity_close": 10000.0
+            },
+            {
+              "week": 21,
+              "start": "2025-05-27",
+              "end": "2025-05-30",
+              "strategy": "momentum_126",
+              "reason": "ppo",
+              "equity_close": 10000.0
+            },
+            {
+              "week": 22,
+              "start": "2025-06-02",
+              "end": "2025-06-06",
+              "strategy": "momentum_126",
+              "reason": "ppo",
+              "equity_close": 10000.0
+            },
+            {
+              "week": 23,
+              "start": "2025-06-09",
+              "end": "2025-06-13",
+              "strategy": "momentum_126",
+              "reason": "ppo",
+              "equity_close": 10000.0
+            },
+            {
+              "week": 24,
+              "start": "2025-06-16",
+              "end": "2025-06-20",
+              "strategy": "momentum_126",
+              "reason": "ppo",
+              "equity_close": 10000.0
+            },
+            {
+              "week": 25,
+              "start": "2025-06-23",
+              "end": "2025-06-27",
+              "strategy": "momentum_126",
+              "reason": "ppo",
+              "equity_close": 10000.0
+            },
+            {
+              "week": 26,
+              "start": "2025-06-30",
+              "end": "2025-07-03",
+              "strategy": "momentum_126",
+              "reason": "ppo",
+              "equity_close": 10000.0
+            },
+            {
+              "week": 27,
+              "start": "2025-07-07",
+              "end": "2025-07-11",
+              "strategy": "momentum_126",
+              "reason": "ppo",
+              "equity_close": 10003.47
+            },
+            {
+              "week": 28,
+              "start": "2025-07-14",
+              "end": "2025-07-18",
+              "strategy": "momentum_126",
+              "reason": "ppo",
+              "equity_close": 10063.87
+            },
+            {
+              "week": 29,
+              "start": "2025-07-21",
+              "end": "2025-07-25",
+              "strategy": "momentum_126",
+              "reason": "ppo",
+              "equity_close": 10209.1
+            },
+            {
+              "week": 30,
+              "start": "2025-07-28",
+              "end": "2025-08-01",
+              "strategy": "momentum_126",
+              "reason": "ppo",
+              "equity_close": 9974.48
+            },
+            {
+              "week": 31,
+              "start": "2025-08-04",
+              "end": "2025-08-08",
+              "strategy": "momentum_126",
+              "reason": "ppo",
+              "equity_close": 10210.32
+            },
+            {
+              "week": 32,
+              "start": "2025-08-11",
+              "end": "2025-08-15",
+              "strategy": "momentum_126",
+              "reason": "ppo",
+              "equity_close": 10305.81
+            },
+            {
+              "week": 33,
+              "start": "2025-08-18",
+              "end": "2025-08-22",
+              "strategy": "momentum_126",
+              "reason": "ppo",
+              "equity_close": 10334.33
+            },
+            {
+              "week": 34,
+              "start": "2025-08-25",
+              "end": "2025-08-29",
+              "strategy": "momentum_126",
+              "reason": "ppo",
+              "equity_close": 10330.37
+            },
+            {
+              "week": 35,
+              "start": "2025-09-02",
+              "end": "2025-09-05",
+              "strategy": "momentum_126",
+              "reason": "ppo",
+              "equity_close": 10363.78
+            },
+            {
+              "week": 36,
+              "start": "2025-09-08",
+              "end": "2025-09-12",
+              "strategy": "momentum_126",
+              "reason": "ppo",
+              "equity_close": 10518.91
+            },
+            {
+              "week": 37,
+              "start": "2025-09-15",
+              "end": "2025-09-19",
+              "strategy": "momentum_126",
+              "reason": "ppo",
+              "equity_close": 10614.86
+            },
+            {
+              "week": 38,
+              "start": "2025-09-22",
+              "end": "2025-09-26",
+              "strategy": "momentum_126",
+              "reason": "ppo",
+              "equity_close": 10586.19
+            },
+            {
+              "week": 39,
+              "start": "2025-09-29",
+              "end": "2025-10-03",
+              "strategy": "momentum_126",
+              "reason": "ppo",
+              "equity_close": 10698.92
+            },
+            {
+              "week": 40,
+              "start": "2025-10-06",
+              "end": "2025-10-10",
+              "strategy": "momentum_126",
+              "reason": "ppo",
+              "equity_close": 10451.95
+            },
+            {
+              "week": 41,
+              "start": "2025-10-13",
+              "end": "2025-10-17",
+              "strategy": "momentum_126",
+              "reason": "ppo",
+              "equity_close": 10625.39
+            },
+            {
+              "week": 42,
+              "start": "2025-10-20",
+              "end": "2025-10-24",
+              "strategy": "momentum_126",
+              "reason": "ppo",
+              "equity_close": 10821.56
+            },
+            {
+              "week": 43,
+              "start": "2025-10-27",
+              "end": "2025-10-31",
+              "strategy": "momentum_126",
+              "reason": "ppo",
+              "equity_close": 10894.93
+            },
+            {
+              "week": 44,
+              "start": "2025-11-03",
+              "end": "2025-11-07",
+              "strategy": "momentum_126",
+              "reason": "ppo",
+              "equity_close": 10725.76
+            },
+            {
+              "week": 45,
+              "start": "2025-11-10",
+              "end": "2025-11-14",
+              "strategy": "momentum_126",
+              "reason": "ppo",
+              "equity_close": 10740.41
+            },
+            {
+              "week": 46,
+              "start": "2025-11-17",
+              "end": "2025-11-21",
+              "strategy": "momentum_126",
+              "reason": "ppo",
+              "equity_close": 10543.63
+            },
+            {
+              "week": 47,
+              "start": "2025-11-24",
+              "end": "2025-11-28",
+              "strategy": "momentum_126",
+              "reason": "ppo",
+              "equity_close": 10915.22
+            },
+            {
+              "week": 48,
+              "start": "2025-12-01",
+              "end": "2025-12-05",
+              "strategy": "momentum_126",
+              "reason": "ppo",
+              "equity_close": 10950.31
+            },
+            {
+              "week": 49,
+              "start": "2025-12-08",
+              "end": "2025-12-12",
+              "strategy": "momentum_126",
+              "reason": "ppo",
+              "equity_close": 10890.36
+            },
+            {
+              "week": 50,
+              "start": "2025-12-15",
+              "end": "2025-12-19",
+              "strategy": "momentum_126",
+              "reason": "ppo",
+              "equity_close": 10872.51
+            },
+            {
+              "week": 51,
+              "start": "2025-12-22",
+              "end": "2025-12-26",
+              "strategy": "momentum_126",
+              "reason": "ppo",
+              "equity_close": 11020.78
+            },
+            {
+              "week": 52,
+              "start": "2025-12-29",
+              "end": "2025-12-31",
+              "strategy": "momentum_126",
+              "reason": "ppo",
+              "equity_close": 10892.8
+            }
+          ],
+          "seed": 11,
+          "effective_steps": 512,
+          "train_seconds": 0.9
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "per_year": [
+      {
+        "year": 2025,
+        "ppo_median_net_return_pct": 8.928,
+        "ppo_seed_returns_pct": {
+          "11": 8.928
+        },
+        "simple_selector_net_return_pct": 9.5813,
+        "best_fixed_rule": "buy_hold",
+        "best_fixed_net_return_pct": 15.057,
+        "ppo_vs_simple_pp": -0.6533,
+        "ppo_vs_best_fixed_pp": -6.129
+      }
+    ],
+    "vs_simple_selector": {
+      "wins": 0,
+      "ties": 0,
+      "losses": 1
+    },
+    "median_excess_vs_simple_pp": -0.6533,
+    "median_excess_vs_best_fixed_pp": -6.129
+  }
+}
