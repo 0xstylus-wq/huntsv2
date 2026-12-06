@@ -100,15 +100,26 @@ class GenerationState:
 
 class AdaptiveGenerator:
     """Generador determinista de propuestas basadas en evidencia."""
-    
-    def __init__(self, store: ExperimentStore, seed: int = 42):
+
+    # Umbral de intentos fallidos consecutivos antes de declarar el espacio agotado.
+    DEFAULT_MAX_FAILED_ATTEMPTS = 50
+
+    def __init__(self, store: ExperimentStore, seed: int = 42,
+                 max_failed_attempts: int | None = None):
         self.store = store
         self.seed = seed
         self.rng = np.random.default_rng(seed)
-        
+
         # Vocabulario base (la grilla original de 100 configs)
         self.base_grid = generate_grid()
-    
+
+        # Umbral de intentos fallidos para declarar agotamiento del espacio.
+        # Se puede inyectar un valor menor en tests con espacios diminutos.
+        self.max_failed_attempts = (
+            max_failed_attempts if max_failed_attempts is not None
+            else self.DEFAULT_MAX_FAILED_ATTEMPTS
+        )
+
     def propose_batch(self, campaign_id: str, generation: int, 
                       batch_size: int = 20) -> list[Proposal]:
         """Propone un lote de configuraciones hijas.
@@ -119,8 +130,15 @@ class AdaptiveGenerator:
             batch_size: Tamaño del lote (default: 20)
             
         Returns:
-            Lista de propuestas válidas y deduplicadas
+            Lista de propuestas válidas y deduplicadas. Devuelve `[]` cuando el
+            espacio de búsqueda está agotado; en ese caso la campaña queda
+            marcada como 'exhausted' en SQLite para que el llamador deje de
+            gastar evaluaciones.
         """
+        # 0. Si la campaña ya está agotada, no se intenta generar nada más.
+        if self.store.is_exhausted(campaign_id):
+            return []
+
         # 1. Recuperar estado persistido
         stats = self.store.get_stats(campaign_id)
         
@@ -134,41 +152,93 @@ class AdaptiveGenerator:
         selected_parents = self._select_parents(promising_families, 
                                                 n_needed=15)  # 10 + 5
         
-        # 5. Generar propuestas según distribución
-        proposals = []
-        
-        # 10 de explotación (mutar padres exitosos)
-        for i in range(10):
-            if i < len(selected_parents):
-                parent_hash = selected_parents[i]
-                proposal = self._generate_exploitation_proposal(
-                    campaign_id, generation, parent_hash, stats
-                )
-                if proposal:
-                    proposals.append(proposal)
-        
-        # 5 de ablación (simplificar componentes)
-        for i in range(5):
-            if i < len(selected_parents):
-                parent_hash = selected_parents[len(selected_parents) - 1 - i]
-                proposal = self._generate_ablation_proposal(
-                    campaign_id, generation, parent_hash, stats
-                )
-                if proposal:
-                    proposals.append(proposal)
-        
-        # 5 de exploración (familias nuevas)
-        for i in range(5):
-            proposal = self._generate_exploration_proposal(
-                campaign_id, generation, stats
+        # 5. Generar propuestas según distribución (con reintento hasta llenar el lote)
+        proposals: list[Proposal] = []
+        seen_spec_ids: set[str] = set()
+        failed_attempts = 0
+
+        while len(proposals) < batch_size and failed_attempts < self.max_failed_attempts:
+            proposal, reason = self._attempt_proposal(
+                campaign_id, generation, selected_parents, stats
             )
-            if proposal:
-                proposals.append(proposal)
-        
-        # 6. Validar y deduplicar
+
+            if proposal is None:
+                failed_attempts += 1
+                continue
+
+            # Reiniciar el contador de fallos cuando sí hay progreso real.
+            spec_id = canonical_spec_id(proposal.child_spec)
+            if spec_id in seen_spec_ids:
+                failed_attempts += 1
+                continue
+
+            proposals.append(proposal)
+            seen_spec_ids.add(spec_id)
+            failed_attempts = 0
+
+        # 6. Validar y deduplicar (defensa final sobre lo acumulado)
         proposals = self._validate_and_deduplicate(proposals, campaign_id)
-        
+
+        # 7. Detección de agotamiento: sin propuestas nuevas tras muchos intentos.
+        if not proposals and failed_attempts >= self.max_failed_attempts:
+            self.mark_exhausted(
+                campaign_id,
+                reason=(f"Sin propuestas válidas tras {failed_attempts} intentos "
+                        f"(generación {generation}, lote objetivo {batch_size})")
+            )
+
         return proposals
+
+    def _attempt_proposal(self, campaign_id: str, generation: int,
+                          selected_parents: list[str], stats: dict) -> tuple[Proposal | None, str]:
+        """Intenta producir UNA propuesta nueva.
+
+        Alterna entre explotación (mutar padres), ablación y exploración para no
+        quedarse atrapado en un único mecanismo cuando otros siguen productivos.
+
+        Returns:
+            Tupla (proposal, reason). `proposal` es None cuando el intento falló;
+            `reason` describe por qué falló (para auditoría del agotamiento).
+        """
+        # Explotación: mutar un padre exitoso
+        if selected_parents:
+            parent_hash = self._pick_parent(selected_parents)
+            proposal = self._generate_exploitation_proposal(
+                campaign_id, generation, parent_hash, stats
+            )
+            if proposal is not None:
+                return proposal, ""
+
+        # Ablación: simplificar un componente de un padre
+        if selected_parents:
+            parent_hash = self._pick_parent(selected_parents)
+            proposal = self._generate_ablation_proposal(
+                campaign_id, generation, parent_hash, stats
+            )
+            if proposal is not None:
+                return proposal, ""
+
+        # Exploración: configuración nueva del vocabulario base
+        proposal = self._generate_exploration_proposal(campaign_id, generation, stats)
+        if proposal is not None:
+            return proposal, ""
+
+        return None, "ningún mecanismo produjo una especificación válida y no evaluada"
+
+    def _pick_parent(self, selected_parents: list[str]) -> str:
+        """Elige un padre al azar entre los seleccionados."""
+        if len(selected_parents) == 1:
+            return selected_parents[0]
+        idx = int(self.rng.integers(len(selected_parents)))
+        return selected_parents[idx]
+
+    def mark_exhausted(self, campaign_id: str, reason: str) -> None:
+        """Persiste el agotamiento del espacio de búsqueda en SQLite."""
+        self.store.mark_exhausted(campaign_id, reason)
+
+    def is_exhausted(self, campaign_id: str) -> bool:
+        """True si la campaña está marcada como agotada (lee SQLite)."""
+        return self.store.is_exhausted(campaign_id)
     
     def _identify_promising_families(self, 
                                      completed_evals: list[Evaluation]) -> list[str]:

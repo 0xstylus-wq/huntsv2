@@ -41,7 +41,9 @@ CREATE TABLE IF NOT EXISTS campaigns (
     status TEXT NOT NULL DEFAULT 'active',  -- active | completed | exhausted
     max_evals INTEGER,
     evals_done INTEGER NOT NULL DEFAULT 0,
-    notes TEXT
+    notes TEXT,
+    exhausted_at REAL,            -- momento en que se detectó el agotamiento (NULL si no)
+    exhaustion_reason TEXT        -- diagnóstico legible del agotamiento
 );
 
 -- Configuraciones: especificaciones canónicas de estrategias
@@ -123,6 +125,13 @@ CREATE TABLE IF NOT EXISTS generation_checkpoints (
 CREATE INDEX IF NOT EXISTS idx_checkpoints_campaign ON generation_checkpoints(campaign_id, generation DESC);
 """
 
+# Columnas nuevas añadidas tras la primera versión del esquema.
+# Se aplican con ALTER TABLE para no romper bases de datos existentes.
+EXHAUSTION_COLUMNS = {
+    "exhausted_at": "REAL",        # momento en que se detectó el agotamiento
+    "exhaustion_reason": "TEXT",   # diagnóstico legible del agotamiento
+}
+
 
 # ─────────────────────────────────────────────
 # Dataclasses para tipado
@@ -140,6 +149,13 @@ class Campaign:
     max_evals: int | None = None
     evals_done: int = 0
     notes: str | None = None
+    exhausted_at: float | None = None       # momento de la detección de agotamiento
+    exhaustion_reason: str | None = None    # diagnóstico legible
+
+    @property
+    def is_exhausted(self) -> bool:
+        """True si el espacio de búsqueda de esta campaña está agotado."""
+        return self.status == "exhausted"
 
 
 @dataclass
@@ -249,7 +265,22 @@ class ExperimentStore:
     def _init_schema(self):
         conn = self._get_conn()
         conn.executescript(SCHEMA_SQL)
+        self._migrate_campaigns(conn)
         conn.commit()
+
+    def _migrate_campaigns(self, conn: sqlite3.Connection) -> None:
+        """Añade columnas nuevas a `campaigns` en bases de datos antiguas.
+
+        SQLite no soporta IF NOT EXISTS en ALTER TABLE, así que se inspecciona
+        el esquema actual y solo se añaden las columnas que faltan. Esto permite
+        abrir campañas creadas antes de la detección de agotamiento sin perder
+        información ni reescribir la base completa.
+        """
+        existing = {row["name"] for row in conn.execute("PRAGMA table_info(campaigns)")}
+
+        for column, col_type in EXHAUSTION_COLUMNS.items():
+            if column not in existing:
+                conn.execute(f"ALTER TABLE campaigns ADD COLUMN {column} {col_type}")
 
     def close(self):
         if self._conn:
@@ -299,6 +330,73 @@ class ExperimentStore:
             "SELECT evals_done FROM campaigns WHERE campaign_id = ?", (campaign_id,)
         ).fetchone()
         return row["evals_done"] if row else 0
+
+    # ── Agotamiento del espacio de búsqueda ───────────────────
+
+    def mark_exhausted(self, campaign_id: str, reason: str) -> None:
+        """Marca la campaña como agotada y persiste el diagnóstico.
+
+        Idempotente: si ya estaba agotada se conserva el motivo original para
+        no sobrescribir la primera explicación verificable del cierre.
+
+        Args:
+            campaign_id: ID de la campaña
+            reason: Diagnóstico legible (qué se intentó y por qué falló)
+        """
+        conn = self._get_conn()
+        row = conn.execute(
+            "SELECT exhausted_at FROM campaigns WHERE campaign_id = ?", (campaign_id,)
+        ).fetchone()
+
+        if row is not None and row["exhausted_at"] is not None:
+            return  # ya estaba agotada: no sobrescribir el motivo original
+
+        conn.execute(
+            """UPDATE campaigns
+               SET status = 'exhausted', exhausted_at = ?, exhaustion_reason = ?
+               WHERE campaign_id = ?""",
+            (time.time(), reason, campaign_id)
+        )
+        conn.commit()
+
+    def clear_exhaustion(self, campaign_id: str) -> None:
+        """Reactiva una campaña agotada (borra el diagnóstico de agotamiento)."""
+        conn = self._get_conn()
+        conn.execute(
+            """UPDATE campaigns
+               SET status = 'active', exhausted_at = NULL, exhaustion_reason = NULL
+               WHERE campaign_id = ?""",
+            (campaign_id,)
+        )
+        conn.commit()
+
+    def is_exhausted(self, campaign_id: str) -> bool:
+        """True si la campaña está marcada como agotada en SQLite."""
+        conn = self._get_conn()
+        row = conn.execute(
+            "SELECT status FROM campaigns WHERE campaign_id = ?", (campaign_id,)
+        ).fetchone()
+        return row is not None and row["status"] == "exhausted"
+
+    def get_exhaustion_info(self, campaign_id: str) -> dict[str, Any]:
+        """Devuelve el diagnóstico de agotamiento persistido de una campaña."""
+        conn = self._get_conn()
+        row = conn.execute(
+            "SELECT status, exhausted_at, exhaustion_reason FROM campaigns "
+            "WHERE campaign_id = ?",
+            (campaign_id,)
+        ).fetchone()
+
+        if row is None:
+            return {"exhausted": False, "status": None,
+                    "exhausted_at": None, "reason": None}
+
+        return {
+            "exhausted": row["status"] == "exhausted",
+            "status": row["status"],
+            "exhausted_at": row["exhausted_at"],
+            "reason": row["exhaustion_reason"],
+        }
 
     # ── Configuraciones ─────────────────────────────────────
 
@@ -599,12 +697,21 @@ class ExperimentStore:
             (campaign_id,)
         ).fetchone()["n"]
 
+        campaign_row = conn.execute(
+            "SELECT evals_done, status FROM campaigns WHERE campaign_id = ?",
+            (campaign_id,)
+        ).fetchone()
+
         return {
             "total_evaluations": total,
             "completed": completed,
             "failed": failed,
             "pending": pending,
             "unique_configs": unique_configs,
+            # Contador de la campaña y su estado: el modo continuo los usa para
+            # decidir si aún puede gastar evaluaciones.
+            "evals_done": campaign_row["evals_done"] if campaign_row else 0,
+            "status": campaign_row["status"] if campaign_row else None,
         }
 
 
