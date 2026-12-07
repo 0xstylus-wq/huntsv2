@@ -1,0 +1,2605 @@
+{
+  "generated_at": 1796650345.3318915,
+  "protocol": {
+    "initial_capital": 10000.0,
+    "entry_fraction": 0.95,
+    "cost_bps": 10.0,
+    "slippage_bps": 0.0
+  },
+  "protocol_hash": "bb960cac21640961",
+  "primary_metric": "total_return_pct",
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "max_evals_per_searcher": 200,
+  "folds": [
+    {
+      "year": 2019,
+      "cutoff": "2019-01-01",
+      "train_start": "2016-01-04",
+      "train_end": "2018-12-31",
+      "test_start": "2019-01-02",
+      "test_end": "2019-12-31",
+      "n_train_sessions": 754,
+      "n_test_sessions": 252
+    },
+    {
+      "year": 2020,
+      "cutoff": "2020-01-01",
+      "train_start": "2017-01-03",
+      "train_end": "2019-12-31",
+      "test_start": "2020-01-02",
+      "test_end": "2020-12-31",
+      "n_train_sessions": 754,
+      "n_test_sessions": 253
+    },
+    {
+      "year": 2021,
+      "cutoff": "2021-01-01",
+      "train_start": "2018-01-02",
+      "train_end": "2020-12-31",
+      "test_start": "2021-01-04",
+      "test_end": "2021-12-31",
+      "n_train_sessions": 756,
+      "n_test_sessions": 252
+    },
+    {
+      "year": 2022,
+      "cutoff": "2022-01-01",
+      "train_start": "2019-01-02",
+      "train_end": "2021-12-31",
+      "test_start": "2022-01-03",
+      "test_end": "2022-12-30",
+      "n_train_sessions": 757,
+      "n_test_sessions": 251
+    },
+    {
+      "year": 2023,
+      "cutoff": "2023-01-01",
+      "train_start": "2020-01-02",
+      "train_end": "2022-12-30",
+      "test_start": "2023-01-03",
+      "test_end": "2023-12-29",
+      "n_train_sessions": 756,
+      "n_test_sessions": 250
+    },
+    {
+      "year": 2024,
+      "cutoff": "2024-01-01",
+      "train_start": "2021-01-04",
+      "train_end": "2023-12-29",
+      "test_start": "2024-01-02",
+      "test_end": "2024-12-31",
+      "n_train_sessions": 753,
+      "n_test_sessions": 252
+    },
+    {
+      "year": 2025,
+      "cutoff": "2025-01-01",
+      "train_start": "2022-01-03",
+      "train_end": "2024-12-31",
+      "test_start": "2025-01-02",
+      "test_end": "2025-12-31",
+      "n_train_sessions": 753,
+      "n_test_sessions": 250
+    }
+  ],
+  "shared_space": {
+    "base_grid_size": 100,
+    "off_grid_size": 420,
+    "total_reachable": 520,
+    "parametric_ranges": {
+      "ma_types": [
+        "sma",
+        "ema"
+      ],
+      "period_min": 10,
+      "period_max": 300,
+      "volume_lookbacks": [
+        5,
+        10,
+        20,
+        50
+      ],
+      "volume_min": 1.0,
+      "volume_max": 3.0,
+      "stop_min": 0.005,
+      "stop_max": 0.1
+    },
+    "note": "Ambos buscadores operan sobre el mismo espacio alcanzable: el aleatorio muestrea param\u00e9tricamente los rangos de mutaci\u00f3n del adaptativo (per\u00edodo [10,300], volumen [1.0,3.0], stop (0.005,0.1)), por lo que puede alcanzar EMA136, stop 1.7% y cualquier regi\u00f3n que el adaptativo pueda proponer."
+  },
+  "per_run": [
+    {
+      "searcher": "adaptive",
+      "year": 2019,
+      "seed": 42,
+      "budget_max": 200,
+      "proposals_generated": 100,
+      "evaluations_consumed": 100,
+      "finalist_id": "f678bd90aaa45509",
+      "finalist_config_id": "ema_300_stop3",
+      "finalist_spec": {
+        "entry": {
+          "ma": "ema",
+          "period": 300,
+          "rule": "close_above_ma"
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "schema_version": 1,
+        "stop": {
+          "fraction": 0.03,
+          "rule": "fixed_from_fill"
+        }
+      },
+      "external_return_pct": 28.0778,
+      "external_drawdown_pct": 6.3383,
+      "benchmark_return_pct": 31.0875,
+      "vs_buy_and_hold_pp": -3.0096999999999987
+    },
+    {
+      "searcher": "random",
+      "year": 2019,
+      "seed": 42,
+      "budget_max": 200,
+      "proposals_generated": 200,
+      "evaluations_consumed": 200,
+      "finalist_id": "3f3a223fc64ce230",
+      "finalist_config_id": "ema_298_vol20_stop7",
+      "finalist_spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "close_above_ma",
+          "ma": "ema",
+          "period": 298
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "entry_filter": {
+          "rule": "relative_volume",
+          "lookback": 20,
+          "minimum": 1.7851
+        },
+        "stop": {
+          "rule": "fixed_from_fill",
+          "fraction": 0.0768
+        }
+      },
+      "external_return_pct": 28.0778,
+      "external_drawdown_pct": 6.3383,
+      "benchmark_return_pct": 31.0875,
+      "vs_buy_and_hold_pp": -3.0096999999999987
+    },
+    {
+      "searcher": "adaptive",
+      "year": 2019,
+      "seed": 43,
+      "budget_max": 200,
+      "proposals_generated": 100,
+      "evaluations_consumed": 100,
+      "finalist_id": "f0c9b29ca8671990",
+      "finalist_config_id": "ema_197_vol20_stop0",
+      "finalist_spec": {
+        "entry": {
+          "ma": "ema",
+          "period": 197,
+          "rule": "close_above_ma"
+        },
+        "entry_filter": {
+          "lookback": 20,
+          "minimum": 1.0443,
+          "rule": "relative_volume"
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "schema_version": 1,
+        "stop": {
+          "fraction": 0.005,
+          "rule": "fixed_from_fill"
+        }
+      },
+      "external_return_pct": 28.0778,
+      "external_drawdown_pct": 6.3383,
+      "benchmark_return_pct": 31.0875,
+      "vs_buy_and_hold_pp": -3.0096999999999987
+    },
+    {
+      "searcher": "random",
+      "year": 2019,
+      "seed": 43,
+      "budget_max": 200,
+      "proposals_generated": 200,
+      "evaluations_consumed": 200,
+      "finalist_id": "d1d555110cc6437d",
+      "finalist_config_id": "ema_220_stop0",
+      "finalist_spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "close_above_ma",
+          "ma": "ema",
+          "period": 220
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "stop": {
+          "rule": "fixed_from_fill",
+          "fraction": 0.0057
+        }
+      },
+      "external_return_pct": 28.0778,
+      "external_drawdown_pct": 6.3383,
+      "benchmark_return_pct": 31.0875,
+      "vs_buy_and_hold_pp": -3.0096999999999987
+    },
+    {
+      "searcher": "adaptive",
+      "year": 2019,
+      "seed": 44,
+      "budget_max": 200,
+      "proposals_generated": 100,
+      "evaluations_consumed": 100,
+      "finalist_id": "baaa8c8f8a09ecc0",
+      "finalist_config_id": "ema_175_stop0",
+      "finalist_spec": {
+        "entry": {
+          "ma": "ema",
+          "period": 175,
+          "rule": "close_above_ma"
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "schema_version": 1,
+        "stop": {
+          "fraction": 0.005,
+          "rule": "fixed_from_fill"
+        }
+      },
+      "external_return_pct": 28.0778,
+      "external_drawdown_pct": 6.3383,
+      "benchmark_return_pct": 31.0875,
+      "vs_buy_and_hold_pp": -3.0096999999999987
+    },
+    {
+      "searcher": "random",
+      "year": 2019,
+      "seed": 44,
+      "budget_max": 200,
+      "proposals_generated": 200,
+      "evaluations_consumed": 200,
+      "finalist_id": "a4250110108b2a8a",
+      "finalist_config_id": "ema_300_vol20_stop6",
+      "finalist_spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "close_above_ma",
+          "ma": "ema",
+          "period": 300
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "entry_filter": {
+          "rule": "relative_volume",
+          "lookback": 20,
+          "minimum": 1.467
+        },
+        "stop": {
+          "rule": "fixed_from_fill",
+          "fraction": 0.0604
+        }
+      },
+      "external_return_pct": 28.0778,
+      "external_drawdown_pct": 6.3383,
+      "benchmark_return_pct": 31.0875,
+      "vs_buy_and_hold_pp": -3.0096999999999987
+    },
+    {
+      "searcher": "adaptive",
+      "year": 2019,
+      "seed": 45,
+      "budget_max": 200,
+      "proposals_generated": 100,
+      "evaluations_consumed": 100,
+      "finalist_id": "8bf1270187d70538",
+      "finalist_config_id": "ema_220_stop0",
+      "finalist_spec": {
+        "entry": {
+          "ma": "ema",
+          "period": 220,
+          "rule": "close_above_ma"
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "schema_version": 1,
+        "stop": {
+          "fraction": 0.0085,
+          "rule": "fixed_from_fill"
+        }
+      },
+      "external_return_pct": 28.0778,
+      "external_drawdown_pct": 6.3383,
+      "benchmark_return_pct": 31.0875,
+      "vs_buy_and_hold_pp": -3.0096999999999987
+    },
+    {
+      "searcher": "random",
+      "year": 2019,
+      "seed": 45,
+      "budget_max": 200,
+      "proposals_generated": 200,
+      "evaluations_consumed": 200,
+      "finalist_id": "c66448c709606828",
+      "finalist_config_id": "ema_295_stop5",
+      "finalist_spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "close_above_ma",
+          "ma": "ema",
+          "period": 295
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "stop": {
+          "rule": "fixed_from_fill",
+          "fraction": 0.0504
+        }
+      },
+      "external_return_pct": 28.0778,
+      "external_drawdown_pct": 6.3383,
+      "benchmark_return_pct": 31.0875,
+      "vs_buy_and_hold_pp": -3.0096999999999987
+    },
+    {
+      "searcher": "adaptive",
+      "year": 2019,
+      "seed": 46,
+      "budget_max": 200,
+      "proposals_generated": 100,
+      "evaluations_consumed": 100,
+      "finalist_id": "5e105f5edff09462",
+      "finalist_config_id": "sma_100_vol20_stop2",
+      "finalist_spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "close_above_ma",
+          "ma": "sma",
+          "period": 100
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "entry_filter": {
+          "rule": "relative_volume",
+          "lookback": 20,
+          "minimum": 1.25
+        },
+        "stop": {
+          "rule": "fixed_from_fill",
+          "fraction": 0.02
+        }
+      },
+      "external_return_pct": 0.3696,
+      "external_drawdown_pct": 13.2979,
+      "benchmark_return_pct": 31.0875,
+      "vs_buy_and_hold_pp": -30.7179
+    },
+    {
+      "searcher": "random",
+      "year": 2019,
+      "seed": 46,
+      "budget_max": 200,
+      "proposals_generated": 200,
+      "evaluations_consumed": 200,
+      "finalist_id": "010faa951811721a",
+      "finalist_config_id": "ema_298_stop5",
+      "finalist_spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "close_above_ma",
+          "ma": "ema",
+          "period": 298
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "stop": {
+          "rule": "fixed_from_fill",
+          "fraction": 0.0568
+        }
+      },
+      "external_return_pct": 28.0778,
+      "external_drawdown_pct": 6.3383,
+      "benchmark_return_pct": 31.0875,
+      "vs_buy_and_hold_pp": -3.0096999999999987
+    },
+    {
+      "searcher": "adaptive",
+      "year": 2020,
+      "seed": 42,
+      "budget_max": 200,
+      "proposals_generated": 100,
+      "evaluations_consumed": 100,
+      "finalist_id": "213b86060c49985b",
+      "finalist_config_id": "ema_271_vol20_stop2",
+      "finalist_spec": {
+        "entry": {
+          "ma": "ema",
+          "period": 271,
+          "rule": "close_above_ma"
+        },
+        "entry_filter": {
+          "lookback": 20,
+          "minimum": 1.1583,
+          "rule": "relative_volume"
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "schema_version": 1,
+        "stop": {
+          "fraction": 0.0229,
+          "rule": "fixed_from_fill"
+        }
+      },
+      "external_return_pct": 3.8598,
+      "external_drawdown_pct": 14.8621,
+      "benchmark_return_pct": 17.2352,
+      "vs_buy_and_hold_pp": -13.375399999999999
+    },
+    {
+      "searcher": "random",
+      "year": 2020,
+      "seed": 42,
+      "budget_max": 200,
+      "proposals_generated": 200,
+      "evaluations_consumed": 200,
+      "finalist_id": "2824a90d7c988d8d",
+      "finalist_config_id": "ema_261_vol5",
+      "finalist_spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "close_above_ma",
+          "ma": "ema",
+          "period": 261
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "entry_filter": {
+          "rule": "relative_volume",
+          "lookback": 5,
+          "minimum": 1.286
+        }
+      },
+      "external_return_pct": 7.88,
+      "external_drawdown_pct": 11.8619,
+      "benchmark_return_pct": 17.2352,
+      "vs_buy_and_hold_pp": -9.3552
+    },
+    {
+      "searcher": "adaptive",
+      "year": 2020,
+      "seed": 43,
+      "budget_max": 200,
+      "proposals_generated": 100,
+      "evaluations_consumed": 100,
+      "finalist_id": "957bbd8bce861167",
+      "finalist_config_id": "ema_253_vol20_stop0",
+      "finalist_spec": {
+        "entry": {
+          "ma": "ema",
+          "period": 253,
+          "rule": "close_above_ma"
+        },
+        "entry_filter": {
+          "lookback": 20,
+          "minimum": 1.25,
+          "rule": "relative_volume"
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "schema_version": 1,
+        "stop": {
+          "fraction": 0.005,
+          "rule": "fixed_from_fill"
+        }
+      },
+      "external_return_pct": 7.6725,
+      "external_drawdown_pct": 12.0315,
+      "benchmark_return_pct": 17.2352,
+      "vs_buy_and_hold_pp": -9.5627
+    },
+    {
+      "searcher": "random",
+      "year": 2020,
+      "seed": 43,
+      "budget_max": 200,
+      "proposals_generated": 200,
+      "evaluations_consumed": 200,
+      "finalist_id": "7f52426e4d5572f4",
+      "finalist_config_id": "ema_265_vol50_stop5",
+      "finalist_spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "close_above_ma",
+          "ma": "ema",
+          "period": 265
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "entry_filter": {
+          "rule": "relative_volume",
+          "lookback": 50,
+          "minimum": 2.3762
+        },
+        "stop": {
+          "rule": "fixed_from_fill",
+          "fraction": 0.0509
+        }
+      },
+      "external_return_pct": 5.1657,
+      "external_drawdown_pct": 14.0795,
+      "benchmark_return_pct": 17.2352,
+      "vs_buy_and_hold_pp": -12.069499999999998
+    },
+    {
+      "searcher": "adaptive",
+      "year": 2020,
+      "seed": 44,
+      "budget_max": 200,
+      "proposals_generated": 100,
+      "evaluations_consumed": 100,
+      "finalist_id": "1b268a3621ee81da",
+      "finalist_config_id": "ema_262_vol20_stop5",
+      "finalist_spec": {
+        "entry": {
+          "ma": "ema",
+          "period": 262,
+          "rule": "close_above_ma"
+        },
+        "entry_filter": {
+          "lookback": 20,
+          "minimum": 1.3596,
+          "rule": "relative_volume"
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "schema_version": 1,
+        "stop": {
+          "fraction": 0.05,
+          "rule": "fixed_from_fill"
+        }
+      },
+      "external_return_pct": 5.2603,
+      "external_drawdown_pct": 14.0023,
+      "benchmark_return_pct": 17.2352,
+      "vs_buy_and_hold_pp": -11.974899999999998
+    },
+    {
+      "searcher": "random",
+      "year": 2020,
+      "seed": 44,
+      "budget_max": 200,
+      "proposals_generated": 200,
+      "evaluations_consumed": 200,
+      "finalist_id": "77436d4f899c5d59",
+      "finalist_config_id": "ema_264_vol20_stop9",
+      "finalist_spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "close_above_ma",
+          "ma": "ema",
+          "period": 264
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "entry_filter": {
+          "rule": "relative_volume",
+          "lookback": 20,
+          "minimum": 2.2713
+        },
+        "stop": {
+          "rule": "fixed_from_fill",
+          "fraction": 0.092
+        }
+      },
+      "external_return_pct": 7.88,
+      "external_drawdown_pct": 11.8619,
+      "benchmark_return_pct": 17.2352,
+      "vs_buy_and_hold_pp": -9.3552
+    },
+    {
+      "searcher": "adaptive",
+      "year": 2020,
+      "seed": 45,
+      "budget_max": 200,
+      "proposals_generated": 100,
+      "evaluations_consumed": 100,
+      "finalist_id": "94d64846047de49e",
+      "finalist_config_id": "ema_259",
+      "finalist_spec": {
+        "entry": {
+          "ma": "ema",
+          "period": 259,
+          "rule": "close_above_ma"
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "schema_version": 1
+      },
+      "external_return_pct": 7.88,
+      "external_drawdown_pct": 11.8619,
+      "benchmark_return_pct": 17.2352,
+      "vs_buy_and_hold_pp": -9.3552
+    },
+    {
+      "searcher": "random",
+      "year": 2020,
+      "seed": 45,
+      "budget_max": 200,
+      "proposals_generated": 200,
+      "evaluations_consumed": 200,
+      "finalist_id": "1f106dca1bfeba00",
+      "finalist_config_id": "ema_261",
+      "finalist_spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "close_above_ma",
+          "ma": "ema",
+          "period": 261
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        }
+      },
+      "external_return_pct": 7.88,
+      "external_drawdown_pct": 11.8619,
+      "benchmark_return_pct": 17.2352,
+      "vs_buy_and_hold_pp": -9.3552
+    },
+    {
+      "searcher": "adaptive",
+      "year": 2020,
+      "seed": 46,
+      "budget_max": 200,
+      "proposals_generated": 100,
+      "evaluations_consumed": 100,
+      "finalist_id": "f799d1f6412464ab",
+      "finalist_config_id": "ema_194",
+      "finalist_spec": {
+        "entry": {
+          "ma": "ema",
+          "period": 194,
+          "rule": "close_above_ma"
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "schema_version": 1
+      },
+      "external_return_pct": 19.1244,
+      "external_drawdown_pct": 9.0436,
+      "benchmark_return_pct": 17.2352,
+      "vs_buy_and_hold_pp": 1.8892000000000024
+    },
+    {
+      "searcher": "random",
+      "year": 2020,
+      "seed": 46,
+      "budget_max": 200,
+      "proposals_generated": 200,
+      "evaluations_consumed": 200,
+      "finalist_id": "f5257a4b8f8a32a5",
+      "finalist_config_id": "ema_265_stop9",
+      "finalist_spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "close_above_ma",
+          "ma": "ema",
+          "period": 265
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "stop": {
+          "rule": "fixed_from_fill",
+          "fraction": 0.0915
+        }
+      },
+      "external_return_pct": 7.88,
+      "external_drawdown_pct": 11.8619,
+      "benchmark_return_pct": 17.2352,
+      "vs_buy_and_hold_pp": -9.3552
+    },
+    {
+      "searcher": "adaptive",
+      "year": 2021,
+      "seed": 42,
+      "budget_max": 200,
+      "proposals_generated": 100,
+      "evaluations_consumed": 100,
+      "finalist_id": "3441bb093d201f94",
+      "finalist_config_id": "sma_10_vol20_stop5",
+      "finalist_spec": {
+        "entry": {
+          "ma": "sma",
+          "period": 10,
+          "rule": "close_above_ma"
+        },
+        "entry_filter": {
+          "lookback": 20,
+          "minimum": 1.7839,
+          "rule": "relative_volume"
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "schema_version": 1,
+        "stop": {
+          "fraction": 0.05,
+          "rule": "fixed_from_fill"
+        }
+      },
+      "external_return_pct": -3.4242,
+      "external_drawdown_pct": 7.5721,
+      "benchmark_return_pct": 30.5055,
+      "vs_buy_and_hold_pp": -33.929700000000004
+    },
+    {
+      "searcher": "random",
+      "year": 2021,
+      "seed": 42,
+      "budget_max": 200,
+      "proposals_generated": 200,
+      "evaluations_consumed": 200,
+      "finalist_id": "ff0c3d65ab763e2d",
+      "finalist_config_id": "sma_11_vol20_stop9",
+      "finalist_spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "close_above_ma",
+          "ma": "sma",
+          "period": 11
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "entry_filter": {
+          "rule": "relative_volume",
+          "lookback": 20,
+          "minimum": 2.1693
+        },
+        "stop": {
+          "rule": "fixed_from_fill",
+          "fraction": 0.0902
+        }
+      },
+      "external_return_pct": -0.9441,
+      "external_drawdown_pct": 5.5704,
+      "benchmark_return_pct": 30.5055,
+      "vs_buy_and_hold_pp": -31.4496
+    },
+    {
+      "searcher": "adaptive",
+      "year": 2021,
+      "seed": 43,
+      "budget_max": 200,
+      "proposals_generated": 100,
+      "evaluations_consumed": 100,
+      "finalist_id": "741996af1f1dc306",
+      "finalist_config_id": "sma_10_stop5",
+      "finalist_spec": {
+        "entry": {
+          "ma": "sma",
+          "period": 10,
+          "rule": "close_above_ma"
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "schema_version": 1,
+        "stop": {
+          "fraction": 0.0506,
+          "rule": "fixed_from_fill"
+        }
+      },
+      "external_return_pct": -3.4242,
+      "external_drawdown_pct": 7.5721,
+      "benchmark_return_pct": 30.5055,
+      "vs_buy_and_hold_pp": -33.929700000000004
+    },
+    {
+      "searcher": "random",
+      "year": 2021,
+      "seed": 43,
+      "budget_max": 200,
+      "proposals_generated": 200,
+      "evaluations_consumed": 200,
+      "finalist_id": "a7f6d52f6df61a5b",
+      "finalist_config_id": "sma_13_vol10",
+      "finalist_spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "close_above_ma",
+          "ma": "sma",
+          "period": 13
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "entry_filter": {
+          "rule": "relative_volume",
+          "lookback": 10,
+          "minimum": 2.9348
+        }
+      },
+      "external_return_pct": 3.673,
+      "external_drawdown_pct": 4.902,
+      "benchmark_return_pct": 30.5055,
+      "vs_buy_and_hold_pp": -26.832500000000003
+    },
+    {
+      "searcher": "adaptive",
+      "year": 2021,
+      "seed": 44,
+      "budget_max": 200,
+      "proposals_generated": 100,
+      "evaluations_consumed": 100,
+      "finalist_id": "1acf5d008279ca95",
+      "finalist_config_id": "sma_10",
+      "finalist_spec": {
+        "entry": {
+          "ma": "sma",
+          "period": 10,
+          "rule": "close_above_ma"
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "schema_version": 1
+      },
+      "external_return_pct": -3.4242,
+      "external_drawdown_pct": 7.5721,
+      "benchmark_return_pct": 30.5055,
+      "vs_buy_and_hold_pp": -33.929700000000004
+    },
+    {
+      "searcher": "random",
+      "year": 2021,
+      "seed": 44,
+      "budget_max": 200,
+      "proposals_generated": 200,
+      "evaluations_consumed": 200,
+      "finalist_id": "c1859bfdeb0e20c4",
+      "finalist_config_id": "sma_12_stop7",
+      "finalist_spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "close_above_ma",
+          "ma": "sma",
+          "period": 12
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "stop": {
+          "rule": "fixed_from_fill",
+          "fraction": 0.0793
+        }
+      },
+      "external_return_pct": 1.2339,
+      "external_drawdown_pct": 4.902,
+      "benchmark_return_pct": 30.5055,
+      "vs_buy_and_hold_pp": -29.271600000000003
+    },
+    {
+      "searcher": "adaptive",
+      "year": 2021,
+      "seed": 45,
+      "budget_max": 200,
+      "proposals_generated": 100,
+      "evaluations_consumed": 100,
+      "finalist_id": "cfca8cd323c05515",
+      "finalist_config_id": "ema_34",
+      "finalist_spec": {
+        "entry": {
+          "ma": "ema",
+          "period": 34,
+          "rule": "close_above_ma"
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "schema_version": 1
+      },
+      "external_return_pct": 5.9867,
+      "external_drawdown_pct": 6.0609,
+      "benchmark_return_pct": 30.5055,
+      "vs_buy_and_hold_pp": -24.518800000000002
+    },
+    {
+      "searcher": "random",
+      "year": 2021,
+      "seed": 45,
+      "budget_max": 200,
+      "proposals_generated": 200,
+      "evaluations_consumed": 200,
+      "finalist_id": "d8139eb7df52c078",
+      "finalist_config_id": "sma_12_vol5_stop5",
+      "finalist_spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "close_above_ma",
+          "ma": "sma",
+          "period": 12
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "entry_filter": {
+          "rule": "relative_volume",
+          "lookback": 5,
+          "minimum": 2.2771
+        },
+        "stop": {
+          "rule": "fixed_from_fill",
+          "fraction": 0.0514
+        }
+      },
+      "external_return_pct": 1.2339,
+      "external_drawdown_pct": 4.902,
+      "benchmark_return_pct": 30.5055,
+      "vs_buy_and_hold_pp": -29.271600000000003
+    },
+    {
+      "searcher": "adaptive",
+      "year": 2021,
+      "seed": 46,
+      "budget_max": 200,
+      "proposals_generated": 100,
+      "evaluations_consumed": 100,
+      "finalist_id": "077b5b21ca7d140a",
+      "finalist_config_id": "sma_10_vol20",
+      "finalist_spec": {
+        "entry": {
+          "ma": "sma",
+          "period": 10,
+          "rule": "close_above_ma"
+        },
+        "entry_filter": {
+          "lookback": 20,
+          "minimum": 1.25,
+          "rule": "relative_volume"
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "schema_version": 1
+      },
+      "external_return_pct": -3.4242,
+      "external_drawdown_pct": 7.5721,
+      "benchmark_return_pct": 30.5055,
+      "vs_buy_and_hold_pp": -33.929700000000004
+    },
+    {
+      "searcher": "random",
+      "year": 2021,
+      "seed": 46,
+      "budget_max": 200,
+      "proposals_generated": 200,
+      "evaluations_consumed": 200,
+      "finalist_id": "afeb90199092a27b",
+      "finalist_config_id": "sma_14_vol5",
+      "finalist_spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "close_above_ma",
+          "ma": "sma",
+          "period": 14
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "entry_filter": {
+          "rule": "relative_volume",
+          "lookback": 5,
+          "minimum": 1.1675
+        }
+      },
+      "external_return_pct": 1.4975,
+      "external_drawdown_pct": 5.5488,
+      "benchmark_return_pct": 30.5055,
+      "vs_buy_and_hold_pp": -29.008000000000003
+    },
+    {
+      "searcher": "adaptive",
+      "year": 2022,
+      "seed": 42,
+      "budget_max": 200,
+      "proposals_generated": 100,
+      "evaluations_consumed": 100,
+      "finalist_id": "0f6a44f41a3a5df2",
+      "finalist_config_id": "ema_131_vol20",
+      "finalist_spec": {
+        "entry": {
+          "ma": "ema",
+          "period": 131,
+          "rule": "close_above_ma"
+        },
+        "entry_filter": {
+          "lookback": 20,
+          "minimum": 1.0,
+          "rule": "relative_volume"
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "schema_version": 1
+      },
+      "external_return_pct": -15.7392,
+      "external_drawdown_pct": 15.9249,
+      "benchmark_return_pct": -18.6464,
+      "vs_buy_and_hold_pp": 2.9071999999999996
+    },
+    {
+      "searcher": "random",
+      "year": 2022,
+      "seed": 42,
+      "budget_max": 200,
+      "proposals_generated": 200,
+      "evaluations_consumed": 200,
+      "finalist_id": "24778129505a9cea",
+      "finalist_config_id": "ema_137_vol10_stop5",
+      "finalist_spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "close_above_ma",
+          "ma": "ema",
+          "period": 137
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "entry_filter": {
+          "rule": "relative_volume",
+          "lookback": 10,
+          "minimum": 2.7923
+        },
+        "stop": {
+          "rule": "fixed_from_fill",
+          "fraction": 0.0576
+        }
+      },
+      "external_return_pct": -16.158,
+      "external_drawdown_pct": 16.158,
+      "benchmark_return_pct": -18.6464,
+      "vs_buy_and_hold_pp": 2.4883999999999986
+    },
+    {
+      "searcher": "adaptive",
+      "year": 2022,
+      "seed": 43,
+      "budget_max": 200,
+      "proposals_generated": 100,
+      "evaluations_consumed": 100,
+      "finalist_id": "aeaa1ccf798b7890",
+      "finalist_config_id": "ema_133",
+      "finalist_spec": {
+        "entry": {
+          "ma": "ema",
+          "period": 133,
+          "rule": "close_above_ma"
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "schema_version": 1
+      },
+      "external_return_pct": -16.8178,
+      "external_drawdown_pct": 17.0012,
+      "benchmark_return_pct": -18.6464,
+      "vs_buy_and_hold_pp": 1.8286000000000016
+    },
+    {
+      "searcher": "random",
+      "year": 2022,
+      "seed": 43,
+      "budget_max": 200,
+      "proposals_generated": 200,
+      "evaluations_consumed": 200,
+      "finalist_id": "91a2d70a0b44f268",
+      "finalist_config_id": "ema_130_vol10_stop6",
+      "finalist_spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "close_above_ma",
+          "ma": "ema",
+          "period": 130
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "entry_filter": {
+          "rule": "relative_volume",
+          "lookback": 10,
+          "minimum": 1.0254
+        },
+        "stop": {
+          "rule": "fixed_from_fill",
+          "fraction": 0.0626
+        }
+      },
+      "external_return_pct": -16.2364,
+      "external_drawdown_pct": 16.4211,
+      "benchmark_return_pct": -18.6464,
+      "vs_buy_and_hold_pp": 2.41
+    },
+    {
+      "searcher": "adaptive",
+      "year": 2022,
+      "seed": 44,
+      "budget_max": 200,
+      "proposals_generated": 100,
+      "evaluations_consumed": 100,
+      "finalist_id": "f88c69f90d9f8b22",
+      "finalist_config_id": "ema_137_vol20",
+      "finalist_spec": {
+        "entry": {
+          "ma": "ema",
+          "period": 137,
+          "rule": "close_above_ma"
+        },
+        "entry_filter": {
+          "lookback": 20,
+          "minimum": 1.25,
+          "rule": "relative_volume"
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "schema_version": 1
+      },
+      "external_return_pct": -16.0845,
+      "external_drawdown_pct": 16.0845,
+      "benchmark_return_pct": -18.6464,
+      "vs_buy_and_hold_pp": 2.5619000000000014
+    },
+    {
+      "searcher": "random",
+      "year": 2022,
+      "seed": 44,
+      "budget_max": 200,
+      "proposals_generated": 200,
+      "evaluations_consumed": 200,
+      "finalist_id": "aca1b0e7a5af6e2d",
+      "finalist_config_id": "ema_126_vol50_stop9",
+      "finalist_spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "close_above_ma",
+          "ma": "ema",
+          "period": 126
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "entry_filter": {
+          "rule": "relative_volume",
+          "lookback": 50,
+          "minimum": 1.5758
+        },
+        "stop": {
+          "rule": "fixed_from_fill",
+          "fraction": 0.0984
+        }
+      },
+      "external_return_pct": -15.058,
+      "external_drawdown_pct": 15.2453,
+      "benchmark_return_pct": -18.6464,
+      "vs_buy_and_hold_pp": 3.5884
+    },
+    {
+      "searcher": "adaptive",
+      "year": 2022,
+      "seed": 45,
+      "budget_max": 200,
+      "proposals_generated": 100,
+      "evaluations_consumed": 100,
+      "finalist_id": "1d6c880bad444cd6",
+      "finalist_config_id": "ema_130_stop1",
+      "finalist_spec": {
+        "entry": {
+          "ma": "ema",
+          "period": 130,
+          "rule": "close_above_ma"
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "schema_version": 1,
+        "stop": {
+          "fraction": 0.0164,
+          "rule": "fixed_from_fill"
+        }
+      },
+      "external_return_pct": -13.9529,
+      "external_drawdown_pct": 14.1426,
+      "benchmark_return_pct": -18.6464,
+      "vs_buy_and_hold_pp": 4.6935
+    },
+    {
+      "searcher": "random",
+      "year": 2022,
+      "seed": 45,
+      "budget_max": 200,
+      "proposals_generated": 200,
+      "evaluations_consumed": 200,
+      "finalist_id": "a2cff333ae1331eb",
+      "finalist_config_id": "ema_138",
+      "finalist_spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "close_above_ma",
+          "ma": "ema",
+          "period": 138
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        }
+      },
+      "external_return_pct": -16.2998,
+      "external_drawdown_pct": 16.2998,
+      "benchmark_return_pct": -18.6464,
+      "vs_buy_and_hold_pp": 2.3465999999999987
+    },
+    {
+      "searcher": "adaptive",
+      "year": 2022,
+      "seed": 46,
+      "budget_max": 200,
+      "proposals_generated": 100,
+      "evaluations_consumed": 100,
+      "finalist_id": "5dcfe842e7351997",
+      "finalist_config_id": "ema_138_stop5",
+      "finalist_spec": {
+        "entry": {
+          "ma": "ema",
+          "period": 138,
+          "rule": "close_above_ma"
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "schema_version": 1,
+        "stop": {
+          "fraction": 0.05,
+          "rule": "fixed_from_fill"
+        }
+      },
+      "external_return_pct": -15.7338,
+      "external_drawdown_pct": 15.7338,
+      "benchmark_return_pct": -18.6464,
+      "vs_buy_and_hold_pp": 2.9125999999999994
+    },
+    {
+      "searcher": "random",
+      "year": 2022,
+      "seed": 46,
+      "budget_max": 200,
+      "proposals_generated": 200,
+      "evaluations_consumed": 200,
+      "finalist_id": "750340134dbcadfb",
+      "finalist_config_id": "ema_137_stop1",
+      "finalist_spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "close_above_ma",
+          "ma": "ema",
+          "period": 137
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "stop": {
+          "rule": "fixed_from_fill",
+          "fraction": 0.0118
+        }
+      },
+      "external_return_pct": -15.4693,
+      "external_drawdown_pct": 15.4693,
+      "benchmark_return_pct": -18.6464,
+      "vs_buy_and_hold_pp": 3.1770999999999994
+    },
+    {
+      "searcher": "adaptive",
+      "year": 2023,
+      "seed": 42,
+      "budget_max": 200,
+      "proposals_generated": 100,
+      "evaluations_consumed": 100,
+      "finalist_id": "dd6fbbd207f6ab82",
+      "finalist_config_id": "sma_123",
+      "finalist_spec": {
+        "entry": {
+          "ma": "sma",
+          "period": 123,
+          "rule": "close_above_ma"
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "schema_version": 1
+      },
+      "external_return_pct": 4.1284,
+      "external_drawdown_pct": 7.1424,
+      "benchmark_return_pct": 26.7092,
+      "vs_buy_and_hold_pp": -22.5808
+    },
+    {
+      "searcher": "random",
+      "year": 2023,
+      "seed": 42,
+      "budget_max": 200,
+      "proposals_generated": 200,
+      "evaluations_consumed": 200,
+      "finalist_id": "186036c6dbc1e6f5",
+      "finalist_config_id": "sma_118_vol20",
+      "finalist_spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "close_above_ma",
+          "ma": "sma",
+          "period": 118
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "entry_filter": {
+          "rule": "relative_volume",
+          "lookback": 20,
+          "minimum": 1.5249
+        }
+      },
+      "external_return_pct": 5.2142,
+      "external_drawdown_pct": 7.8986,
+      "benchmark_return_pct": 26.7092,
+      "vs_buy_and_hold_pp": -21.494999999999997
+    },
+    {
+      "searcher": "adaptive",
+      "year": 2023,
+      "seed": 43,
+      "budget_max": 200,
+      "proposals_generated": 100,
+      "evaluations_consumed": 100,
+      "finalist_id": "b85c1ef0a89d2385",
+      "finalist_config_id": "sma_123_stop3",
+      "finalist_spec": {
+        "entry": {
+          "ma": "sma",
+          "period": 123,
+          "rule": "close_above_ma"
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "schema_version": 1,
+        "stop": {
+          "fraction": 0.0363,
+          "rule": "fixed_from_fill"
+        }
+      },
+      "external_return_pct": 3.3947,
+      "external_drawdown_pct": 7.7967,
+      "benchmark_return_pct": 26.7092,
+      "vs_buy_and_hold_pp": -23.3145
+    },
+    {
+      "searcher": "random",
+      "year": 2023,
+      "seed": 43,
+      "budget_max": 200,
+      "proposals_generated": 200,
+      "evaluations_consumed": 200,
+      "finalist_id": "1db27f02db30dda6",
+      "finalist_config_id": "sma_113",
+      "finalist_spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "close_above_ma",
+          "ma": "sma",
+          "period": 113
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        }
+      },
+      "external_return_pct": 5.4583,
+      "external_drawdown_pct": 7.322,
+      "benchmark_return_pct": 26.7092,
+      "vs_buy_and_hold_pp": -21.250899999999998
+    },
+    {
+      "searcher": "adaptive",
+      "year": 2023,
+      "seed": 44,
+      "budget_max": 200,
+      "proposals_generated": 100,
+      "evaluations_consumed": 100,
+      "finalist_id": "38919f91cde3f75b",
+      "finalist_config_id": "sma_103_vol20",
+      "finalist_spec": {
+        "entry": {
+          "ma": "sma",
+          "period": 103,
+          "rule": "close_above_ma"
+        },
+        "entry_filter": {
+          "lookback": 20,
+          "minimum": 1.3464,
+          "rule": "relative_volume"
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "schema_version": 1
+      },
+      "external_return_pct": 12.1075,
+      "external_drawdown_pct": 5.1906,
+      "benchmark_return_pct": 26.7092,
+      "vs_buy_and_hold_pp": -14.6017
+    },
+    {
+      "searcher": "random",
+      "year": 2023,
+      "seed": 44,
+      "budget_max": 200,
+      "proposals_generated": 200,
+      "evaluations_consumed": 200,
+      "finalist_id": "10fc03607d0a1409",
+      "finalist_config_id": "sma_111_vol10_stop1",
+      "finalist_spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "close_above_ma",
+          "ma": "sma",
+          "period": 111
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "entry_filter": {
+          "rule": "relative_volume",
+          "lookback": 10,
+          "minimum": 2.8078
+        },
+        "stop": {
+          "rule": "fixed_from_fill",
+          "fraction": 0.0183
+        }
+      },
+      "external_return_pct": 6.9308,
+      "external_drawdown_pct": 5.9495,
+      "benchmark_return_pct": 26.7092,
+      "vs_buy_and_hold_pp": -19.778399999999998
+    },
+    {
+      "searcher": "adaptive",
+      "year": 2023,
+      "seed": 45,
+      "budget_max": 200,
+      "proposals_generated": 100,
+      "evaluations_consumed": 100,
+      "finalist_id": "1df54a8e0c0a9dd6",
+      "finalist_config_id": "sma_100_vol20",
+      "finalist_spec": {
+        "entry": {
+          "ma": "sma",
+          "period": 100,
+          "rule": "close_above_ma"
+        },
+        "entry_filter": {
+          "lookback": 20,
+          "minimum": 1.25,
+          "rule": "relative_volume"
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "schema_version": 1
+      },
+      "external_return_pct": 12.8173,
+      "external_drawdown_pct": 5.1921,
+      "benchmark_return_pct": 26.7092,
+      "vs_buy_and_hold_pp": -13.8919
+    },
+    {
+      "searcher": "random",
+      "year": 2023,
+      "seed": 45,
+      "budget_max": 200,
+      "proposals_generated": 200,
+      "evaluations_consumed": 200,
+      "finalist_id": "acfa1fd4b032d460",
+      "finalist_config_id": "sma_121_vol50_stop7",
+      "finalist_spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "close_above_ma",
+          "ma": "sma",
+          "period": 121
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "entry_filter": {
+          "rule": "relative_volume",
+          "lookback": 50,
+          "minimum": 1.8246
+        },
+        "stop": {
+          "rule": "fixed_from_fill",
+          "fraction": 0.0737
+        }
+      },
+      "external_return_pct": 5.5298,
+      "external_drawdown_pct": 7.1912,
+      "benchmark_return_pct": 26.7092,
+      "vs_buy_and_hold_pp": -21.1794
+    },
+    {
+      "searcher": "adaptive",
+      "year": 2023,
+      "seed": 46,
+      "budget_max": 200,
+      "proposals_generated": 100,
+      "evaluations_consumed": 100,
+      "finalist_id": "5e105f5edff09462",
+      "finalist_config_id": "sma_100_vol20_stop2",
+      "finalist_spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "close_above_ma",
+          "ma": "sma",
+          "period": 100
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "entry_filter": {
+          "rule": "relative_volume",
+          "lookback": 20,
+          "minimum": 1.25
+        },
+        "stop": {
+          "rule": "fixed_from_fill",
+          "fraction": 0.02
+        }
+      },
+      "external_return_pct": 12.8173,
+      "external_drawdown_pct": 5.1921,
+      "benchmark_return_pct": 26.7092,
+      "vs_buy_and_hold_pp": -13.8919
+    },
+    {
+      "searcher": "random",
+      "year": 2023,
+      "seed": 46,
+      "budget_max": 200,
+      "proposals_generated": 200,
+      "evaluations_consumed": 200,
+      "finalist_id": "760fb74215081cb4",
+      "finalist_config_id": "sma_102_vol10",
+      "finalist_spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "close_above_ma",
+          "ma": "sma",
+          "period": 102
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "entry_filter": {
+          "rule": "relative_volume",
+          "lookback": 10,
+          "minimum": 1.4949
+        }
+      },
+      "external_return_pct": 12.059,
+      "external_drawdown_pct": 5.1905,
+      "benchmark_return_pct": 26.7092,
+      "vs_buy_and_hold_pp": -14.6502
+    },
+    {
+      "searcher": "adaptive",
+      "year": 2024,
+      "seed": 42,
+      "budget_max": 200,
+      "proposals_generated": 100,
+      "evaluations_consumed": 100,
+      "finalist_id": "23d12b953fa7fe99",
+      "finalist_config_id": "ema_93_vol20_stop3",
+      "finalist_spec": {
+        "entry": {
+          "ma": "ema",
+          "period": 93,
+          "rule": "close_above_ma"
+        },
+        "entry_filter": {
+          "lookback": 20,
+          "minimum": 1.25,
+          "rule": "relative_volume"
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "schema_version": 1,
+        "stop": {
+          "fraction": 0.03,
+          "rule": "fixed_from_fill"
+        }
+      },
+      "external_return_pct": 19.3589,
+      "external_drawdown_pct": 8.0381,
+      "benchmark_return_pct": 25.5893,
+      "vs_buy_and_hold_pp": -6.230400000000003
+    },
+    {
+      "searcher": "random",
+      "year": 2024,
+      "seed": 42,
+      "budget_max": 200,
+      "proposals_generated": 200,
+      "evaluations_consumed": 200,
+      "finalist_id": "6c65de03276994a3",
+      "finalist_config_id": "ema_91_vol10",
+      "finalist_spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "close_above_ma",
+          "ma": "ema",
+          "period": 91
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "entry_filter": {
+          "rule": "relative_volume",
+          "lookback": 10,
+          "minimum": 2.1141
+        }
+      },
+      "external_return_pct": 18.4194,
+      "external_drawdown_pct": 8.0562,
+      "benchmark_return_pct": 25.5893,
+      "vs_buy_and_hold_pp": -7.169900000000002
+    },
+    {
+      "searcher": "adaptive",
+      "year": 2024,
+      "seed": 43,
+      "budget_max": 200,
+      "proposals_generated": 100,
+      "evaluations_consumed": 100,
+      "finalist_id": "e635e20f28c40c01",
+      "finalist_config_id": "ema_100_vol20",
+      "finalist_spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "close_above_ma",
+          "ma": "ema",
+          "period": 100
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "entry_filter": {
+          "rule": "relative_volume",
+          "lookback": 20,
+          "minimum": 1.25
+        }
+      },
+      "external_return_pct": 19.3589,
+      "external_drawdown_pct": 8.0381,
+      "benchmark_return_pct": 25.5893,
+      "vs_buy_and_hold_pp": -6.230400000000003
+    },
+    {
+      "searcher": "random",
+      "year": 2024,
+      "seed": 43,
+      "budget_max": 200,
+      "proposals_generated": 200,
+      "evaluations_consumed": 200,
+      "finalist_id": "c87f432be0c89e47",
+      "finalist_config_id": "ema_89",
+      "finalist_spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "close_above_ma",
+          "ma": "ema",
+          "period": 89
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        }
+      },
+      "external_return_pct": 18.4194,
+      "external_drawdown_pct": 8.0562,
+      "benchmark_return_pct": 25.5893,
+      "vs_buy_and_hold_pp": -7.169900000000002
+    },
+    {
+      "searcher": "adaptive",
+      "year": 2024,
+      "seed": 44,
+      "budget_max": 200,
+      "proposals_generated": 100,
+      "evaluations_consumed": 100,
+      "finalist_id": "14b8af64566f62d1",
+      "finalist_config_id": "ema_100_stop6",
+      "finalist_spec": {
+        "entry": {
+          "ma": "ema",
+          "period": 100,
+          "rule": "close_above_ma"
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "schema_version": 1,
+        "stop": {
+          "fraction": 0.065,
+          "rule": "fixed_from_fill"
+        }
+      },
+      "external_return_pct": 19.3589,
+      "external_drawdown_pct": 8.0381,
+      "benchmark_return_pct": 25.5893,
+      "vs_buy_and_hold_pp": -6.230400000000003
+    },
+    {
+      "searcher": "random",
+      "year": 2024,
+      "seed": 44,
+      "budget_max": 200,
+      "proposals_generated": 200,
+      "evaluations_consumed": 200,
+      "finalist_id": "62f7f2ef51215444",
+      "finalist_config_id": "ema_94",
+      "finalist_spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "close_above_ma",
+          "ma": "ema",
+          "period": 94
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        }
+      },
+      "external_return_pct": 19.3589,
+      "external_drawdown_pct": 8.0381,
+      "benchmark_return_pct": 25.5893,
+      "vs_buy_and_hold_pp": -6.230400000000003
+    },
+    {
+      "searcher": "adaptive",
+      "year": 2024,
+      "seed": 45,
+      "budget_max": 200,
+      "proposals_generated": 100,
+      "evaluations_consumed": 100,
+      "finalist_id": "a773344cd5015e0e",
+      "finalist_config_id": "ema_90_stop5",
+      "finalist_spec": {
+        "entry": {
+          "ma": "ema",
+          "period": 90,
+          "rule": "close_above_ma"
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "schema_version": 1,
+        "stop": {
+          "fraction": 0.0502,
+          "rule": "fixed_from_fill"
+        }
+      },
+      "external_return_pct": 18.4194,
+      "external_drawdown_pct": 8.0562,
+      "benchmark_return_pct": 25.5893,
+      "vs_buy_and_hold_pp": -7.169900000000002
+    },
+    {
+      "searcher": "random",
+      "year": 2024,
+      "seed": 45,
+      "budget_max": 200,
+      "proposals_generated": 200,
+      "evaluations_consumed": 200,
+      "finalist_id": "eb89db492f41facd",
+      "finalist_config_id": "ema_94_vol5_stop9",
+      "finalist_spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "close_above_ma",
+          "ma": "ema",
+          "period": 94
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "entry_filter": {
+          "rule": "relative_volume",
+          "lookback": 5,
+          "minimum": 2.7056
+        },
+        "stop": {
+          "rule": "fixed_from_fill",
+          "fraction": 0.0995
+        }
+      },
+      "external_return_pct": 19.3589,
+      "external_drawdown_pct": 8.0381,
+      "benchmark_return_pct": 25.5893,
+      "vs_buy_and_hold_pp": -6.230400000000003
+    },
+    {
+      "searcher": "adaptive",
+      "year": 2024,
+      "seed": 46,
+      "budget_max": 200,
+      "proposals_generated": 100,
+      "evaluations_consumed": 100,
+      "finalist_id": "080c7896f24e7600",
+      "finalist_config_id": "ema_100_vol20_stop5",
+      "finalist_spec": {
+        "entry": {
+          "ma": "ema",
+          "period": 100,
+          "rule": "close_above_ma"
+        },
+        "entry_filter": {
+          "lookback": 20,
+          "minimum": 1.25,
+          "rule": "relative_volume"
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "schema_version": 1,
+        "stop": {
+          "fraction": 0.0587,
+          "rule": "fixed_from_fill"
+        }
+      },
+      "external_return_pct": 19.3589,
+      "external_drawdown_pct": 8.0381,
+      "benchmark_return_pct": 25.5893,
+      "vs_buy_and_hold_pp": -6.230400000000003
+    },
+    {
+      "searcher": "random",
+      "year": 2024,
+      "seed": 46,
+      "budget_max": 200,
+      "proposals_generated": 200,
+      "evaluations_consumed": 200,
+      "finalist_id": "f9428109fe291f9c",
+      "finalist_config_id": "ema_88_vol20",
+      "finalist_spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "close_above_ma",
+          "ma": "ema",
+          "period": 88
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "entry_filter": {
+          "rule": "relative_volume",
+          "lookback": 20,
+          "minimum": 1.2653
+        }
+      },
+      "external_return_pct": 17.0094,
+      "external_drawdown_pct": 8.0499,
+      "benchmark_return_pct": 25.5893,
+      "vs_buy_and_hold_pp": -8.579900000000002
+    },
+    {
+      "searcher": "adaptive",
+      "year": 2025,
+      "seed": 42,
+      "budget_max": 200,
+      "proposals_generated": 100,
+      "evaluations_consumed": 100,
+      "finalist_id": "e5e035eb6f539ef2",
+      "finalist_config_id": "sma_292_vol20",
+      "finalist_spec": {
+        "entry": {
+          "ma": "sma",
+          "period": 292,
+          "rule": "close_above_ma"
+        },
+        "entry_filter": {
+          "lookback": 20,
+          "minimum": 1.25,
+          "rule": "relative_volume"
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "schema_version": 1
+      },
+      "external_return_pct": 0.0,
+      "external_drawdown_pct": 0.0,
+      "benchmark_return_pct": 18.009,
+      "vs_buy_and_hold_pp": -18.009
+    },
+    {
+      "searcher": "random",
+      "year": 2025,
+      "seed": 42,
+      "budget_max": 200,
+      "proposals_generated": 200,
+      "evaluations_consumed": 200,
+      "finalist_id": "956b8c999efc32d7",
+      "finalist_config_id": "sma_291",
+      "finalist_spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "close_above_ma",
+          "ma": "sma",
+          "period": 291
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        }
+      },
+      "external_return_pct": 0.0,
+      "external_drawdown_pct": 0.0,
+      "benchmark_return_pct": 18.009,
+      "vs_buy_and_hold_pp": -18.009
+    },
+    {
+      "searcher": "adaptive",
+      "year": 2025,
+      "seed": 43,
+      "budget_max": 200,
+      "proposals_generated": 100,
+      "evaluations_consumed": 100,
+      "finalist_id": "4c80a8fc370bd3b1",
+      "finalist_config_id": "sma_300",
+      "finalist_spec": {
+        "entry": {
+          "ma": "sma",
+          "period": 300,
+          "rule": "close_above_ma"
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "schema_version": 1
+      },
+      "external_return_pct": 0.0,
+      "external_drawdown_pct": 0.0,
+      "benchmark_return_pct": 18.009,
+      "vs_buy_and_hold_pp": -18.009
+    },
+    {
+      "searcher": "random",
+      "year": 2025,
+      "seed": 43,
+      "budget_max": 200,
+      "proposals_generated": 200,
+      "evaluations_consumed": 200,
+      "finalist_id": "75553b1161e117a6",
+      "finalist_config_id": "sma_297_vol20_stop7",
+      "finalist_spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "close_above_ma",
+          "ma": "sma",
+          "period": 297
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "entry_filter": {
+          "rule": "relative_volume",
+          "lookback": 20,
+          "minimum": 2.8595
+        },
+        "stop": {
+          "rule": "fixed_from_fill",
+          "fraction": 0.0721
+        }
+      },
+      "external_return_pct": 0.0,
+      "external_drawdown_pct": 0.0,
+      "benchmark_return_pct": 18.009,
+      "vs_buy_and_hold_pp": -18.009
+    },
+    {
+      "searcher": "adaptive",
+      "year": 2025,
+      "seed": 44,
+      "budget_max": 200,
+      "proposals_generated": 100,
+      "evaluations_consumed": 100,
+      "finalist_id": "4c80a8fc370bd3b1",
+      "finalist_config_id": "sma_300",
+      "finalist_spec": {
+        "entry": {
+          "ma": "sma",
+          "period": 300,
+          "rule": "close_above_ma"
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "schema_version": 1
+      },
+      "external_return_pct": 0.0,
+      "external_drawdown_pct": 0.0,
+      "benchmark_return_pct": 18.009,
+      "vs_buy_and_hold_pp": -18.009
+    },
+    {
+      "searcher": "random",
+      "year": 2025,
+      "seed": 44,
+      "budget_max": 200,
+      "proposals_generated": 200,
+      "evaluations_consumed": 200,
+      "finalist_id": "a3e4a580dac4a0bd",
+      "finalist_config_id": "sma_294_vol50_stop5",
+      "finalist_spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "close_above_ma",
+          "ma": "sma",
+          "period": 294
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "entry_filter": {
+          "rule": "relative_volume",
+          "lookback": 50,
+          "minimum": 1.8472
+        },
+        "stop": {
+          "rule": "fixed_from_fill",
+          "fraction": 0.0529
+        }
+      },
+      "external_return_pct": 0.0,
+      "external_drawdown_pct": 0.0,
+      "benchmark_return_pct": 18.009,
+      "vs_buy_and_hold_pp": -18.009
+    },
+    {
+      "searcher": "adaptive",
+      "year": 2025,
+      "seed": 45,
+      "budget_max": 200,
+      "proposals_generated": 100,
+      "evaluations_consumed": 100,
+      "finalist_id": "3a6d8950d7a93d20",
+      "finalist_config_id": "sma_200_stop2",
+      "finalist_spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "close_above_ma",
+          "ma": "sma",
+          "period": 200
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "stop": {
+          "rule": "fixed_from_fill",
+          "fraction": 0.02
+        }
+      },
+      "external_return_pct": 0.9821,
+      "external_drawdown_pct": 5.3877,
+      "benchmark_return_pct": 18.009,
+      "vs_buy_and_hold_pp": -17.0269
+    },
+    {
+      "searcher": "random",
+      "year": 2025,
+      "seed": 45,
+      "budget_max": 200,
+      "proposals_generated": 200,
+      "evaluations_consumed": 200,
+      "finalist_id": "01704eff871691c1",
+      "finalist_config_id": "sma_293",
+      "finalist_spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "close_above_ma",
+          "ma": "sma",
+          "period": 293
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        }
+      },
+      "external_return_pct": 0.0,
+      "external_drawdown_pct": 0.0,
+      "benchmark_return_pct": 18.009,
+      "vs_buy_and_hold_pp": -18.009
+    },
+    {
+      "searcher": "adaptive",
+      "year": 2025,
+      "seed": 46,
+      "budget_max": 200,
+      "proposals_generated": 100,
+      "evaluations_consumed": 100,
+      "finalist_id": "53078bb491d744c3",
+      "finalist_config_id": "ema_282",
+      "finalist_spec": {
+        "entry": {
+          "ma": "ema",
+          "period": 282,
+          "rule": "close_above_ma"
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "schema_version": 1
+      },
+      "external_return_pct": 7.8817,
+      "external_drawdown_pct": 8.3708,
+      "benchmark_return_pct": 18.009,
+      "vs_buy_and_hold_pp": -10.1273
+    },
+    {
+      "searcher": "random",
+      "year": 2025,
+      "seed": 46,
+      "budget_max": 200,
+      "proposals_generated": 200,
+      "evaluations_consumed": 200,
+      "finalist_id": "02f2d6c1d8094171",
+      "finalist_config_id": "sma_296_vol20_stop5",
+      "finalist_spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "close_above_ma",
+          "ma": "sma",
+          "period": 296
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "entry_filter": {
+          "rule": "relative_volume",
+          "lookback": 20,
+          "minimum": 2.1729
+        },
+        "stop": {
+          "rule": "fixed_from_fill",
+          "fraction": 0.0533
+        }
+      },
+      "external_return_pct": 0.0,
+      "external_drawdown_pct": 0.0,
+      "benchmark_return_pct": 18.009,
+      "vs_buy_and_hold_pp": -18.009
+    }
+  ],
+  "paired_by_year": [
+    {
+      "year": 2019,
+      "seed": 42,
+      "adaptive_return_pct": 28.0778,
+      "random_return_pct": 28.0778,
+      "diff_pp": 0.0,
+      "adaptive_finalist_id": "f678bd90aaa45509",
+      "random_finalist_id": "3f3a223fc64ce230",
+      "same_finalist": false
+    },
+    {
+      "year": 2019,
+      "seed": 43,
+      "adaptive_return_pct": 28.0778,
+      "random_return_pct": 28.0778,
+      "diff_pp": 0.0,
+      "adaptive_finalist_id": "f0c9b29ca8671990",
+      "random_finalist_id": "d1d555110cc6437d",
+      "same_finalist": false
+    },
+    {
+      "year": 2019,
+      "seed": 44,
+      "adaptive_return_pct": 28.0778,
+      "random_return_pct": 28.0778,
+      "diff_pp": 0.0,
+      "adaptive_finalist_id": "baaa8c8f8a09ecc0",
+      "random_finalist_id": "a4250110108b2a8a",
+      "same_finalist": false
+    },
+    {
+      "year": 2019,
+      "seed": 45,
+      "adaptive_return_pct": 28.0778,
+      "random_return_pct": 28.0778,
+      "diff_pp": 0.0,
+      "adaptive_finalist_id": "8bf1270187d70538",
+      "random_finalist_id": "c66448c709606828",
+      "same_finalist": false
+    },
+    {
+      "year": 2019,
+      "seed": 46,
+      "adaptive_return_pct": 0.3696,
+      "random_return_pct": 28.0778,
+      "diff_pp": -27.7082,
+      "adaptive_finalist_id": "5e105f5edff09462",
+      "random_finalist_id": "010faa951811721a",
+      "same_finalist": false
+    },
+    {
+      "year": 2020,
+      "seed": 42,
+      "adaptive_return_pct": 3.8598,
+      "random_return_pct": 7.88,
+      "diff_pp": -4.0202,
+      "adaptive_finalist_id": "213b86060c49985b",
+      "random_finalist_id": "2824a90d7c988d8d",
+      "same_finalist": false
+    },
+    {
+      "year": 2020,
+      "seed": 43,
+      "adaptive_return_pct": 7.6725,
+      "random_return_pct": 5.1657,
+      "diff_pp": 2.5068,
+      "adaptive_finalist_id": "957bbd8bce861167",
+      "random_finalist_id": "7f52426e4d5572f4",
+      "same_finalist": false
+    },
+    {
+      "year": 2020,
+      "seed": 44,
+      "adaptive_return_pct": 5.2603,
+      "random_return_pct": 7.88,
+      "diff_pp": -2.6197,
+      "adaptive_finalist_id": "1b268a3621ee81da",
+      "random_finalist_id": "77436d4f899c5d59",
+      "same_finalist": false
+    },
+    {
+      "year": 2020,
+      "seed": 45,
+      "adaptive_return_pct": 7.88,
+      "random_return_pct": 7.88,
+      "diff_pp": 0.0,
+      "adaptive_finalist_id": "94d64846047de49e",
+      "random_finalist_id": "1f106dca1bfeba00",
+      "same_finalist": false
+    },
+    {
+      "year": 2020,
+      "seed": 46,
+      "adaptive_return_pct": 19.1244,
+      "random_return_pct": 7.88,
+      "diff_pp": 11.244400000000002,
+      "adaptive_finalist_id": "f799d1f6412464ab",
+      "random_finalist_id": "f5257a4b8f8a32a5",
+      "same_finalist": false
+    },
+    {
+      "year": 2021,
+      "seed": 42,
+      "adaptive_return_pct": -3.4242,
+      "random_return_pct": -0.9441,
+      "diff_pp": -2.4800999999999997,
+      "adaptive_finalist_id": "3441bb093d201f94",
+      "random_finalist_id": "ff0c3d65ab763e2d",
+      "same_finalist": false
+    },
+    {
+      "year": 2021,
+      "seed": 43,
+      "adaptive_return_pct": -3.4242,
+      "random_return_pct": 3.673,
+      "diff_pp": -7.0972,
+      "adaptive_finalist_id": "741996af1f1dc306",
+      "random_finalist_id": "a7f6d52f6df61a5b",
+      "same_finalist": false
+    },
+    {
+      "year": 2021,
+      "seed": 44,
+      "adaptive_return_pct": -3.4242,
+      "random_return_pct": 1.2339,
+      "diff_pp": -4.6581,
+      "adaptive_finalist_id": "1acf5d008279ca95",
+      "random_finalist_id": "c1859bfdeb0e20c4",
+      "same_finalist": false
+    },
+    {
+      "year": 2021,
+      "seed": 45,
+      "adaptive_return_pct": 5.9867,
+      "random_return_pct": 1.2339,
+      "diff_pp": 4.7528,
+      "adaptive_finalist_id": "cfca8cd323c05515",
+      "random_finalist_id": "d8139eb7df52c078",
+      "same_finalist": false
+    },
+    {
+      "year": 2021,
+      "seed": 46,
+      "adaptive_return_pct": -3.4242,
+      "random_return_pct": 1.4975,
+      "diff_pp": -4.9216999999999995,
+      "adaptive_finalist_id": "077b5b21ca7d140a",
+      "random_finalist_id": "afeb90199092a27b",
+      "same_finalist": false
+    },
+    {
+      "year": 2022,
+      "seed": 42,
+      "adaptive_return_pct": -15.7392,
+      "random_return_pct": -16.158,
+      "diff_pp": 0.41880000000000095,
+      "adaptive_finalist_id": "0f6a44f41a3a5df2",
+      "random_finalist_id": "24778129505a9cea",
+      "same_finalist": false
+    },
+    {
+      "year": 2022,
+      "seed": 43,
+      "adaptive_return_pct": -16.8178,
+      "random_return_pct": -16.2364,
+      "diff_pp": -0.5813999999999986,
+      "adaptive_finalist_id": "aeaa1ccf798b7890",
+      "random_finalist_id": "91a2d70a0b44f268",
+      "same_finalist": false
+    },
+    {
+      "year": 2022,
+      "seed": 44,
+      "adaptive_return_pct": -16.0845,
+      "random_return_pct": -15.058,
+      "diff_pp": -1.0264999999999986,
+      "adaptive_finalist_id": "f88c69f90d9f8b22",
+      "random_finalist_id": "aca1b0e7a5af6e2d",
+      "same_finalist": false
+    },
+    {
+      "year": 2022,
+      "seed": 45,
+      "adaptive_return_pct": -13.9529,
+      "random_return_pct": -16.2998,
+      "diff_pp": 2.3469000000000015,
+      "adaptive_finalist_id": "1d6c880bad444cd6",
+      "random_finalist_id": "a2cff333ae1331eb",
+      "same_finalist": false
+    },
+    {
+      "year": 2022,
+      "seed": 46,
+      "adaptive_return_pct": -15.7338,
+      "random_return_pct": -15.4693,
+      "diff_pp": -0.26449999999999996,
+      "adaptive_finalist_id": "5dcfe842e7351997",
+      "random_finalist_id": "750340134dbcadfb",
+      "same_finalist": false
+    },
+    {
+      "year": 2023,
+      "seed": 42,
+      "adaptive_return_pct": 4.1284,
+      "random_return_pct": 5.2142,
+      "diff_pp": -1.0857999999999999,
+      "adaptive_finalist_id": "dd6fbbd207f6ab82",
+      "random_finalist_id": "186036c6dbc1e6f5",
+      "same_finalist": false
+    },
+    {
+      "year": 2023,
+      "seed": 43,
+      "adaptive_return_pct": 3.3947,
+      "random_return_pct": 5.4583,
+      "diff_pp": -2.0636000000000005,
+      "adaptive_finalist_id": "b85c1ef0a89d2385",
+      "random_finalist_id": "1db27f02db30dda6",
+      "same_finalist": false
+    },
+    {
+      "year": 2023,
+      "seed": 44,
+      "adaptive_return_pct": 12.1075,
+      "random_return_pct": 6.9308,
+      "diff_pp": 5.1767,
+      "adaptive_finalist_id": "38919f91cde3f75b",
+      "random_finalist_id": "10fc03607d0a1409",
+      "same_finalist": false
+    },
+    {
+      "year": 2023,
+      "seed": 45,
+      "adaptive_return_pct": 12.8173,
+      "random_return_pct": 5.5298,
+      "diff_pp": 7.2875,
+      "adaptive_finalist_id": "1df54a8e0c0a9dd6",
+      "random_finalist_id": "acfa1fd4b032d460",
+      "same_finalist": false
+    },
+    {
+      "year": 2023,
+      "seed": 46,
+      "adaptive_return_pct": 12.8173,
+      "random_return_pct": 12.059,
+      "diff_pp": 0.7583000000000002,
+      "adaptive_finalist_id": "5e105f5edff09462",
+      "random_finalist_id": "760fb74215081cb4",
+      "same_finalist": false
+    },
+    {
+      "year": 2024,
+      "seed": 42,
+      "adaptive_return_pct": 19.3589,
+      "random_return_pct": 18.4194,
+      "diff_pp": 0.9394999999999989,
+      "adaptive_finalist_id": "23d12b953fa7fe99",
+      "random_finalist_id": "6c65de03276994a3",
+      "same_finalist": false
+    },
+    {
+      "year": 2024,
+      "seed": 43,
+      "adaptive_return_pct": 19.3589,
+      "random_return_pct": 18.4194,
+      "diff_pp": 0.9394999999999989,
+      "adaptive_finalist_id": "e635e20f28c40c01",
+      "random_finalist_id": "c87f432be0c89e47",
+      "same_finalist": false
+    },
+    {
+      "year": 2024,
+      "seed": 44,
+      "adaptive_return_pct": 19.3589,
+      "random_return_pct": 19.3589,
+      "diff_pp": 0.0,
+      "adaptive_finalist_id": "14b8af64566f62d1",
+      "random_finalist_id": "62f7f2ef51215444",
+      "same_finalist": false
+    },
+    {
+      "year": 2024,
+      "seed": 45,
+      "adaptive_return_pct": 18.4194,
+      "random_return_pct": 19.3589,
+      "diff_pp": -0.9394999999999989,
+      "adaptive_finalist_id": "a773344cd5015e0e",
+      "random_finalist_id": "eb89db492f41facd",
+      "same_finalist": false
+    },
+    {
+      "year": 2024,
+      "seed": 46,
+      "adaptive_return_pct": 19.3589,
+      "random_return_pct": 17.0094,
+      "diff_pp": 2.349499999999999,
+      "adaptive_finalist_id": "080c7896f24e7600",
+      "random_finalist_id": "f9428109fe291f9c",
+      "same_finalist": false
+    },
+    {
+      "year": 2025,
+      "seed": 42,
+      "adaptive_return_pct": 0.0,
+      "random_return_pct": 0.0,
+      "diff_pp": 0.0,
+      "adaptive_finalist_id": "e5e035eb6f539ef2",
+      "random_finalist_id": "956b8c999efc32d7",
+      "same_finalist": false
+    },
+    {
+      "year": 2025,
+      "seed": 43,
+      "adaptive_return_pct": 0.0,
+      "random_return_pct": 0.0,
+      "diff_pp": 0.0,
+      "adaptive_finalist_id": "4c80a8fc370bd3b1",
+      "random_finalist_id": "75553b1161e117a6",
+      "same_finalist": false
+    },
+    {
+      "year": 2025,
+      "seed": 44,
+      "adaptive_return_pct": 0.0,
+      "random_return_pct": 0.0,
+      "diff_pp": 0.0,
+      "adaptive_finalist_id": "4c80a8fc370bd3b1",
+      "random_finalist_id": "a3e4a580dac4a0bd",
+      "same_finalist": false
+    },
+    {
+      "year": 2025,
+      "seed": 45,
+      "adaptive_return_pct": 0.9821,
+      "random_return_pct": 0.0,
+      "diff_pp": 0.9821,
+      "adaptive_finalist_id": "3a6d8950d7a93d20",
+      "random_finalist_id": "01704eff871691c1",
+      "same_finalist": false
+    },
+    {
+      "year": 2025,
+      "seed": 46,
+      "adaptive_return_pct": 7.8817,
+      "random_return_pct": 0.0,
+      "diff_pp": 7.8817,
+      "adaptive_finalist_id": "53078bb491d744c3",
+      "random_finalist_id": "02f2d6c1d8094171",
+      "same_finalist": false
+    }
+  ],
+  "descriptive_stats": {
+    "adaptive": {
+      "mean": 6.297814285714286,
+      "std": 13.299798233833185,
+      "min": -16.8178,
+      "max": 28.0778,
+      "n": 35
+    },
+    "random": {
+      "mean": 6.637299999999999,
+      "std": 13.22821173857556,
+      "min": -16.2998,
+      "max": 28.0778,
+      "n": 35
+    }
+  },
+  "significance_test": {
+    "t": -0.10706912913929006,
+    "df": 67.99801937258422,
+    "p_value": 0.9150494124888293,
+    "cohens_d": -0.025594417264759653,
+    "n_adaptive": 35,
+    "n_random": 35
+  },
+  "conclusion": {
+    "verdict": "SIN VENTAJA CONSISTENTE DEMOSTRADA",
+    "mean_diff_pp": -0.33948571428571306,
+    "n_pairs": 35,
+    "positive_years_adaptive": 13,
+    "p_value": 0.9150494124888293,
+    "significant_at_0.05": false,
+    "explanation": "No hay evidencia estad\u00edstica de que el adaptativo supere al aleatorio. Un p>0.05 NO demuestra equivalencia ni que el investigador carezca de valor: solo indica que esta muestra no permite afirmar una diferencia. Tama\u00f1o del efecto (Cohen's d) = -0.025594417264759653.",
+    "honesty_note": "Esta conclusi\u00f3n se deriva \u00fanicamente de los resultados medidos en este JSON. No se reutilizan valores hist\u00f3ricos (+7.93% / +8.65%) si no se reproducen."
+  },
+  "data_path": "data/spy_ohlcv_adjusted_2016_2025.csv",
+  "data_hash": "25ef53db363cc80666eeefe2a6f35c58776eb75c6f20255242b5aef51e63e95a"
+}
