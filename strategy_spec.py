@@ -398,10 +398,10 @@ def run_spec_on_data(spec: dict[str, Any], data: pd.DataFrame,
         elif can_enter:
             return LONG
         else:
-            # Mantener posición actual si hay (el motor lo maneja)
-            # Devolvemos LONG para mantener, CASH para salir
-            # Pero esto depende del estado actual... el motor ya maneja esto
-            return LONG if entry_sig.iloc[i] else CASH
+            # Si no hay señal de entrada válida ni salida, devolver CASH.
+            # El motor (ComparisonEnv) mantendrá la posición si ya está abierta,
+            # pero NO abrirá nuevas posiciones porque can_enter es False.
+            return CASH
 
     # Configurar stop si existe
     stop_cfg = None

@@ -1,0 +1,28 @@
+{
+  "data_hash": "25ef53db363cc80666eeefe2a6f35c58776eb75c6f20255242b5aef51e63e95a",
+  "strategies": {
+    "base": {
+      "spec_id": "630c56df57274644",
+      "n_buys": 40,
+      "n_sells": 40,
+      "total_operations": 80,
+      "metrics": {
+        "total_return_pct": 111.0312,
+        "sharpe": 0.6966,
+        "max_drawdown_pct": 29.7584
+      }
+    },
+    "filtered": {
+      "spec_id": "9eece3524914e772",
+      "n_buys": 40,
+      "n_sells": 40,
+      "total_operations": 80,
+      "metrics": {
+        "total_return_pct": 111.0312,
+        "sharpe": 0.6966,
+        "max_drawdown_pct": 29.7584
+      }
+    }
+  },
+  "first_divergence": null
+}
