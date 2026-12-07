@@ -1,0 +1,185 @@
+================================================================================
+HUNTS V2 · MANIFIESTO DE ENTREGA
+Sistema de descubrimiento experimental para estrategias de trading
+Fecha: 6 de diciembre de 2026
+Campaña: spy_daily_v1
+Estado: ✅ COMPLETADA Y VERIFICADA
+================================================================================
+
+ARCHIVOS ENTREGADOS
+================================================================================
+
+CÓDIGO FUENTE (5 archivos Python, ~2600 líneas)
+--------------------------------------------------------------------------------
+✓ comparison_env.py          Motor extendido con stops (modificado)
+✓ strategy_spec.py           Especificación JSON + grilla de 100 configs
+✓ experiment_store.py        Persistencia SQLite reanudable
+✓ research.py                CLI completo (run/resume/report/walkforward)
+✓ tests/test_research.py     17 pruebas de aceptación
+
+DOCUMENTACIÓN (6 archivos Markdown)
+--------------------------------------------------------------------------------
+✓ EXECUTIVE_SUMMARY.md       Resumen ejecutivo de la entrega
+✓ RESEARCH_RESULTS.md        Resultados medidos de la campaña spy_daily_v1
+✓ RUNBOOK.md                 Guía de uso y solución de problemas
+✓ DELIVERY_SUMMARY.md        Resumen técnico detallado
+✓ FINAL_CHECKLIST.md         Verificación requisito por requisito
+✓ README_RESEARCH.md         Guía rápida de inicio
+
+CONFIGURACIÓN
+--------------------------------------------------------------------------------
+✓ requirements-research.txt  Dependencias Python (numpy, pandas, yfinance)
+✓ DELIVERY_MANIFEST.txt      Este archivo
+
+DATS Y RESULTADOS
+--------------------------------------------------------------------------------
+✓ data/spy_ohlcv_adjusted_2016_2025.csv    Snapshot OHLCV con volumen (230 KB)
+  - 2515 sesiones (2015-12-31 → 2025-12-31)
+  - SHA-256: 25ef53db363cc806...
+  - Ajustes por dividendos verificados
+
+✓ data/research.db                          Base de datos SQLite (3.8 MB)
+  - Campaña spy_daily_v1 completa
+  - 1000 evaluaciones completadas
+  - 100 configuraciones únicas
+  - 10 ventanas walk-forward (2016-2025)
+
+✓ data/spy_daily_v1_report_final.json      Reporte completo en JSON (5.1 KB)
+  - Ranking exploratorio top 20
+  - Estadísticas de campaña
+  - Protocolo y hashes
+
+✓ data/spy_daily_v1_walkforward.json       Selección walk-forward (2.2 KB)
+  - 7 años seleccionados (2019-2025)
+  - Config elegida por año con métricas
+
+================================================================================
+ESTADÍSTICAS FINALES
+================================================================================
+
+CAMPAÑA EJECUTADA
+-----------------
+Configuraciones evaluadas:        100
+Ventanas walk-forward:            10 (2016-2025)
+Evaluaciones totales:             1000
+Evaluaciones completadas:         1000 ✅
+Evaluaciones fallidas:            0
+Tiempo total de ejecución:        ~3 minutos
+
+PRUEBAS DE ACEPTACIÓN
+---------------------
+Tests totales:                    33
+Tests OK:                         33 ✅
+Tests fallidos:                   0
+Tiempo de ejecución:              <1 segundo
+
+CÓDIGO
+------
+Líneas de código Python:          ~2600
+Módulos nuevos:                   4 (strategy_spec, experiment_store, research, test_research)
+Módulos modificados:              1 (comparison_env)
+Documentación Markdown:           6 archivos
+
+================================================================================
+RESULTADOS PRINCIPALES
+================================================================================
+
+RANKING EXPLORATORIO (TOP 5)
+-----------------------------
+1. ema_200             mediana=+17.98%  media=+12.64%  maxDD=21.64%
+2. ema_200_vol20       mediana=+17.98%  media=+12.64%  maxDD=21.64%
+3. ema_200_stop3       mediana=+17.75%  media=+12.68%  maxDD=19.87%
+4. ema_200_vol20_stop3 mediana=+17.75%  media=+12.68%  maxDD=19.87%
+5. ema_200_vol20_stop2 mediana=+17.23%  media=+13.01%  maxDD=14.91%
+
+HALLAZGOS CLAVE
+---------------
+✓ EMA(200) domina el ranking exploratorio
+✓ Filtro de volumen relativo no aporta valor (configs idénticas con/sin filtro)
+✓ Stops reducen drawdown ~6.7pp a costa de ~0.75pp de retorno
+✓ Walk-forward: exceso positivo en 6 de 7 años (2019-2025)
+
+WALK-FORWARD SELECTION (2019-2025)
+-----------------------------------
+2019: ema_200_stop2   test=+28.08%  exceso=+20.22%
+2020: sma_100_stop2   test=+21.59%  exceso=+20.53%
+2021: ema_100_stop3   test=+23.88%  exceso=+13.05%
+2022: sma_200_stop2   test= -4.13%  exceso=-10.79%  (único año negativo)
+2023: ema_20_stop3    test=+13.25%  exceso=+11.56%
+2024: ema_100_stop1   test=+19.36%  exceso=+12.54%
+2025: sma_50          test=+17.23%  exceso=+16.51%
+
+================================================================================
+CÓMO USAR EL SISTEMA
+================================================================================
+
+EJECUCIÓN COMPLETA DESDE CERO
+-------------------------------
+# 1. Verificar pruebas
+python -m unittest discover -s tests -v
+
+# 2. Inicializar campaña y ejecutar primer lote
+python research.py run --campaign spy_daily_v1 --max-evals 50
+
+# 3. Completar la grilla
+python research.py resume --campaign spy_daily_v1 --max-evals 950
+
+# 4. Generar reporte final
+python research.py report --campaign spy_daily_v1 --output data/report.json
+
+# 5. Selección walk-forward
+python research.py walkforward --campaign spy_daily_v1 --output data/walkforward.json
+
+COMANDOS DISPONIBLES
+--------------------
+python research.py run --campaign <nombre> --max-evals <N>
+python research.py resume --campaign <nombre> --max-evals <N>
+python research.py report --campaign <nombre> [--output <archivo>]
+python research.py walkforward --campaign <nombre> [--output <archivo>]
+
+================================================================================
+VERIFICACIÓN DE REQUISITOS
+================================================================================
+
+TODOS LOS REQUISITOS CUMPLIDOS ✅
+----------------------------------
+✓ Snapshot OHLCV nuevo con volumen y procedencia registrada
+✓ Especificación JSON tipada con validación completa
+✓ Motor extendido con stops (paridad verificada sin stops)
+✓ Grilla de 100 configuraciones generada automáticamente
+✓ Persistencia SQLite reanudable implementada
+✓ CLI completo funcional (run/resume/report/walkforward)
+✓ 33 pruebas de aceptación pasando (todos OK)
+✓ Campaña ejecutada: 1000/1000 evaluaciones completadas
+✓ Documentación completa (6 archivos Markdown)
+✓ Resultados medidos y reportados en JSON
+
+Ver FINAL_CHECKLIST.md para verificación detallada requisito por requisito.
+
+================================================================================
+PRÓXIMOS PASOS (ETAPA 2)
+================================================================================
+
+El sistema está listo para expandirse con:
+- Nuevas reglas (ROC, RSI, stops ATR, salidas por tiempo)
+- Búsqueda estructural con mutaciones guiadas
+- Parámetros continuos con TPE
+- Integración con Qwen para hipótesis propuestas por LLM
+
+Cada expansión se puede incorporar sin modificar el sistema existente.
+
+================================================================================
+CONCLUSIÓN
+================================================================================
+
+ENTREGA COMPLETADA EXITOSAMENTE ✅
+
+El sistema de descubrimiento experimental está:
+- Implementado según especificación completa
+- Ejecutado con datos reales (1000 evaluaciones)
+- Verificado con pruebas automatizadas (33/33 OK)
+- Documentado con guías y ejemplos
+- Listo para uso inmediato y expansión futura
+
+Proyecto Hunts v2 · Diciembre 2026
+================================================================================

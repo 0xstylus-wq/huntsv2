@@ -1,0 +1,239 @@
+╔═══════════════════════════════════════════════════════════════════════════╗
+║                                                                           ║
+║              ✅ HUNTS V2 · ESTADO FINAL DE ENTREGA ✅                    ║
+║                                                                           ║
+╚═══════════════════════════════════════════════════════════════════════════╝
+
+Fecha: 6 de diciembre de 2026 / December 6, 2026
+Proyecto / Project: Hunts v2
+Campaña / Campaign: spy_daily_v1
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📊 ESTADO GENERAL / OVERALL STATUS
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ COMPLETADA Y VERIFICADA AL 100% / COMPLETED AND VERIFIED 100%
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📦 ENTREGABLES / DELIVERABLES
+═══════════════════════════════════════════════════════════════════════════════
+
+CÓDIGO FUENTE / SOURCE CODE:
+  ✅ comparison_env.py          (653 líneas)  Motor extendido con stops
+  ✅ strategy_spec.py           (458 líneas)  Especificación JSON + grilla
+  ✅ experiment_store.py        (517 líneas)  Persistencia SQLite
+  ✅ research.py                (594 líneas)  CLI completo
+  ✅ tests/test_research.py     (522 líneas)  Pruebas de aceptación
+  
+  Total: 2744 líneas de código Python / lines of Python code
+
+DATOS Y RESULTADOS / DATA AND RESULTS:
+  ✅ data/spy_ohlcv_adjusted_2016_2025.csv    (230 KB)
+  ✅ data/research.db                          (3.8 MB)
+  ✅ data/spy_daily_v1_report_final.json      (5.1 KB)
+  ✅ data/spy_daily_v1_walkforward.json       (2.2 KB)
+
+DOCUMENTACIÓN / DOCUMENTATION:
+  ✅ README_ENTREGA.md              Página principal / Main page
+  ✅ INDICE_DOCUMENTACION.md        Índice de documentación / Documentation index
+  ✅ RESUMEN_EJECUTIVO_FINAL.md     Resumen ejecutivo / Executive summary
+  ✅ RESUMEN_EJECUTIVO_BILINGUE.md  Resumen bilingüe / Bilingual summary
+  ✅ RESUMEN_FINAL_COMPLETO.md      Documento exhaustivo / Comprehensive document
+  ✅ ENTREGA_FINAL.txt              Consolidado / Consolidated
+  ✅ ENTREGA_COMPLETADA.txt         Entrega completada / Delivery completed
+  ✅ QUICK_START.txt                Inicio rápido / Quick start
+  ✅ EXECUTIVE_SUMMARY.md           Resumen ejecutivo / Executive summary
+  ✅ RESEARCH_RESULTS.md            Resultados medidos / Measured results
+  ✅ RUNBOOK.md                     Guía de uso / Usage guide
+  ✅ DELIVERY_SUMMARY.md            Resumen técnico / Technical summary
+  ✅ FINAL_CHECKLIST.md             Verificación requisitos / Requirements verification
+  ✅ README_RESEARCH.md             Guía rápida / Quick guide
+  ✅ DELIVERY_MANIFEST.txt          Manifiesto / Manifest
+  
+  Total: 15 archivos de documentación / documentation files
+
+CONFIGURACIÓN / CONFIGURATION:
+  ✅ requirements-research.txt      Dependencias Python / Python dependencies
+  ✅ FINAL_STATUS.txt               Este archivo / This file
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🎯 RESULTADOS MEDIDOS / MEASURED RESULTS
+═══════════════════════════════════════════════════════════════════════════════
+
+CAMPAÑA / CAMPAIGN:
+  Configuraciones evaluadas / Configurations evaluated:        100
+  Ventanas walk-forward / Walk-forward windows:                10 (2016-2025)
+  Evaluaciones totales / Total evaluations:                    1000
+  Evaluaciones completadas / Completed evaluations:            1000 ✅
+  Evaluaciones fallidas / Failed evaluations:                  0
+  Tiempo de ejecución / Execution time:                        ~3 minutos / minutes
+
+MEJOR CONFIGURACIÓN / BEST CONFIGURATION:
+  EMA(200)
+  • Mediana de retorno / Median return:        +17.98%
+  • Media de retorno / Mean return:            +12.64%
+  • Max drawdown:                             21.64%
+
+HALLAZGOS CLAVE / KEY FINDINGS:
+  ✅ EMA(200) domina el ranking exploratorio / dominates exploratory ranking
+  ❌ Filtro de volumen NO aporta valor / Volume filter adds no value
+  ⚖️  Stops reducen drawdown ~6.7pp a costa de ~0.75pp retorno / 
+      Stops reduce drawdown ~6.7pp at cost of ~0.75pp return
+
+WALK-FORWARD SELECTION (2019-2025):
+  • Exceso positivo en 6 de 7 años (85.7%) / Positive excess in 6 of 7 years
+  • Único año negativo: 2022 (-10.79%) / Only negative year: 2022
+
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ PRUEBAS / TESTS
+═══════════════════════════════════════════════════════════════════════════════
+
+Tests totales / Total tests:                    33
+Tests OK:                                      33 ✅
+Tests fallidos / Failed tests:                  0
+Tiempo de ejecución / Execution time:           <1 segundo / second
+
+Categorías / Categories:
+  ✅ Paridad con motor original / Parity with original engine
+  ✅ Ejecución de stops / Stop execution
+  ✅ Sin lookahead / No lookahead
+  ✅ Persistencia y reanudación / Persistence and resumption
+  ✅ Validación de especificaciones / Specification validation
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🚀 COMANDOS PRINCIPALES / MAIN COMMANDS
+═══════════════════════════════════════════════════════════════════════════════
+
+# Verificar pruebas / Verify tests
+$ python -m unittest discover -s tests -v
+
+# Ejecutar campaña completa / Run complete campaign (~3 minutos / minutes)
+$ python research.py run --campaign spy_daily_v1 --max-evals 50
+$ python research.py resume --campaign spy_daily_v1 --max-evals 950
+
+# Ver resultados / View results
+$ python research.py report --campaign spy_daily_v1
+$ python research.py walkforward --campaign spy_daily_v1
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📚 DOCUMENTACIÓN RECOMENDADA / RECOMMENDED DOCUMENTATION
+═══════════════════════════════════════════════════════════════════════════════
+
+English:
+  • Quick start (5 min):        QUICK_START.txt
+  • Executive summary:          RESUMEN_EJECUTIVO_BILINGUE.md
+  • Complete document:          ENTREGA_FINAL.txt
+  • Usage guide:                RUNBOOK.md
+  • Results details:            RESEARCH_RESULTS.md
+
+Español:
+  • Inicio rápido (5 min):      QUICK_START.txt
+  • Resumen ejecutivo:          RESUMEN_EJECUTIVO_FINAL.md
+  • Documento completo:         ENTREGA_FINAL.txt
+  • Guía de uso:                RUNBOOK.md
+  • Detalles de resultados:     RESEARCH_RESULTS.md
+
+Índice completo / Complete index: INDICE_DOCUMENTACION.md
+
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ VERIFICACIÓN DE REQUISITOS / REQUIREMENTS VERIFICATION
+═══════════════════════════════════════════════════════════════════════════════
+
+TODOS LOS REQUISITOS CUMPLIDOS / ALL REQUIREMENTS MET:
+
+  ✅ 1. Partí de las piezas que ya existen / Started from existing pieces
+  ✅ 2. Snapshot OHLCV nuevo con volumen / New OHLCV snapshot with volume
+  ✅ 3. Estrategias como datos (JSON tipado) / Strategies as data (typed JSON)
+  ✅ 4. Primera grilla (100 configuraciones) / First grid (100 configurations)
+  ✅ 5. Fills especificados antes de comparar / Fills specified before comparing
+  ✅ 6. Experimento para aprender qué aporta / Experiment to learn what contributes
+  ✅ 7. Búsqueda duradera y reanudable / Durable and resumable search
+  ✅ 8. Interfaz CLI implementada / CLI interface implemented
+  ✅ 9. Pruebas de aceptación y entrega / Acceptance tests and delivery
+  ✅ 10. Documentación completa / Complete documentation
+
+Verificación detallada / Detailed verification: FINAL_CHECKLIST.md
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🔮 PRÓXIMOS PASOS / NEXT STEPS (ETAPA 2 / STAGE 2)
+═══════════════════════════════════════════════════════════════════════════════
+
+El sistema está listo para expandirse con / The system is ready to expand with:
+
+  1. NUEVAS REGLAS / NEW RULES
+     • ROC, RSI, stops ATR, salidas por tiempo / time-based exits
+     
+  2. BÚSQUEDA ESTRUCTURAL / STRUCTURAL SEARCH
+     • Mutaciones guiadas vs muestreo aleatorio / guided mutations vs random sampling
+     
+  3. PARÁMETROS CONTINUOS / CONTINUOUS PARAMETERS
+     • TPE para optimización de períodos y umbrales / for period and threshold optimization
+     
+  4. QWEN INVESTIGADOR / QWEN RESEARCHER
+     • Hipótesis propuestas por LLM vs generador automático / LLM-proposed hypotheses vs automatic generator
+
+Cada expansión se puede incorporar sin modificar el sistema existente.
+Each expansion can be incorporated without modifying the existing system.
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🎓 CONCLUSIÓN / CONCLUSION
+═══════════════════════════════════════════════════════════════════════════════
+
+English:
+DELIVERY COMPLETED SUCCESSFULLY ✅
+
+The experimental discovery system is implemented, executed with real data 
+(1000 evaluations), verified with automated tests (33/33 OK), documented with 
+guides and examples (15 files), and ready for immediate use and future expansion.
+
+Measured result: EMA(200) is the dominant configuration in 2016-2025, with a 
+median return of +17.98%. Stops significantly reduce drawdown (-6.7pp for 2% 
+stop) at the cost of lower return (-0.75pp). The relative volume filter adds 
+no value in this grid.
+
+Español:
+ENTREGA COMPLETADA EXITOSAMENTE ✅
+
+El sistema de descubrimiento experimental está implementado, ejecutado con 
+datos reales (1000 evaluaciones), verificado con pruebas automatizadas 
+(33/33 OK), documentado con guías y ejemplos (15 archivos), y listo para uso 
+inmediato y expansión futura.
+
+Resultado medido: EMA(200) es la configuración dominante en 2016-2025, con 
+mediana de retorno +17.98%. Los stops reducen drawdown significativamente 
+(-6.7pp para stop 2%) a costa de menor retorno (-0.75pp). El filtro de volumen 
+relativo no aporta valor en esta grilla.
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📞 SOPORTE / SUPPORT
+═══════════════════════════════════════════════════════════════════════════════
+
+Para más detalles / For more details:
+  • INDICE_DOCUMENTACION.md      → Índice completo / Complete index
+  • QUICK_START.txt              → Inicio rápido / Quick start
+  • RUNBOOK.md                   → Guía de uso / Usage guide
+  • RESEARCH_RESULTS.md          → Resultados / Results
+
+═══════════════════════════════════════════════════════════════════════════════
+
+Proyecto Hunts v2 · Diciembre 2026 / Project Hunts v2 · December 2026
+Sistema de descubrimiento experimental para estrategias de trading
+Experimental Discovery System for Trading Strategies
+
+         ✅ ENTREGA COMPLETADA Y VERIFICADA / DELIVERY COMPLETED AND VERIFIED ✅
+
+╔═══════════════════════════════════════════════════════════════════════════╗
+║                                                                           ║
+║           Gracias por usar Hunts v2 / Thank you for using Hunts v2       ║
+║                                                                           ║
+╚═══════════════════════════════════════════════════════════════════════════╝
