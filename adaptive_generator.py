@@ -127,15 +127,41 @@ class AdaptiveGenerator:
         # Caché de especificaciones ya evaluadas, invalidada por campaña y lote.
         self._evaluated_cache: set[str] | None = None
         self._evaluated_cache_campaign: str | None = None
+        self._evaluated_cache_cutoff: int | None = None
+
+        # Recorte de evidencia activo durante el lote en curso (None = sin recorte).
+        self._evidence_cutoff: int | None = None
+
+    def _completed_evals_upto(self, campaign_id: str,
+                              evidence_before_seed: int | None) -> list[Evaluation]:
+        """Evaluaciones completadas de la campaña, opcionalmente recortadas por seed.
+
+        Con `evidence_before_seed` solo se conservan las evaluaciones con seed
+        estrictamente menor; así una generación regenerada tras una interrupción
+        ve exactamente la misma evidencia que una ejecución continua en el mismo
+        punto (las evaluaciones parciales de su propia generación quedan fuera).
+        """
+        evals = self.store.get_completed_evaluations(campaign_id)
+        if evidence_before_seed is None:
+            return evals
+        return [e for e in evals if e.seed < evidence_before_seed]
 
     def propose_batch(self, campaign_id: str, generation: int, 
-                      batch_size: int = 20) -> list[Proposal]:
+                      batch_size: int = 20,
+                      evidence_before_seed: int | None = None) -> list[Proposal]:
         """Propone un lote de configuraciones hijas.
         
         Args:
             campaign_id: ID de la campaña activa
             generation: Número de generación (0-indexed)
             batch_size: Tamaño del lote (default: 20)
+            evidence_before_seed: Si se indica, solo se usa como evidencia las
+                evaluaciones con `seed` estrictamente menor que ese valor. Sirve
+                para reproducir exactamente la misma generación tras una
+                interrupción: las evaluaciones parciales de la propia generación
+                (cuyo seed es `self.seed + generation`) no contaminan la
+                selección de padres ni el muestreo de exploración, igual que en
+                una ejecución continua donde aún no existen.
             
         Returns:
             Lista de propuestas válidas y deduplicadas. Devuelve `[]` cuando el
@@ -150,12 +176,13 @@ class AdaptiveGenerator:
         # Invalidar la caché de especificaciones evaluadas para este lote: el
         # llamador puede haber persistido nuevas evaluaciones entre lotes.
         self._evaluated_cache = None
+        self._evidence_cutoff = evidence_before_seed
 
         # 1. Recuperar estado persistido
         stats = self.store.get_stats(campaign_id)
         
         # 2. Leer resultados de desarrollo disponibles hasta ese momento
-        completed_evals = self.store.get_completed_evaluations(campaign_id)
+        completed_evals = self._completed_evals_upto(campaign_id, evidence_before_seed)
         
         # 3. Identificar familias prometedoras
         promising_families = self._identify_promising_families(completed_evals)
@@ -206,7 +233,9 @@ class AdaptiveGenerator:
             failed_attempts = 0
 
         # 6. Validar y deduplicar (defensa final sobre lo acumulado)
-        proposals = self._validate_and_deduplicate(proposals, campaign_id)
+        proposals = self._validate_and_deduplicate(
+            proposals, campaign_id, evidence_before_seed
+        )
 
         # 7. Detección de agotamiento: sin propuestas nuevas tras muchos intentos.
         #    También si el vocabulario base está completamente evaluado y no hay 
@@ -571,10 +600,16 @@ class AdaptiveGenerator:
         return None
 
     def _evaluated_spec_ids(self, campaign_id: str) -> set[str]:
-        """Spec IDs ya evaluados en la campaña (cacheado por lote de propuestas)."""
+        """Spec IDs ya evaluados en la campaña (cacheado por lote de propuestas).
+
+        Respeta el recorte de evidencia activo (`_evidence_cutoff`): las
+        evaluaciones con seed >= corte se ignoran para que regenerar una
+        generación tras una interrupción no contamine la exploración.
+        """
         if self._evaluated_cache_campaign != campaign_id or \
-           self._evaluated_cache is None:
-            evals = self.store.get_completed_evaluations(campaign_id)
+           self._evaluated_cache is None or \
+           getattr(self, "_evaluated_cache_cutoff", None) != self._evidence_cutoff:
+            evals = self._completed_evals_upto(campaign_id, self._evidence_cutoff)
             spec_ids = set()
 
             for e in evals:
@@ -599,6 +634,7 @@ class AdaptiveGenerator:
                 spec_ids.add(spec_id)
 
             self._evaluated_cache_campaign = campaign_id
+            self._evaluated_cache_cutoff = self._evidence_cutoff
             self._evaluated_cache = spec_ids
 
         return self._evaluated_cache
@@ -632,15 +668,15 @@ class AdaptiveGenerator:
     
     def _get_prior_evidence(self, config_hash: str, campaign_id: str) -> dict[str, Any]:
         """Obtiene evidencia previa (métricas agregadas) de una configuración.
-        
+
         Args:
             config_hash: Hash de la configuración
             campaign_id: ID de la campaña
-            
+
         Returns:
             Diccionario con métricas promedio y conteo de evaluaciones
         """
-        evals = self.store.get_completed_evaluations(campaign_id)
+        evals = self._completed_evals_upto(campaign_id, self._evidence_cutoff)
         
         # Filtrar por esta configuración
         config_evals = [e for e in evals if e.config_hash == config_hash and e.result_json]
@@ -664,7 +700,8 @@ class AdaptiveGenerator:
         }
     
     def _validate_and_deduplicate(self, proposals: list[Proposal], 
-                                 campaign_id: str) -> list[Proposal]:
+                                 campaign_id: str,
+                                 evidence_before_seed: int | None = None) -> list[Proposal]:
         """Valida y deduplica propuestas.
         
         Args:
@@ -677,8 +714,8 @@ class AdaptiveGenerator:
         valid_proposals = []
         seen_spec_ids = set()
         
-        # Obtener especificaciones ya evaluadas en esta campaña
-        existing_evals = self.store.get_completed_evaluations(campaign_id)
+        # Obtener especificaciones ya evaluadas en esta campaña (con recorte opcional)
+        existing_evals = self._completed_evals_upto(campaign_id, evidence_before_seed)
         evaluated_spec_ids = {
             json.loads(e.result_json).get('spec_id') 
             for e in existing_evals if e.result_json

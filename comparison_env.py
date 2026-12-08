@@ -355,7 +355,10 @@ class ComparisonEnv:
         if p.shares <= 0:
             return False, price, 0.0
 
-        proceeds = p.shares * price
+        # Capturar shares ANTES de poner la posición en cero
+        shares_sold = p.shares
+        
+        proceeds = shares_sold * price
         gross_cost = proceeds * (self.cost_bps / 1e4)
         p.cash += proceeds - gross_cost
         p.shares = 0.0
@@ -369,12 +372,8 @@ class ComparisonEnv:
         fill = FillRecord(
             date=self.data.index[i], side="SELL", fill_type=fill_type,
             reference_price=price, simulated_price=price,
-            shares=p.shares if p.shares > 0 else 0.0,  # ya está en 0, pero el registro es correcto
-            cost_paid=gross_cost, reason=reason,
+            shares=shares_sold, cost_paid=gross_cost, reason=reason,
         )
-        # Corregir: el número de shares vendidos es el que tenía antes de ponerlo en 0
-        # Pero como ya lo pusimos en 0, usamos el valor calculado arriba
-        fill.shares = proceeds / price if price > 0 else 0.0
         self.fills.append(fill)
 
         return True, price, gross_cost
@@ -429,18 +428,32 @@ class ComparisonEnv:
             self._position_open_price = open_price
 
             executed, side, cost = True, "BUY", gross_cost
+            
+            # Registrar el fill de compra
+            self.fills.append(FillRecord(
+                date=self.data.index[i], side="BUY", fill_type="open_signal",
+                reference_price=open_price, simulated_price=open_price,
+                shares=shares, cost_paid=gross_cost, reason="signal_entry",
+            ))
 
         elif target == CASH and p.shares > 0:
             # Salida: liquida el 100% de la posición al costo de la apertura.
             proceeds = p.shares * open_price
             gross_cost = proceeds * (self.cost_bps / 1e4)
-            p.cash += proceeds - gross_cost
-
+            
             shares_sold = p.shares
+            p.cash += proceeds - gross_cost
             p.shares = 0.0
             self._position_open_price = None  # limpiar estado de stop
-
+            
             executed, side, cost = True, "SELL", gross_cost
+            
+            # Registrar el fill de venta
+            self.fills.append(FillRecord(
+                date=self.data.index[i], side="SELL", fill_type="open_signal",
+                reference_price=open_price, simulated_price=open_price,
+                shares=shares_sold, cost_paid=gross_cost, reason="signal_exit",
+            ))
 
         # LONG->LONG o CASH->CASH: no hay operación ni costo.
         self.n_trades += int(executed)
@@ -493,25 +506,17 @@ class ComparisonEnv:
     def run_step(self, i: int) -> str:
         """Ejecuta UNA sesión del bucle diario (para selectores que avanzan por semanas).
 
-        Decide con la última vela cerrada (señal en i-1), ejecuta en la apertura
-        de i y registra el equity al cierre. Devuelve el objetivo vigente.
+        Orden de eventos correcto:
+          1. Señal al cierre anterior (i-1) → objetivo vigente
+          2. Ejecutar en la apertura de i si hay orden implícita
+          3. Verificar stop intradiario SOLO si no hubo venta en la apertura
 
-        Con stops activados: verifica si el stop se disparó antes de aplicar la señal.
+        Devuelve el objetivo vigente tras la ejecución del día.
         """
         if self._target_fn is None:
             raise RuntimeError("No hay estrategia registrada")
 
-        # Verificar stop PRIMERO (antes de la señal) si hay posición abierta
-        stop_triggered, stop_price, fill_type = self._check_stop(i)
-        if stop_triggered and self.portfolio.shares > 0:
-            # El stop se activó: vender al precio del stop o apertura (gap)
-            executed, price, cost = self._execute_sell(i, stop_price, fill_type, 
-                                                        f"stop_triggered_{fill_type}")
-            target = CASH  # después del stop, el objetivo es efectivo
-            self._record_day(i, target, executed, "SELL", price, cost, 
-                           fill_reason=fill_type)
-            return target
-
+        # ── Paso 1: Determinar objetivo con señal de i-1 ───────────────
         if i == 0:
             target = CASH      # sin historia previa no hay señal posible
         else:
@@ -519,23 +524,23 @@ class ComparisonEnv:
             if target not in (LONG, CASH):
                 raise ValueError(f"Objetivo inválido devuelto por la estrategia: {target}")
 
+        # ── Paso 2: Ejecutar orden en la apertura de i ────────────────
         executed, side, fill_price, cost = self._apply_target(i, target)
-        
-        # Registrar el fill si hubo ejecución
-        if executed and side == "BUY":
-            self.fills.append(FillRecord(
-                date=self.data.index[i], side="BUY", fill_type="open_signal",
-                reference_price=fill_price, simulated_price=fill_price,
-                shares=self.portfolio.shares, cost_paid=cost, reason="signal_entry",
-            ))
-        elif executed and side == "SELL":
-            self.fills.append(FillRecord(
-                date=self.data.index[i], side="SELL", fill_type="open_signal",
-                reference_price=fill_price, simulated_price=fill_price,
-                shares=(self.portfolio.cash - (self.initial_capital - sum(f.cost_paid for f in self.fills))) / fill_price if fill_price > 0 else 0.0,
-                cost_paid=cost, reason="signal_exit",
-            ))
 
+        # ── Paso 3: Verificar stop intradiario SOLO si no se vendió ───
+        if not (executed and side == "SELL"):
+            stop_triggered, stop_price, fill_type = self._check_stop(i)
+            if stop_triggered and self.portfolio.shares > 0:
+                # El stop se activó durante la sesión: vender al precio del stop o gap
+                executed2, price2, cost2 = self._execute_sell(
+                    i, stop_price, fill_type, f"stop_triggered_{fill_type}"
+                )
+                target = CASH  # después del stop, el objetivo es efectivo
+                self._record_day(i, target, executed2, "SELL", price2, cost2, 
+                               fill_reason=fill_type)
+                return target
+
+        # ── Registrar el día con equity al cierre ───────────────────────
         self._record_day(i, target, executed, side, fill_price, cost)
         return target
 

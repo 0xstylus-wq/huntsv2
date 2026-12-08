@@ -52,10 +52,54 @@ PROTOCOL = {
     "train_years": 3,
 }
 
+# Semilla fija del generador adaptativo del modo continuo. Las evaluaciones que
+# produce la generación j llevan seed = GENERATOR_SEED + j; eso permite recortar
+# la evidencia por generaciones al reanudar tras una interrupción.
+GENERATOR_SEED = 42
+
+# Rutas en tiempo de ejecución (la CLI las sobrescribe con --db/--data).
+_runtime_config: dict[str, str] = {
+    "db_path": "data/research.db",
+    "data_path": "data/spy_ohlcv_adjusted_2016_2025.csv",
+}
+
+
+class ZeroWindowError(ValueError):
+    """La campaña no puede crear ninguna ventana evaluable con los datos dados."""
+
+    def __init__(self, message: str, suggestions: list[str]):
+        super().__init__(message)
+        self.suggestions = suggestions
+
+    def full_message(self) -> str:
+        lines = [str(self), ""]
+        lines.append("Posibles soluciones:")
+        for s in self.suggestions:
+            lines.append(f"  - {s}")
+        return "\n".join(lines)
+
 
 def get_data_path() -> str:
-    """Ruta al snapshot OHLCV con volumen."""
-    return "data/spy_ohlcv_adjusted_2016_2025.csv"
+    """Ruta al snapshot OHLCV con volumen (configurable vía CLI o configure_paths)."""
+    return _runtime_config["data_path"]
+
+
+def get_db_path() -> str:
+    """Ruta a la base de datos SQLite (configurable vía CLI o configure_paths)."""
+    return _runtime_config["db_path"]
+
+
+def configure_paths(db_path: str | None = None, data_path: str | None = None) -> None:
+    """Fija las rutas de BD y datos usadas por el resto del módulo.
+
+    Permite que la CLI (--db/--data) y reproduce_campaign.py trabajen sobre
+    bases de datos y snapshots alternativos sin cambiar el comportamiento
+    por defecto (`data/research.db` + snapshot SPY 2016-2025).
+    """
+    if db_path:
+        _runtime_config["db_path"] = str(db_path)
+    if data_path:
+        _runtime_config["data_path"] = str(data_path)
 
 
 def load_data_with_volume(path: str) -> pd.DataFrame:
@@ -74,12 +118,45 @@ def load_data_with_volume(path: str) -> pd.DataFrame:
 # ─────────────────────────────────────────────
 
 def init_campaign(store: ExperimentStore, campaign_id: str, name: str) -> Campaign:
-    """Inicializa una campaña nueva con grilla completa y ventanas walk-forward."""
+    """Inicializa una campaña nueva con grilla completa y ventanas walk-forward.
+
+    Falla ANTES de tocar la base si los datos no cubren el rango del protocolo
+    (cero ventanas): levanta `ZeroWindowError` con diagnóstico y soluciones.
+    """
 
     data_path = get_data_path()
     data_hash = compute_data_hash(data_path)
     protocol_hash = compute_protocol_hash(PROTOCOL)
     code_version = compute_code_version()
+
+    # Cargar datos y calcular las ventanas ANTES de crear nada: si no hay ni una
+    # ventana posible, la campaña no debe existir a medias en SQLite.
+    data = load_data_with_volume(data_path)
+    folds = make_walk_forward_folds(
+        data, 
+        first_test_year=PROTOCOL["first_test_year"],
+        end=f"{PROTOCOL['end_year']}-12-31",
+        train_years=PROTOCOL["train_years"],
+    )
+
+    if not folds:
+        raise ZeroWindowError(
+            f"La campaña '{campaign_id}' no puede inicializarse: el snapshot de datos "
+            f"'{data_path}' ({len(data)} sesiones, "
+            f"{data.index[0].date()} → {data.index[-1].date()}) no cubre el rango del "
+            f"protocolo (test {PROTOCOL['first_test_year']}-{PROTOCOL['end_year']} con "
+            f"{PROTOCOL['train_years']} años de calentamiento previos). "
+            f"Resultado: 0 ventanas walk-forward y 0 evaluaciones posibles.",
+            suggestions=[
+                "Usar un snapshot OHLCV que cubra al menos "
+                f"{PROTOCOL['first_test_year'] - PROTOCOL['train_years']}-01-01 → "
+                f"{PROTOCOL['end_year']}-12-31 (ej. data/spy_ohlcv_adjusted_2016_2025.csv).",
+                "Regenerar los datos con `python reproduce_campaign.py --campaign <id>` "
+                "(descarga SPY vía yfinance si falta el CSV).",
+                "Ajustar PROTOCOL['first_test_year']/'end_year'/'train_years' al rango real "
+                "de los datos y borrar la base anterior (el protocol_hash cambia).",
+            ],
+        )
 
     campaign = Campaign(
         campaign_id=campaign_id,
@@ -106,15 +183,6 @@ def init_campaign(store: ExperimentStore, campaign_id: str, name: str) -> Campai
             created_at=time.time(),
         )
         store.save_config(config)
-
-    # Crear ventanas walk-forward (2016-2025, cada año con 3 años de train)
-    data = load_data_with_volume(data_path)
-    folds = make_walk_forward_folds(
-        data, 
-        first_test_year=PROTOCOL["first_test_year"],
-        end=f"{PROTOCOL['end_year']}-12-31",
-        train_years=PROTOCOL["train_years"],
-    )
 
     for fold in folds:
         year = fold["year"]
@@ -186,6 +254,20 @@ def run_evaluations(store: ExperimentStore, campaign_id: str, max_evals: int) ->
     pending = store.get_pending_evaluations(campaign_id, limit=max_evals)
 
     if not pending:
+        windows = store.get_windows(campaign_id)
+        stats_now = store.get_stats(campaign_id)
+        if not windows and stats_now["total_evaluations"] == 0:
+            raise ZeroWindowError(
+                f"La campaña '{campaign_id}' no tiene ninguna ventana ni evaluación. "
+                f"No se puede ejecutar nada.",
+                suggestions=[
+                    "Reinicializar la campaña con datos que cubran el protocolo: "
+                    "`python research.py run --campaign <id> --max-evals N` sobre una BD nueva.",
+                    "Verificar la cobertura temporal del snapshot OHLCV "
+                    f"({get_data_path()}) frente a PROTOCOL (test {PROTOCOL['first_test_year']}-"
+                    f"{PROTOCOL['end_year']}, train {PROTOCOL['train_years']} años).",
+                ],
+            )
         print(f"✅ Espacio agotado: no hay evaluaciones pendientes en '{campaign_id}'")
         store.update_campaign_status(campaign_id, "exhausted")
         return 0
@@ -245,8 +327,10 @@ def run_evaluations(store: ExperimentStore, campaign_id: str, max_evals: int) ->
                 initial_capital=PROTOCOL["initial_capital"],
             )
 
-            # Guardar resultado
+            # Guardar resultado e incrementar el contador de inmediato: si el
+            # proceso muere a mitad, el presupuesto ya refleja lo completado.
             store.mark_evaluation_completed(eval_db_id, json.dumps(result))
+            store.increment_evals_done(campaign_id)
             executed += 1
 
             if executed % 10 == 0:
@@ -257,13 +341,446 @@ def run_evaluations(store: ExperimentStore, campaign_id: str, max_evals: int) ->
             store.mark_evaluation_failed(eval_db_id, str(e))
             print(f"   ❌ Error en eval {eval_db_id}: {e}")
 
-    # Actualizar contador de evaluaciones hechas
-    for _ in range(executed):
-        store.increment_evals_done(campaign_id)
-
     print(f"✅ Ejecutadas {executed} evaluaciones")
 
     return executed
+
+
+# ─────────────────────────────────────────────
+# Modo continuo: generaciones encadenadas con generador adaptativo
+# ─────────────────────────────────────────────
+
+WINDOW_ALL_ID = "window_all"
+
+
+def ensure_continuous_campaign(store: ExperimentStore, campaign_id: str,
+                               data: pd.DataFrame | None = None) -> Campaign:
+    """Garantiza que la campaña y su ventana `window_all` existen; las crea si faltan.
+
+    Corrige el defecto #3 del RUNBOOK: antes de este helper, `continuous` exigía
+    una campaña y una ventana creadas a mano en SQLite (si no, FOREIGN KEY
+    constraint failed). Ahora la CLI las auto-crea.
+
+    Si la campaña ya existe, verifica que su protocolo y sus datos coincidan con
+    los actuales (reproducibilidad): un `data_hash` distinto significa que el
+    snapshot cambió desde la creación y los resultados no son comparables.
+
+    Args:
+        store: Store persistente
+        campaign_id: ID de la campaña
+        data: Datos OHLCV ya cargados (opcional; si no, se carga del snapshot)
+
+    Returns:
+        La Campaign existente o recién creada.
+    """
+    data_path = get_data_path()
+    protocol_hash = compute_protocol_hash(PROTOCOL)
+    data_hash = compute_data_hash(data_path)
+
+    campaign = store.get_campaign(campaign_id)
+
+    if campaign is None:
+        if data is None:
+            data = load_data_with_volume(data_path)
+        start_date = str(data.index[0].date())
+        end_date = str(data.index[-1].date())
+
+        campaign = Campaign(
+            campaign_id=campaign_id,
+            name=f"Búsqueda adaptativa {campaign_id}",
+            created_at=time.time(),
+            protocol_hash=protocol_hash,
+            data_hash=data_hash,
+            code_version=compute_code_version(),
+            status="active",
+            notes=f"Creada automáticamente por el modo continuo; ventana {WINDOW_ALL_ID} "
+                  f"{start_date} → {end_date}",
+        )
+        store.create_campaign(campaign)
+        store.save_window(Window(
+            window_id=WINDOW_ALL_ID,
+            campaign_id=campaign_id,
+            start_date=start_date,
+            end_date=end_date,
+            created_at=time.time(),
+        ))
+        print(f"🆕 Campaña '{campaign_id}' creada automáticamente con ventana "
+              f"'{WINDOW_ALL_ID}' ({start_date} → {end_date})")
+        return campaign
+
+    # Campaña existente: puerta de reproducibilidad antes de gastar evaluaciones.
+    if campaign.protocol_hash != protocol_hash:
+        raise ValueError(
+            f"La campaña '{campaign_id}' se creó con otro protocolo "
+            f"(hash {campaign.protocol_hash} ≠ {protocol_hash}). Los resultados no "
+            f"son comparables. Usa un --campaign nuevo o borra la base de datos."
+        )
+    if campaign.data_hash != data_hash:
+        raise ValueError(
+            f"La campaña '{campaign_id}' se creó con otros datos "
+            f"(data_hash {campaign.data_hash} ≠ {data_hash} del snapshot actual "
+            f"'{data_path}'). El snapshot cambió desde la creación de la campaña y "
+            f"las evaluaciones no serían reproducibles. Usa un --campaign nuevo o "
+            f"restaura el snapshot original."
+        )
+
+    # Asegurar la ventana window_all (p.ej. campañas de grilla reutilizadas).
+    windows = store.get_windows(campaign_id)
+    if not any(w.window_id == WINDOW_ALL_ID for w in windows):
+        if data is None:
+            data = load_data_with_volume(data_path)
+        start_date = str(data.index[0].date())
+        end_date = str(data.index[-1].date())
+        store.save_window(Window(
+            window_id=WINDOW_ALL_ID,
+            campaign_id=campaign_id,
+            start_date=start_date,
+            end_date=end_date,
+            created_at=time.time(),
+        ))
+        print(f"🆕 Ventana '{WINDOW_ALL_ID}' creada automáticamente "
+              f"({start_date} → {end_date}) para la campaña existente")
+
+    return campaign
+
+
+def _proposal_is_completed(store: ExperimentStore, campaign_id: str,
+                           proposal_dict: dict, protocol_hash: str) -> bool:
+    """True si una propuesta del checkpoint ya tiene evaluación completada."""
+    config_hash = canonical_spec_id(proposal_dict["child_spec"])
+    eval_ = store.get_evaluation(
+        campaign_id, config_hash, WINDOW_ALL_ID, protocol_hash, proposal_dict["seed"]
+    )
+    return eval_ is not None and eval_.status == "completed"
+
+
+def _proposal_from_checkpoint(proposal_dict: dict):
+    """Reconstruye el objeto de propuesta guardado en un checkpoint.
+
+    El bucle de evaluación solo usa child_spec, parent_config_hash,
+    modification_type, seed y single_change; todos están serializados.
+    """
+    from types import SimpleNamespace
+    return SimpleNamespace(**proposal_dict)
+
+
+def run_continuous(store: ExperimentStore, campaign_id: str,
+                   max_generations: int = 5, max_evals: int = 100,
+                   time_limit_hours: float = 2.0) -> dict[str, Any]:
+    """Ejecuta generaciones encadenadas con el generador adaptativo.
+
+    Definición explícita de presupuesto (arregla el defecto #2 del RUNBOOK):
+    **una evaluación** es una combinación (config × ventana) bajo un protocolo y
+    una semilla concretos; el presupuesto `--max-evals` cuenta solo las
+    evaluaciones con estado 'completed' de la campaña, se persiste en SQLite y
+    sobrevive entre invocaciones. Las evaluaciones fallidas no consumen
+    presupuesto (quedan registradas por separado).
+
+    Reproducibilidad tras interrupción: cada generación guarda su checkpoint
+    INMEDIATAMENTE después de generar las propuestas y ANTES de evaluar. Al
+    reanudar, la última generación con evaluaciones incompletas se retoma con
+    sus propuestas guardadas (sin regenerar), y cualquier generación que deba
+    regenerarse usa un recorte de evidencia por seed (`evidence_before_seed`)
+    para ver exactamente la misma evidencia que una ejecución continua en ese
+    punto. Resultado: interrumpir a mitad de generación + reanudar produce las
+    mismas evaluaciones (configs, padres, fills y métricas) que una corrida
+    continua con el mismo comando.
+
+    Returns:
+        Diccionario resumen: generations_completed, evals_done, status, exhausted.
+    """
+    from adaptive_generator import AdaptiveGenerator
+
+    print("=" * 72)
+    print("  MODO CONTINUO - GENERACIONES ENCADENADAS")
+    print("=" * 72)
+    print(f"Campaña: {campaign_id}")
+    print(f"Máximo de generaciones: {max_generations}")
+    print(f"Presupuesto de evaluaciones completadas: {max_evals}")
+    print(f"Límite de tiempo: {time_limit_hours} horas")
+    print()
+
+    # Verificar si la campaña ya está agotada (puerta de entrada: no gastar nada).
+    if store.is_exhausted(campaign_id):
+        print("⚠️  CAMPAÑA AGOTADA - El espacio de búsqueda se ha exhausto")
+        print("   No se generarán más propuestas ni evaluaciones.")
+        return {"generations_completed": 0, "evals_done": 0,
+                "status": "exhausted", "exhausted": True}
+
+    exhaustion = store.get_exhaustion_info(campaign_id)
+    if exhaustion["exhausted"]:
+        print("🛑 Espacio de búsqueda AGOTADO (estado persistido en SQLite)")
+        print(f"   Detectado: {time.strftime('%Y-%m-%d %H:%M:%S', time.localtime(exhaustion['exhausted_at']))}")
+        if exhaustion["reason"]:
+            print(f"   Motivo: {exhaustion['reason']}")
+        print("   No se ejecutará ninguna evaluación.")
+        return {"generations_completed": 0, "evals_done": 0,
+                "status": "exhausted", "exhausted": True}
+
+    # Auto-creación de campaña + ventana (defecto #3 corregido).
+    campaign = ensure_continuous_campaign(store, campaign_id)
+
+    protocol_hash = compute_protocol_hash(PROTOCOL)
+
+    # Cargar los datos una sola vez para todas las generaciones.
+    data_path = get_data_path()
+    data = load_data_with_volume(data_path)
+
+    generator = AdaptiveGenerator(store, seed=GENERATOR_SEED)
+
+    # ── Reanudación desde checkpoint ─────────────────────────────
+    last_checkpoint_gen = generator.get_last_generation_with_checkpoint(campaign_id)
+    reuse_generation: int | None = None
+    reuse_proposals: list[dict] = []
+
+    if last_checkpoint_gen is not None:
+        print(f"📂 Checkpoint encontrado en generación {last_checkpoint_gen + 1}")
+        generator.restore_rng_state(campaign_id, last_checkpoint_gen)
+        checkpoint = store.load_checkpoint(campaign_id, last_checkpoint_gen)
+        ckpt_proposals = json.loads(checkpoint.proposals_json) if checkpoint else []
+
+        incomplete = [p for p in ckpt_proposals
+                      if not _proposal_is_completed(store, campaign_id, p, protocol_hash)]
+
+        if incomplete and ckpt_proposals:
+            # La generación se interrumpió a mitad: reentrar con las propuestas
+            # guardadas (el RNG restaurado ya está en el estado posterior a su
+            # generación, así que no hace falta regenerar nada).
+            reuse_generation = last_checkpoint_gen
+            reuse_proposals = ckpt_proposals
+            generation = last_checkpoint_gen
+            print(f"   ⏯  Generación {last_checkpoint_gen + 1} incompleta "
+                  f"({len(incomplete)}/{len(ckpt_proposals)} propuestas pendientes): "
+                  f"se retoma con sus propuestas guardadas")
+        else:
+            generation = last_checkpoint_gen + 1
+            print(f"   ✅ Estado del RNG restaurado correctamente; "
+                  f"continuando desde la generación {generation + 1}")
+    else:
+        print("🆕 Iniciando nueva búsqueda desde generación 1")
+        generation = 0
+
+    start_time = time.time()
+    exhausted = False
+
+    try:
+        while generation < max_generations:
+            # Verificar límite de tiempo
+            elapsed_hours = (time.time() - start_time) / 3600.0
+            if elapsed_hours >= time_limit_hours:
+                print(f"\n⏱️  Límite de tiempo alcanzado ({time_limit_hours}h)")
+                break
+
+            # Verificar presupuesto de evaluaciones completadas (fuente de verdad:
+            # COUNT sobre la tabla, no el contador en caché de la campaña).
+            completed_total = store.count_completed_evaluations(campaign_id)
+            if completed_total >= max_evals:
+                print(f"\n💰 Presupuesto de evaluaciones alcanzado ({max_evals})")
+                break
+
+            # Verificar agotamiento del espacio antes de cada generación.
+            if store.is_exhausted(campaign_id):
+                info = store.get_exhaustion_info(campaign_id)
+                print(f"\n🛑 Espacio de búsqueda agotado: {info['reason']}")
+                exhausted = True
+                break
+
+            print(f"\n{'='*72}")
+            print(f"GENERACIÓN {generation + 1}/{max_generations}")
+            print(f"{'='*72}")
+            print(f"Evaluaciones completadas: {completed_total}/{max_evals}")
+            print(f"Tiempo transcurrido: {elapsed_hours:.2f}h/{time_limit_hours}h")
+
+            if reuse_generation is not None and generation == reuse_generation:
+                # Retomar la generación interrumpida con sus propuestas guardadas.
+                proposals = [_proposal_from_checkpoint(p) for p in reuse_proposals]
+                reuse_generation = None  # se consume; el resto regenera normalmente
+                print(f"\n♻️  Reutilizando {len(proposals)} propuestas del checkpoint "
+                      f"(generación {generation + 1})")
+            else:
+                # Presupuesto de la generación: lo que quedaba antes de esta
+                # generación (por seed), igual que en una corrida continua.
+                completed_before_gen = store.count_completed_evaluations(
+                    campaign_id, seed_before=GENERATOR_SEED + generation
+                )
+                remaining_budget = max_evals - completed_before_gen
+                batch_size = min(20, remaining_budget)
+
+                print(f"\n🔬 Generando lote de hasta {batch_size} propuestas...")
+                # Recorte por seed: una generación regenerada tras interrupción ve
+                # exactamente la evidencia que vería una corrida continua (las
+                # evaluaciones parciales de su propia generación quedan fuera).
+                proposals = generator.propose_batch(
+                    campaign_id, generation, batch_size,
+                    evidence_before_seed=GENERATOR_SEED + generation,
+                )
+
+            if not proposals:
+                # propose_batch ya marcó la campaña como agotada si el caso es ese.
+                info = store.get_exhaustion_info(campaign_id)
+                exhausted = info["exhausted"]
+
+                if exhausted:
+                    print(f"\n🛑 Espacio de búsqueda AGOTADO")
+                    print(f"   Motivo: {info['reason']}")
+                    print("   Se deja de gastar evaluaciones y se sale limpiamente.")
+                else:
+                    print("\n⚠️  No se pudieron generar propuestas válidas en este lote")
+                    print("   La campaña sigue activa; no se marca como agotada.")
+                break
+
+            # Checkpoint INMEDIATAMENTE después de generar y ANTES de evaluar:
+            # cualquier interrupción posterior deja las propuestas recuperables.
+            stats_snapshot = store.get_stats(campaign_id)
+            generator.save_generation_state(
+                campaign_id=campaign_id,
+                generation=generation,
+                proposals=proposals,
+                metrics={
+                    "total_evaluations": stats_snapshot["total_evaluations"],
+                    "completed": stats_snapshot["completed"],
+                    "failed": stats_snapshot["failed"],
+                    "pending": stats_snapshot["pending"],
+                    "unique_configs": stats_snapshot["unique_configs"],
+                    "batch_size": len(proposals),
+                    "checkpoint_phase": "pre_evaluation",
+                },
+            )
+
+            print(f"✅ Se generaron {len(proposals)} propuestas válidas "
+                  f"(checkpoint guardado)")
+
+            # Evaluar cada propuesta (saltando las ya completadas: reanudación idempotente)
+            evaluated_count = 0
+            skipped_count = 0
+            for i, proposal in enumerate(proposals, 1):
+                if store.count_completed_evaluations(campaign_id) >= max_evals:
+                    print(f"\n⚠️  Presupuesto alcanzado tras {evaluated_count} evaluaciones "
+                          f"de esta generación")
+                    break
+
+                config_hash = canonical_spec_id(proposal.child_spec)
+
+                # Idempotencia: si esta combinación ya está completada (interrupción
+                # previa), no se re-ejecuta ni se vuelve a contar.
+                existing_eval = store.get_evaluation(
+                    campaign_id, config_hash, WINDOW_ALL_ID, protocol_hash, proposal.seed
+                )
+                if existing_eval is not None and existing_eval.status == "completed":
+                    skipped_count += 1
+                    continue
+
+                print(f"\n[{i}/{len(proposals)}] Evaluando propuesta ({proposal.modification_type})...")
+                print(f"   Cambio: {proposal.single_change}")
+
+                try:
+                    # Ejecutar especificación sobre la ventana completa
+                    result = run_spec_on_data(
+                        proposal.child_spec,
+                        data,
+                        cost_bps=PROTOCOL["cost_bps"],
+                        initial_capital=PROTOCOL["initial_capital"]
+                    )
+
+                    # Guardar configuración si no existe
+                    if not store.get_config(config_hash):
+                        new_config = Config(
+                            config_hash=config_hash,
+                            spec_json=json.dumps(proposal.child_spec),
+                            config_id=grid_config_id(proposal.child_spec),
+                            parent_hash=proposal.parent_config_hash,
+                            mutation_operator=proposal.modification_type,
+                            created_at=time.time()
+                        )
+                        store.save_config(new_config)
+
+                    # Registrar la evaluación y escribir su resultado.
+                    eval_ = Evaluation(
+                        campaign_id=campaign_id,
+                        config_hash=config_hash,
+                        window_id=WINDOW_ALL_ID,
+                        protocol_hash=protocol_hash,
+                        seed=proposal.seed,
+                        status="completed",
+                        result_json=json.dumps(result)
+                    )
+                    store.create_evaluation(eval_)
+
+                    conn = store._get_conn()
+                    row = conn.execute(
+                        "SELECT eval_id FROM evaluations WHERE campaign_id = ? "
+                        "AND config_hash = ? AND window_id = ? AND protocol_hash = ? "
+                        "AND seed = ?",
+                        (campaign_id, config_hash, WINDOW_ALL_ID,
+                         protocol_hash, proposal.seed)
+                    ).fetchone()
+
+                    if row is None:
+                        raise ValueError("No se pudo registrar la evaluación")
+
+                    # create_evaluation hace INSERT OR IGNORE sin result_json;
+                    # si la combinación ya existía hay que escribir el resultado.
+                    store.mark_evaluation_completed(row["eval_id"], json.dumps(result))
+                    # Persistir el contador de inmediato (presupuesto crash-safe).
+                    store.increment_evals_done(campaign_id)
+
+                    evaluated_count += 1
+
+                    print(f"   ✅ Completada: retorno={result['metrics']['total_return_pct']:.2f}%, "
+                          f"trades={result['n_trades']}")
+
+                except Exception as e:
+                    print(f"   ❌ Error: {e}")
+                    continue
+
+            if skipped_count:
+                print(f"\n⏭  {skipped_count} propuestas ya completadas (saltadas, sin re-contar)")
+
+            print(f"\n📊 Generación {generation + 1} completada:")
+            print(f"   Evaluaciones nuevas en esta generación: {evaluated_count}")
+            final_total = store.count_completed_evaluations(campaign_id)
+            print(f"   Total evaluaciones: {final_total}/{max_evals}")
+
+            generation += 1
+
+        # Marcar campaña como completada si se agotó el presupuesto o las generaciones.
+        # Si el espacio de búsqueda está agotado, ese estado prevalece sobre 'completed'.
+        if exhausted or store.is_exhausted(campaign_id):
+            print("\n🛑 Campaña cerrada por AGOTAMIENTO del espacio de búsqueda")
+        elif generation >= max_generations or \
+                store.count_completed_evaluations(campaign_id) >= max_evals:
+            store.update_campaign_status(campaign_id, "completed")
+            print(f"\n✅ Campaña completada exitosamente")
+        else:
+            print(f"\n⏸️  Campaña pausada (interrumpida o límite de tiempo)")
+
+    except KeyboardInterrupt:
+        print("\n\n⚠️  Interrumpido por el usuario")
+        print("   Relanza el mismo comando para reanudar desde el checkpoint "
+              "(las evaluaciones completadas se conservan).")
+
+    finally:
+        total_time = (time.time() - start_time) / 3600.0
+        stats = store.get_stats(campaign_id)
+
+        print(f"\n{'='*72}")
+        print("RESUMEN DE LA EJECUCIÓN")
+        print(f"{'='*72}")
+        print(f"Generaciones completadas: {generation}/{max_generations}")
+        print(f"Evaluaciones totales: {stats['evals_done']}/{max_evals}")
+        print(f"Tiempo total: {total_time:.2f} horas")
+        print(f"Estado de la campaña: {stats.get('status', 'unknown')}")
+
+        if stats.get("status") == "exhausted":
+            info = store.get_exhaustion_info(campaign_id)
+            print(f"Espacio agotado: sí ({info['reason']})")
+
+    return {
+        "generations_completed": generation,
+        "evals_done": store.count_completed_evaluations(campaign_id),
+        "status": stats.get("status"),
+        "exhausted": store.is_exhausted(campaign_id),
+    }
 
 
 # ─────────────────────────────────────────────
@@ -542,9 +1059,32 @@ def main():
     continuous_parser.add_argument("--max-generations", type=int, default=5,
                                   help="Máximo de generaciones a ejecutar (default: 5)")
     continuous_parser.add_argument("--max-evals", type=int, default=100,
-                                  help="Presupuesto total de evaluaciones (default: 100)")
+                                  help="Presupuesto de evaluaciones completadas (default: 100)")
     continuous_parser.add_argument("--time-limit", type=float, default=2.0,
                                   help="Límite de tiempo en horas (default: 2.0)")
+
+    # reproduce - campaña reproducible desde clon limpio (delega en reproduce_campaign.py)
+    reproduce_parser = subparsers.add_parser(
+        "reproduce",
+        help="Reproduce una campaña desde un clon limpio: datos, hash y ejecución offline"
+    )
+    reproduce_parser.add_argument("--campaign", required=True, help="ID de la campaña")
+    reproduce_parser.add_argument("--mode", choices=["continuous", "grid"], default="continuous",
+                                  help="Modo de campaña (default: continuous)")
+    reproduce_parser.add_argument("--max-evals", type=int, default=100,
+                                  help="Presupuesto de evaluaciones completadas (default: 100)")
+    reproduce_parser.add_argument("--max-generations", type=int, default=5,
+                                  help="Máximo de generaciones en modo continuous (default: 5)")
+    reproduce_parser.add_argument("--time-limit", type=float, default=2.0,
+                                  help="Límite de tiempo en horas (default: 2.0)")
+    reproduce_parser.add_argument("--offline", action="store_true",
+                                  help="No intentar descargar datos si el CSV falta")
+
+    # Opciones globales (van ANTES del subcomando): research.py --db X run ...
+    parser.add_argument("--db", default=None,
+                        help=f"Ruta a la base de datos SQLite (default: {_runtime_config['db_path']})")
+    parser.add_argument("--data", default=None,
+                        help=f"Ruta al snapshot OHLCV CSV (default: {_runtime_config['data_path']})")
 
     args = parser.parse_args()
 
@@ -552,8 +1092,12 @@ def main():
         parser.print_help()
         sys.exit(1)
 
-    # Store persistente en data/research.db
-    db_path = Path("data/research.db")
+    # Configurar rutas antes de abrir nada (--db/--data globales).
+    configure_paths(db_path=getattr(args, "db", None),
+                    data_path=getattr(args, "data", None))
+
+    # Store persistente (ruta configurable; por defecto data/research.db)
+    db_path = Path(get_db_path())
     store = ExperimentStore(db_path)
 
     try:
@@ -601,249 +1145,27 @@ def main():
                 print(f"\n💾 Resultados guardados en: {args.output}")
 
         elif args.command == "continuous":
-            from adaptive_generator import AdaptiveGenerator
-            
-            campaign_id = args.campaign
-            max_generations = args.max_generations
-            max_evals = args.max_evals
-            time_limit_hours = args.time_limit
-            
-            print("=" * 72)
-            print("  MODO CONTINUO - GENERACIONES ENCADENADAS")
-            print("=" * 72)
-            print(f"Campaña: {campaign_id}")
-            print(f"Máximo de generaciones: {max_generations}")
-            print(f"Presupuesto de evaluaciones: {max_evals}")
-            print(f"Límite de tiempo: {time_limit_hours} horas")
-            print()
-            
-            # Verificar si la campaña ya está agotada
-            if store.is_exhausted(campaign_id):
-                print("⚠️  CAMPAÑA AGOTADA - El espacio de búsqueda se ha exhausto")
-                print("   No se generarán más propuestas ni evaluaciones.")
-                return
+            run_continuous(
+                store,
+                campaign_id=args.campaign,
+                max_generations=args.max_generations,
+                max_evals=args.max_evals,
+                time_limit_hours=args.time_limit,
+            )
 
-            # ── Puerta de entrada: no gastar nada si ya está agotada ──
-            exhaustion = store.get_exhaustion_info(campaign_id)
-            if exhaustion["exhausted"]:
-                print("🛑 Espacio de búsqueda AGOTADO (estado persistido en SQLite)")
-                print(f"   Detectado: {time.strftime('%Y-%m-%d %H:%M:%S', time.localtime(exhaustion['exhausted_at']))}")
-                if exhaustion["reason"]:
-                    print(f"   Motivo: {exhaustion['reason']}")
-                print("   No se ejecutará ninguna evaluación.")
-                return
-
-            # Inicializar generador adaptativo
-            generator = AdaptiveGenerator(store, seed=42)
-            
-            # Verificar si hay checkpoint para reanudar
-            last_checkpoint_gen = generator.get_last_generation_with_checkpoint(campaign_id)
-            if last_checkpoint_gen is not None:
-                print(f"📂 Checkpoint encontrado en generación {last_checkpoint_gen + 1}")
-                print(f"   Reanudando desde la generación {last_checkpoint_gen + 2}")
-                
-                # Restaurar estado del RNG para reproducibilidad exacta
-                if generator.restore_rng_state(campaign_id, last_checkpoint_gen):
-                    print(f"   ✅ Estado del RNG restaurado correctamente")
-                
-                generation = last_checkpoint_gen + 1
-            else:
-                print("🆕 Iniciando nueva búsqueda desde generación 1")
-                generation = 0
-            
-            start_time = time.time()
-            exhausted = False
-
-            try:
-                while generation < max_generations:
-                    # Verificar límite de tiempo
-                    elapsed_hours = (time.time() - start_time) / 3600.0
-                    if elapsed_hours >= time_limit_hours:
-                        print(f"\n⏱️  Límite de tiempo alcanzado ({time_limit_hours}h)")
-                        break
-                    
-                    # Verificar presupuesto de evaluaciones
-                    stats = store.get_stats(campaign_id)
-                    evals_done = stats['evals_done']
-                    
-                    if evals_done >= max_evals:
-                        print(f"\n💰 Presupuesto de evaluaciones alcanzado ({max_evals})")
-                        break
-
-                    # Verificar agotamiento del espacio antes de cada generación.
-                    # El generador lo persiste en SQLite, así que basta leerlo aquí.
-                    if store.is_exhausted(campaign_id):
-                        info = store.get_exhaustion_info(campaign_id)
-                        print(f"\n🛑 Espacio de búsqueda agotado: {info['reason']}")
-                        exhausted = True
-                        break
-                    
-                    print(f"\n{'='*72}")
-                    print(f"GENERACIÓN {generation + 1}/{max_generations}")
-                    print(f"{'='*72}")
-                    print(f"Evaluaciones completadas: {evals_done}/{max_evals}")
-                    print(f"Tiempo transcurrido: {elapsed_hours:.2f}h/{time_limit_hours}h")
-                    
-                    # Generar propuestas
-                    remaining_budget = max_evals - evals_done
-                    batch_size = min(20, remaining_budget)
-                    
-                    print(f"\n🔬 Generando lote de hasta {batch_size} propuestas...")
-                    proposals = generator.propose_batch(campaign_id, generation, batch_size)
-                    
-                    if not proposals:
-                        # propose_batch ya marcó la campaña como agotada si el caso es ese.
-                        info = store.get_exhaustion_info(campaign_id)
-                        exhausted = info["exhausted"]
-
-                        if exhausted:
-                            print(f"\n🛑 Espacio de búsqueda AGOTADO")
-                            print(f"   Motivo: {info['reason']}")
-                            print("   Se deja de gastar evaluaciones y se sale limpiamente.")
-                        else:
-                            print("\n⚠️  No se pudieron generar propuestas válidas en este lote")
-                            print("   La campaña sigue activa; no se marca como agotada.")
-                        break
-                    
-                    print(f"✅ Se generaron {len(proposals)} propuestas válidas")
-                    
-                    # Evaluar cada propuesta
-                    evaluated_count = 0
-                    for i, proposal in enumerate(proposals, 1):
-                        if evals_done + evaluated_count >= max_evals:
-                            print(f"\n⚠️  Presupuesto alcanzado tras {evaluated_count} evaluaciones")
-                            break
-                        
-                        print(f"\n[{i}/{len(proposals)}] Evaluando propuesta ({proposal.modification_type})...")
-                        print(f"   Cambio: {proposal.single_change}")
-                        
-                        # Ejecutar evaluación (usar la primera ventana disponible)
-                        try:
-                            # Cargar datos
-                            data_path = get_data_path()
-                            data = load_data_with_volume(data_path)
-                            
-                            # Ejecutar especificación
-                            result = run_spec_on_data(
-                                proposal.child_spec,
-                                data,
-                                cost_bps=PROTOCOL["cost_bps"],
-                                initial_capital=PROTOCOL["initial_capital"]
-                            )
-                            
-                            # Guardar configuración si no existe
-                            config_hash = canonical_spec_id(proposal.child_spec)
-                            existing_config = store.get_config(config_hash)
-                            if not existing_config:
-                                from experiment_store import Config as ConfigClass
-                                new_config = ConfigClass(
-                                    config_hash=config_hash,
-                                    spec_json=json.dumps(proposal.child_spec),
-                                    config_id=grid_config_id(proposal.child_spec),
-                                    parent_hash=proposal.parent_config_hash,
-                                    mutation_operator=proposal.modification_type,
-                                    created_at=time.time()
-                                )
-                                store.save_config(new_config)
-                            
-                            # Guardar evaluación (con su resultado en la misma fila)
-                            from experiment_store import Evaluation as EvalClass
-                            eval_ = EvalClass(
-                                campaign_id=campaign_id,
-                                config_hash=config_hash,
-                                window_id="window_all",  # Ventana completa por ahora
-                                protocol_hash=compute_protocol_hash(PROTOCOL),
-                                seed=proposal.seed,
-                                status="completed",
-                                result_json=json.dumps(result)
-                            )
-                            store.create_evaluation(eval_)
-
-                            conn = store._get_conn()
-                            row = conn.execute(
-                                "SELECT eval_id FROM evaluations WHERE campaign_id = ? "
-                                "AND config_hash = ? AND window_id = ? AND protocol_hash = ? "
-                                "AND seed = ?",
-                                (campaign_id, config_hash, "window_all",
-                                 compute_protocol_hash(PROTOCOL), proposal.seed)
-                            ).fetchone()
-
-                            if row is None:
-                                raise ValueError("No se pudo registrar la evaluación")
-
-                            # create_evaluation hace INSERT OR IGNORE sin result_json;
-                            # si la combinación ya existía hay que escribir el resultado.
-                            store.mark_evaluation_completed(row["eval_id"], json.dumps(result))
-
-                            evaluated_count += 1
-                            evals_done += 1
-                            
-                            print(f"   ✅ Completada: retorno={result['metrics']['total_return_pct']:.2f}%, "
-                                  f"trades={result['n_trades']}")
-                        
-                        except Exception as e:
-                            print(f"   ❌ Error: {e}")
-                            continue
-                    
-                    # Guardar checkpoint cada 3 generaciones (después de completar la generación)
-                    if (generation + 1) % 3 == 0:
-                        print(f"\n💾 Guardando checkpoint después de la generación {generation + 1}...")
-                        
-                        # Recopilar métricas agregadas para el checkpoint
-                        stats = store.get_stats(campaign_id)
-                        metrics_snapshot = {
-                            'total_evaluations': stats['total_evaluations'],
-                            'completed': stats['completed'],
-                            'failed': stats['failed'],
-                            'pending': stats['pending'],
-                            'unique_configs': stats['unique_configs'],
-                            'evals_done_in_generation': evaluated_count,
-                        }
-                        
-                        generator.save_generation_state(
-                            campaign_id=campaign_id,
-                            generation=generation,
-                            proposals=proposals,
-                            metrics=metrics_snapshot
-                        )
-                        
-                        print(f"   ✅ Checkpoint guardado (generación {generation + 1})")
-                    
-                    print(f"\n📊 Generación {generation + 1} completada:")
-                    print(f"   Evaluaciones en esta generación: {evaluated_count}")
-                    print(f"   Total evaluaciones: {evals_done}/{max_evals}")
-                    
-                    generation += 1
-                
-                # Marcar campaña como completada si se agotó el presupuesto o las generaciones.
-                # Si el espacio de búsqueda está agotado, ese estado prevalece sobre 'completed'.
-                if exhausted or store.is_exhausted(campaign_id):
-                    print("\n🛑 Campaña cerrada por AGOTAMIENTO del espacio de búsqueda")
-                elif generation >= max_generations or evals_done >= max_evals:
-                    store.update_campaign_status(campaign_id, "completed")
-                    print(f"\n✅ Campaña completada exitosamente")
-                else:
-                    print(f"\n⏸️  Campaña pausada (interrumpida o límite de tiempo)")
-            
-            except KeyboardInterrupt:
-                print("\n\n⚠️  Interrumpido por el usuario")
-                print("   Use 'resume' para continuar desde donde se quedó")
-            
-            finally:
-                total_time = (time.time() - start_time) / 3600.0
-                stats = store.get_stats(campaign_id)
-                
-                print(f"\n{'='*72}")
-                print("RESUMEN DE LA EJECUCIÓN")
-                print(f"{'='*72}")
-                print(f"Generaciones completadas: {generation}/{max_generations}")
-                print(f"Evaluaciones totales: {stats['evals_done']}/{max_evals}")
-                print(f"Tiempo total: {total_time:.2f} horas")
-                print(f"Estado de la campaña: {stats.get('status', 'unknown')}")
-
-                if stats.get("status") == "exhausted":
-                    info = store.get_exhaustion_info(campaign_id)
-                    print(f"Espacio agotado: sí ({info['reason']})")
+        elif args.command == "reproduce":
+            # Delega en reproduce_campaign.py (importación perezosa: evita ciclo).
+            from reproduce_campaign import run_reproduce
+            run_reproduce(
+                campaign_id=args.campaign,
+                mode=args.mode,
+                db_path=get_db_path(),
+                data_path=get_data_path(),
+                max_evals=args.max_evals,
+                max_generations=args.max_generations,
+                time_limit_hours=args.time_limit,
+                offline=args.offline,
+            )
 
     finally:
         store.close()

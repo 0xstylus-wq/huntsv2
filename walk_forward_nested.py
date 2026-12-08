@@ -666,14 +666,27 @@ class TimeIsolatedGenerator:
 
 def buy_and_hold_metrics(data: pd.DataFrame,
                          initial_capital: float = 10_000.0) -> dict[str, Any]:
-    """Retorno de comprar al inicio y vender al final del bloque."""
+    """Retorno de comprar al inicio y vender al final del bloque.
+
+    Usa el mismo motor que las candidatas (ComparisonEnv), con los mismos
+    costos, sizing y tratamiento de posición final para comparabilidad justa.
+    """
     if len(data) == 0:
         return {"total_return_pct": 0.0, "sharpe": 0.0, "max_drawdown_pct": 0.0}
 
-    close = data["Close"].astype(float)
-    shares = initial_capital / float(close.iloc[0])
-    equity = pd.Series(shares * close.values, index=close.index, dtype=float)
-    metrics = compute_metrics(equity)
+    # Especificación buy & hold: entrar siempre, salir nunca
+    spec = {
+        "schema_version": 1,
+        "entry": {"rule": "always_long"},
+        "exit": {"rule": "never"},
+    }
+    
+    from strategy_spec import run_spec_on_data
+    
+    result = run_spec_on_data(spec, data, cost_bps=NESTED_PROTOCOL["cost_bps"],
+                              initial_capital=initial_capital)
+    
+    metrics = dict(result["metrics"])
     metrics["n_sessions"] = int(len(data))
     return metrics
 

@@ -378,10 +378,11 @@ def run_spec_on_data(spec: dict[str, Any], data: pd.DataFrame,
     if errors:
         raise ValueError(f"Especificación inválida: {errors}")
 
-    # Calcular señales
+    # Calcular señales sobre el bloque completo (con historia para warmup natural)
     entry_sig = compute_entry_signal(spec, data)
     exit_sig = compute_exit_signal(spec, data)
     filter_sig = compute_filter_signal(spec, data)
+
 
     # Combinar: entrada = entry_sig AND filter_sig; salida = exit_sig
     # La lógica de reentrada se maneja en el motor vía target_fn
@@ -430,6 +431,7 @@ def run_spec_on_data(spec: dict[str, Any], data: pd.DataFrame,
                 "side": f.side,
                 "fill_type": f.fill_type,
                 "reference_price": f.reference_price,
+                "simulated_price": f.simulated_price,
                 "shares": f.shares,
                 "cost_paid": f.cost_paid,
                 "reason": f.reason,

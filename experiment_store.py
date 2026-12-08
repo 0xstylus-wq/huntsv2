@@ -553,6 +553,34 @@ class ExperimentStore:
         ).fetchall()
         return [Evaluation.from_row(row) for row in rows]
 
+    def count_completed_evaluations(self, campaign_id: str,
+                                    seed_before: int | None = None) -> int:
+        """Número de evaluaciones completadas de una campaña (fuente de verdad).
+
+        El contador `campaigns.evals_done` es una caché conveniente para el
+        reporting, pero las decisiones de presupuesto se basan en este COUNT:
+        sobrevive a interrupciones aunque el proceso muera antes de incrementarlo.
+
+        Args:
+            campaign_id: ID de la campaña
+            seed_before: Si se indica, cuenta solo evaluaciones con seed estrictamente
+                menor (útil para saber cuántas llevaban antes de una generación).
+        """
+        conn = self._get_conn()
+        if seed_before is None:
+            row = conn.execute(
+                "SELECT COUNT(*) AS n FROM evaluations "
+                "WHERE campaign_id = ? AND status = 'completed'",
+                (campaign_id,)
+            ).fetchone()
+        else:
+            row = conn.execute(
+                "SELECT COUNT(*) AS n FROM evaluations "
+                "WHERE campaign_id = ? AND status = 'completed' AND seed < ?",
+                (campaign_id, seed_before)
+            ).fetchone()
+        return row["n"]
+
     # ── Aperturas prospectivas ──────────────────────────────
 
     def open_prospective_period(self, campaign_id: str, config_hash: str,
