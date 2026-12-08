@@ -637,7 +637,15 @@ class TestBenchmark(unittest.TestCase):
     def test_buy_and_hold_positive_on_uptrend(self):
         idx = pd.bdate_range("2020-01-01", "2020-12-31")
         close = np.linspace(100, 150, len(idx))     # +50% lineal
-        data = pd.DataFrame({"Close": close}, index=idx)
+        
+        # buy_and_hold_metrics ahora usa ComparisonEnv que requiere OHLC completo
+        data = pd.DataFrame({
+            "Open": close,
+            "High": close * 1.01,
+            "Low": close * 0.99,
+            "Close": close
+        }, index=idx)
+        
         m = buy_and_hold_metrics(data)
         self.assertGreater(m["total_return_pct"], 40.0)
 
