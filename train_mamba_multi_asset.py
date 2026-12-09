@@ -49,9 +49,10 @@ class TrainingConfig:
     learning_rate: float = 0.001
     early_stopping_patience: int = 10
     
-    # Validación
-    validation_split: float = 0.2  # 20% para validación
-    test_split: float = 0.1        # 10% para test final
+    # Validación (fracciones del TOTAL de datos: train/val/test)
+    train_fraction: float = 0.7    # 70% entrenamiento
+    validation_split: float = 0.2  # 20% validación
+    test_split: float = 0.1        # 10% test final
     
     # Regularización
     dropout: float = 0.2
@@ -60,9 +61,11 @@ class TrainingConfig:
     
     def __post_init__(self):
         """Validar configuración"""
+        assert 0 < self.train_fraction < 1, "train_fraction debe estar entre 0 y 1"
         assert 0 < self.validation_split < 1, "validation_split debe estar entre 0 y 1"
         assert 0 < self.test_split < 1, "test_split debe estar entre 0 y 1"
-        assert self.validation_split + self.test_split < 1, "Splits exceden 100%"
+        total = self.train_fraction + self.validation_split + self.test_split
+        assert abs(total - 1.0) < 1e-9, f"Splits deben sumar 1.0 (suman {total})"
 
 # Configurar logging profesional
 logging.basicConfig(
@@ -150,26 +153,43 @@ class MambaTimeSeriesModel(nn.Module):
 # ============================================================================
 
 class TimeSeriesDataset:
-    """Dataset para series temporales con normalización robusta"""
+    """Dataset para series temporales con normalización robusta.
+
+    FIX (auditoría P1 #2): la normalización se calcula SOLO sobre el tramo
+    de entrenamiento y queda congelada; val/test reutilizan esos parámetros.
+    """
     
-    def __init__(self, prices: np.ndarray, context_length: int = 60):
+    def __init__(self, prices: np.ndarray, context_length: int = 60,
+                 fit_end_idx: Optional[int] = None):
         self.prices = prices
         self.context_length = context_length
         
-        # Normalización robusta (usa mediana y IQR para outliers)
-        self.mean = np.median(prices)  # Más robusto que media
-        self.q1 = np.percentile(prices, 25)
-        self.q3 = np.percentile(prices, 75)
-        self.iqr = self.q3 - self.q1
+        # FIX: ajustar la escala solo sobre el tramo de entrenamiento.
+        # fit_end_idx marca hasta dónde llegan los datos de train (exclusivo).
+        if fit_end_idx is None:
+            fit_prices = prices
+        else:
+            fit_prices = prices[:fit_end_idx]
         
-        # Usar std pero clippeado para evitar dominancia de outliers
-        self.std = min(np.std(prices), self.iqr * 1.5)
+        self.fit_end_idx = fit_end_idx
         
-        logger.info(f"Normalización: median={self.mean:.2f}, "
-                   f"std={self.std:.2f} (clipped from {np.std(prices):.2f})")
+        # Normalización robusta sobre el tramo de ajuste (mediana + IQR)
+        self.mean = float(np.median(fit_prices))
+        q1 = np.percentile(fit_prices, 25)
+        q3 = np.percentile(fit_prices, 75)
+        iqr = q3 - q1
+        
+        raw_std = float(np.std(fit_prices))
+        self.std = min(raw_std, iqr * 1.5) if iqr > 0 else raw_std
+        # Evitar std degenerado (serie casi constante)
+        if self.std <= 0:
+            self.std = max(raw_std, 1e-8)
+        
+        logger.info(f"Normalización CONGELADA (solo train): median={self.mean:.2f}, "
+                   f"std={self.std:.2f} (raw std={raw_std:.2f})")
     
     def normalize(self, prices: np.ndarray) -> np.ndarray:
-        """Normalizar precios"""
+        """Normalizar precios con parámetros congelados"""
         return (prices - self.mean) / self.std
     
     def denormalize(self, normalized_prices: np.ndarray) -> np.ndarray:
@@ -177,7 +197,14 @@ class TimeSeriesDataset:
         return normalized_prices * self.std + self.mean
     
     def create_sequences(self) -> Tuple[np.ndarray, np.ndarray]:
-        """Crear secuencias de entrenamiento con sliding window"""
+        """Crear secuencias de entrenamiento con sliding window.
+
+        Cada muestra i usa precios[i : i+context_length] como input y
+        precios[i+context_length] como objetivo. El índice devuelto es el
+        del primer precio del input (start_idx), lo que permite hacer el
+        split por FECHA sin solapamiento: si los objetivos de train terminan
+        antes del primer input de val, no hay fuga.
+        """
         X, y = [], []
         
         for i in range(len(self.prices) - self.context_length):
@@ -474,24 +501,77 @@ def train_model_for_asset(config: TrainingConfig) -> Dict:
     logger.info(f"✓ Datos cargados: {len(prices)} días "
                f"({df.index[0]} to {df.index[-1]})")
     
-    # 2. Crear dataset con normalización
-    dataset = TimeSeriesDataset(prices, context_length=config.context_length)
+    # 2. Split temporal por FECHA con grupos disjuntos (FIX auditoría P1 #1)
+    # El dataset se ajusta primero SOLO al tramo de train para congelar la escala.
+    n_prices = len(prices)
+    
+    # Índices sobre precios objetivo: muestra i predice prices[i+context_length]
+    # Train: objetivos en precios[context_length : ctx + 0.7*N]
+    # Val:   objetivoscontinúan justo después (disjuntos por construcción)
+    train_target_end = int(n_prices * config.train_fraction)          # fin exclusivo de objetivos train
+    val_target_end = int(n_prices * (config.train_fraction + config.validation_split))  # fin exclusivo de objetivos val
+    
+    ctx = config.context_length
+    
+    # Límites de MUESTRAS (start_idx de cada ventana): muestra i usa precios[i:i+ctx] -> objetivo en i+ctx
+    # Para que los grupos sean disjuntos en el tiempo:
+    #   train samples: i en [0, train_target_end - ctx)          -> objetivos < train_target_end
+    #   val samples:   i en [train_target_end - ctx + 1? NO] ... 
+    # Regla simple y segura: cortar muestras donde el INPUT de una muestra
+    # solape con datos del grupo siguiente. Permitimos que el contexto de la
+    # primera muestra de val use precios de train (histórico legítimo), pero
+    # los OBJETIVOS deben ser disjuntos.
+    train_samples_end = max(train_target_end - ctx, 1)   # muestras [0, train_samples_end)
+    val_samples_end = max(val_target_end - ctx, train_samples_end + 1)
+    
+    if val_samples_end <= train_samples_end or val_samples_end >= len(prices) - ctx:
+        raise ValueError(f"Datos insuficientes para split {config.train_fraction}/{config.validation_split}/{config.test_split} "
+                         f"con context_length={ctx}")
+    
+    # Crear dataset con normalización congelada sobre el tramo de train.
+    # El fit usa precios hasta train_target_end (todo lo que puede ver la primera muestra de train,
+    # incluidos sus objetivos). Nada posterior al corte de train influye en la escala.
+    dataset = TimeSeriesDataset(prices, context_length=ctx, fit_end_idx=train_target_end)
     X_all, y_all = dataset.create_sequences()
     
     logger.info(f"✓ Secuencias creadas: {len(X_all)} muestras")
     
-    # 3. Split train/val/test estratificado temporalmente
-    n_samples = len(X_all)
-    val_end_idx = int(n_samples * (1 - config.validation_split))
-    test_start_idx = int(n_samples * (1 - config.validation_split - config.test_split))
+    # Splits disjuntos por objetivo temporal
+    X_train, y_train = X_all[:train_samples_end], y_all[:train_samples_end]
+    X_val, y_val = X_all[train_samples_end:val_samples_end], y_all[train_samples_end:val_samples_end]
+    X_test, y_test = X_all[val_samples_end:], y_all[val_samples_end:]
     
-    X_train, y_train = X_all[:val_end_idx], y_all[:val_end_idx]
-    X_val, y_val = X_all[val_end_idx:test_start_idx], y_all[val_end_idx:test_start_idx]
-    X_test, y_test = X_all[test_start_idx:], y_all[test_start_idx:]
+    # Verificación dura de disjunción temporal (bloqueante).
+    # Regla: los OBJETIVOS de cada grupo deben ser disjuntos. El contexto
+    # (input) de una muestra de val puede usar histórico de train (legítimo),
+    # pero ningún objetivo de train puede caer dentro del input de una muestra
+    # de val, ni objetivos de val dentro del test, etc.
+    assert len(X_train) > 0 and len(X_val) > 0 and len(X_test) > 0, \
+        f"Splits vacíos: train={len(X_train)}, val={len(X_val)}, test={len(X_test)}"
     
-    logger.info(f"✓ Splits: Train={len(X_train)}, Val={len(X_val)}, Test={len(X_test)}")
+    last_train_target = (train_samples_end - 1) + ctx   # último precio objetivo de train
+    first_val_target = train_samples_end + ctx         # primer precio objetivo de val
     
-    # 4. Entrenar modelo
+    # El input de la primera muestra de val empieza en idx train_samples_end.
+    # Ningún objetivo de train (> last_train_target... es == last_train_target max) 
+    # debe estar estrictamente dentro del input de val: input_val = [train_samples_end, first_val_target)
+    # Objetivos train terminan en last_train_target = train_samples_end - 1 + ctx = first_val_target - 1.
+    # Es decir el último objetivo de train ES el penúltimo precio del input de val -> aceptable
+    # (el modelo de val nunca "ve" ese valor como target; solo como contexto pasado).
+    # Lo que debe bloquearse: objetivos de train >= primer objetivo de val.
+    assert last_train_target < first_val_target, \
+        f"Fuga temporal: objetivos de train ({last_train_target}) no son anteriores a objetivos de val ({first_val_target})"
+    
+    # Y análogo para val vs test
+    last_val_target = (val_samples_end - 1) + ctx
+    first_test_target = val_samples_end + ctx
+    assert last_val_target < first_test_target, \
+        f"Fuga temporal: objetivos de val ({last_val_target}) no son anteriores a objetivos de test ({first_test_target})"
+    
+    logger.info(f"✓ Splits DISJUNTOS verificados: Train={len(X_train)} (último obj idx {last_train_target}), "
+                f"Val={len(X_val)} (primer obj idx {first_val_target}), Test={len(X_test)}")
+    
+    # 3. Entrenar modelo
     trainer = ProfessionalTrainer(config)
     
     training_results = trainer.train(
@@ -499,7 +579,7 @@ def train_model_for_asset(config: TrainingConfig) -> Dict:
         X_val, y_val
     )
     
-    # 5. Evaluación final en test set
+    # 4. Evaluación final en test set
     logger.info("\n📊 Evaluando modelo en test set...")
     final_metrics = evaluate_model(
         trainer.model,
@@ -508,20 +588,30 @@ def train_model_for_asset(config: TrainingConfig) -> Dict:
         trainer.device
     )
     
-    # 6. Guardar artifacts profesionales
+    # 5. Guardar artifacts profesionales (FIX auditoría P1 #1: guardar corte y mejor val loss)
     logger.info("\n💾 Guardando artifacts...")
     
-    # Modelo
+    # Modelo (incluye corte temporal y mejor val loss para trazabilidad)
     torch.save({
         'model_state_dict': trainer.model.state_dict(),
         'config': asdict(config),
         'normalization': {
             'mean': float(dataset.mean),
-            'std': float(dataset.std)
-        }
+            'std': float(dataset.std),
+            'fit_end_idx': int(dataset.fit_end_idx) if dataset.fit_end_idx is not None else None,
+            'fitted_on_train_only': True
+        },
+        'temporal_split': {
+            'train_samples_end': int(train_samples_end),
+            'val_samples_end': int(val_samples_end),
+            'last_train_target_idx': int(last_train_target),
+            'first_val_target_idx': int(first_val_target),
+            'disjoint_verified': True
+        },
+        'best_val_loss': float(training_results['best_val_loss'])
     }, output_dir / 'model.pth')
     
-    # Métricas y metadata
+    # Métricas y metadata (incluye fechas de corte para auditoría)
     model_metadata = {
         'ticker': config.ticker,
         'trained_at': datetime.now().isoformat(),
@@ -532,6 +622,14 @@ def train_model_for_asset(config: TrainingConfig) -> Dict:
             'price_min': float(np.min(prices)),
             'price_max': float(np.max(prices)),
             'price_mean': float(np.mean(prices))
+        },
+        'temporal_split': {
+            'train_samples_end': int(train_samples_end),
+            'val_samples_end': int(val_samples_end),
+            'last_train_target_idx': int(last_train_target),
+            'first_val_target_idx': int(first_val_target),
+            'disjoint_verified': True,
+            'normalization_fitted_on_train_only': True
         },
         'training_results': training_results,
         'final_metrics': final_metrics,

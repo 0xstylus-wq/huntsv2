@@ -1,6 +1,6 @@
 {
   "ticker": "NVDA",
-  "trained_at": "2026-12-09T09:44:44.907827",
+  "trained_at": "2026-12-09T10:22:13.696277",
   "config": {
     "ticker": "NVDA",
     "data_path": "data/daily/nvda_daily.parquet",
@@ -12,6 +12,7 @@
     "batch_size": 64,
     "learning_rate": 0.001,
     "early_stopping_patience": 10,
+    "train_fraction": 0.7,
     "validation_split": 0.2,
     "test_split": 0.1,
     "dropout": 0.2,
@@ -25,80 +26,100 @@
     "price_max": 238.85824584960938,
     "price_mean": 45.65791447039089
   },
+  "temporal_split": {
+    "train_samples_end": 2040,
+    "val_samples_end": 2640,
+    "last_train_target_idx": 2099,
+    "first_val_target_idx": 2100,
+    "disjoint_verified": true,
+    "normalization_fitted_on_train_only": true
+  },
   "training_results": {
-    "best_val_loss": Infinity,
-    "total_epochs": 10,
+    "best_val_loss": 0.22921544313430786,
+    "total_epochs": 12,
     "training_history": [
       {
         "epoch": 1,
-        "train_loss": 0.01741645634457519,
-        "val_loss": NaN,
+        "train_loss": 0.06977890690905042,
+        "val_loss": 0.38918647170066833,
         "learning_rate": 0.001
       },
       {
         "epoch": 2,
-        "train_loss": 0.0014000784769352223,
-        "val_loss": NaN,
+        "train_loss": 0.012742229358991608,
+        "val_loss": 0.22921544313430786,
         "learning_rate": 0.001
       },
       {
         "epoch": 3,
-        "train_loss": 0.0009522306090975935,
-        "val_loss": NaN,
+        "train_loss": 0.009436836349777877,
+        "val_loss": 0.6701735258102417,
         "learning_rate": 0.001
       },
       {
         "epoch": 4,
-        "train_loss": 0.0008524836653000297,
-        "val_loss": NaN,
+        "train_loss": 0.00882193561483291,
+        "val_loss": 0.942281186580658,
         "learning_rate": 0.001
       },
       {
         "epoch": 5,
-        "train_loss": 0.0008725256535595887,
-        "val_loss": NaN,
+        "train_loss": 0.007900991193309892,
+        "val_loss": 0.5337729454040527,
         "learning_rate": 0.001
       },
       {
         "epoch": 6,
-        "train_loss": 0.000973103243489498,
-        "val_loss": NaN,
-        "learning_rate": 0.0005
+        "train_loss": 0.0074210623861290514,
+        "val_loss": 1.4836821556091309,
+        "learning_rate": 0.001
       },
       {
         "epoch": 7,
-        "train_loss": 0.0007344394178142318,
-        "val_loss": NaN,
-        "learning_rate": 0.0005
+        "train_loss": 0.011359700503817294,
+        "val_loss": 2.317835807800293,
+        "learning_rate": 0.001
       },
       {
         "epoch": 8,
-        "train_loss": 0.0008412155466676513,
-        "val_loss": NaN,
+        "train_loss": 0.007018072086793836,
+        "val_loss": 0.7657175660133362,
         "learning_rate": 0.0005
       },
       {
         "epoch": 9,
-        "train_loss": 0.0006781056534335319,
-        "val_loss": NaN,
+        "train_loss": 0.007101747905835509,
+        "val_loss": 0.22938209772109985,
         "learning_rate": 0.0005
       },
       {
         "epoch": 10,
-        "train_loss": 0.0006383799100640809,
-        "val_loss": NaN,
+        "train_loss": 0.005802785439300351,
+        "val_loss": 0.24060465395450592,
+        "learning_rate": 0.0005
+      },
+      {
+        "epoch": 11,
+        "train_loss": 0.006131762427685317,
+        "val_loss": 0.23932982981204987,
+        "learning_rate": 0.0005
+      },
+      {
+        "epoch": 12,
+        "train_loss": 0.006382219362421893,
+        "val_loss": 0.43866607546806335,
         "learning_rate": 0.0005
       }
     ]
   },
   "final_metrics": {
-    "mae": 5.169861669822328,
-    "mse": 47.67184158892711,
-    "rmse": 6.904479820299796,
-    "mape": 3.461867547722903,
-    "directional_accuracy": 50.05662514156285,
-    "r2_score": 0.9856052102724522,
-    "num_predictions": 883
+    "mae": 4.5160097901607275,
+    "mse": 36.761236493885896,
+    "rmse": 6.063104526056424,
+    "mape": 2.391373698192108,
+    "directional_accuracy": 52.49169435215947,
+    "r2_score": 0.9131909165682127,
+    "num_predictions": 301
   },
   "architecture": {
     "hidden_size": 128,

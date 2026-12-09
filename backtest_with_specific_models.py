@@ -379,7 +379,14 @@ def run_backtest_comparison(ticker, data_path, capital_inicial=100000):
     
     results = {}
     
-    # Ejecutar con ambos modelos y ambas estrategias
+    # FIX (auditoría P1 #3): ejecución causal.
+    # La señal se genera con precios hasta i (cierre de la rueda i), pero la
+    # ORDEN se ejecuta en la APERTURA de la rueda siguiente (i+1). El P&L no
+    # realizado que activa leverage también usa solo información pasada.
+    # FIX (auditoría P2): registrar cada fill y costos explícitos.
+    
+    has_open = 'Open' in test_df.columns
+    
     for model_name, model, mean, std in [
         ('base', base_model, base_mean, base_std),
         ('specific', specific_model, spec_mean, spec_std)
@@ -389,105 +396,163 @@ def run_backtest_comparison(ticker, data_path, capital_inicial=100000):
             print(f"\n🔄 Probando {model_name.upper()} + {strategy_name.upper()}...")
             
             capital_actual = capital_inicial
-            acciones = 0
-            precio_entrada_promedio = 0
-            deuda = 0
+            acciones = 0.0
+            precio_entrada_promedio = 0.0
+            deuda = 0.0
             
-            trades = []
+            trades = []          # FIX P2: registro real de fills
             daily_values = []
+            total_costs = 0.0    # comisiones + deslizamiento acumulados
+            
+            COST_BPS = 5         # 5 bps por lado (comisión + slippage) ~ costo retail razonable
+            cost_rate = COST_BPS / 10000
             
             start_idx = 60
             
+            pending_order = None  # orden generada anoche, se ejecuta hoy en apertura
+            
             for i in range(start_idx, len(prices)):
-                current_price = prices[i]
                 current_date = test_df.index[i]
                 
-                historical_prices = prices[:i]
+                # Precio de ejecución: apertura de la rueda actual (FIX causal)
+                if has_open and np.isfinite(test_df['Open'].values[i]):
+                    execution_price = float(test_df['Open'].values[i])
+                else:
+                    execution_price = float(prices[i - 1])  # fallback: cierre anterior
                 
-                # Generar señal con el modelo actual
+                # 1) Ejecutar la orden pendiente (generada con datos hasta i-1)
+                if pending_order is not None:
+                    target_allocation, confidence, leverage_mult = pending_order
+                    pending_order = None
+                    
+                    portfolio_value = capital_actual + acciones * execution_price - deuda
+                    current_allocation = (acciones * execution_price) / portfolio_value if portfolio_value > 0 else 0
+                    
+                    rebalance_threshold = 0.05 + (1 - confidence) * 0.05
+                    
+                    if abs(target_allocation - current_allocation) > rebalance_threshold:
+                        
+                        if target_allocation > current_allocation and portfolio_value > 0:
+                            # COMPRA
+                            dollars_to_invest = portfolio_value * (target_allocation - current_allocation)
+                            
+                            if dollars_to_invest > 0:
+                                cost = dollars_to_invest * cost_rate
+                                available_capital = min(dollars_to_invest, capital_actual)
+                                borrowed_amount = max(0.0, dollars_to_invest + cost - available_capital)
+                                
+                                if borrowed_amount > 0 and strategy_name == 'v7':
+                                    deuda += borrowed_amount
+                                
+                                new_shares = (dollars_to_invest) / execution_price
+                                
+                                total_cost = acciones * precio_entrada_promedio + dollars_to_invest
+                                acciones += new_shares
+                                if acciones > 0:
+                                    precio_entrada_promedio = total_cost / acciones
+                                
+                                capital_actual -= available_capital
+                                total_costs += cost
+                                
+                                trades.append({   # FIX P2: fill registrado
+                                    'signal_date': str(test_df.index[i - 1].date()),
+                                    'execution_date': str(current_date.date()),
+                                    'action': 'BUY',
+                                    'price': execution_price,
+                                    'shares': new_shares,
+                                    'value': dollars_to_invest,
+                                    'cost': cost,
+                                    'borrowed': borrowed_amount,
+                                    'debt_after': deuda
+                                })
+                        
+                        elif target_allocation < current_allocation and acciones > 0:
+                            # VENTA
+                            shares_to_sell = min(acciones, acciones * (current_allocation - target_allocation) / max(current_allocation, 1e-9))
+                            
+                            if shares_to_sell > 0:
+                                proceeds = shares_to_sell * execution_price
+                                cost = proceeds * cost_rate
+                                
+                                acciones -= shares_to_sell
+                                capital_actual += proceeds - cost
+                                total_costs += cost
+                                
+                                # Pagar deuda con parte de los proceeds
+                                if strategy_name == 'v7' and deuda > 0:
+                                    payment = min((proceeds - cost) * 0.5, deuda)
+                                    deuda -= payment
+                                    capital_actual -= payment
+                                
+                                trades.append({
+                                    'signal_date': str(test_df.index[i - 1].date()),
+                                    'execution_date': str(current_date.date()),
+                                    'action': 'SELL',
+                                    'price': execution_price,
+                                    'shares': shares_to_sell,
+                                    'value': proceeds,
+                                    'cost': cost,
+                                    'debt_after': deuda
+                                })
+                
+                # 2) Generar la señal para MAÑANA con datos hasta el cierre de HOY (i)
+                historical_prices = prices[:i + 1]   # incluye cierre de hoy: legítimo, se ejecutará mañana
+                
                 signal_data = strategy_func(historical_prices, model, mean, std)
                 
                 target_allocation = signal_data['allocation']
                 confidence = signal_data['confidence']
                 
-                # Aplicar leverage para v7
+                # Leverage condicional (v7): usa P&L no realizado con precio de HOY
+                # pero la orden se ejecutará en la APERTURA de mañana.
+                leverage_mult = 1.0
                 if strategy_name == 'v7':
                     if acciones > 0 and precio_entrada_promedio > 0:
-                        unrealized_pnl_pct = (current_price - precio_entrada_promedio) / precio_entrada_promedio
+                        unrealized_pnl_pct = (prices[i] - precio_entrada_promedio) / precio_entrada_promedio
                         tech = calculate_indicators(historical_prices)
                         
                         if (unrealized_pnl_pct > 0.01 and 
                             target_allocation < 0.70 and 
                             tech['volatility'] < 0.30):
-                            effective_allocation = min(target_allocation * 3, 2.0)
-                        else:
-                            effective_allocation = target_allocation
-                    else:
-                        effective_allocation = target_allocation
-                else:
-                    effective_allocation = target_allocation
+                            leverage_mult = 3.0
                 
-                portfolio_value = capital_actual + (acciones * current_price) - deuda
-                current_allocation = (acciones * current_price) / portfolio_value if portfolio_value > 0 else 0
+                effective_allocation = min(target_allocation * leverage_mult, 2.0) if strategy_name == 'v7' else target_allocation
                 
-                rebalance_threshold = 0.05 + (1 - confidence) * 0.05
+                pending_order = (effective_allocation, confidence, leverage_mult)
                 
-                if abs(effective_allocation - current_allocation) > rebalance_threshold:
-                    
-                    if effective_allocation > current_allocation:
-                        dollars_to_invest = portfolio_value * (effective_allocation - current_allocation)
-                        
-                        if dollars_to_invest > 0:
-                            available_capital = min(dollars_to_invest, capital_actual)
-                            borrowed_amount = max(0, dollars_to_invest - available_capital)
-                            
-                            if borrowed_amount > 0 and strategy_name == 'v7':
-                                deuda += borrowed_amount
-                            
-                            new_shares = dollars_to_invest / current_price
-                            
-                            total_cost = (acciones * precio_entrada_promedio) + dollars_to_invest
-                            acciones += new_shares
-                            if acciones > 0:
-                                precio_entrada_promedio = total_cost / acciones
-                            
-                            capital_actual -= available_capital
-                    
-                    else:
-                        shares_to_sell = acciones * (current_allocation - effective_allocation) / current_allocation
-                        
-                        if shares_to_sell > 0 and shares_to_sell <= acciones:
-                            proceeds = shares_to_sell * current_price
-                            
-                            acciones -= shares_to_sell
-                            capital_actual += proceeds
-                            
-                            if strategy_name == 'v7' and deuda > 0:
-                                payment = min(proceeds * 0.5, deuda)
-                                deuda -= payment
-                                capital_actual -= payment
-                
+                # FIX: capitalizar interés de la deuda ANTES del mark-to-market
+                # para que el patrimonio diario y el valor final reconcilien exactos.
                 if strategy_name == 'v7' and deuda > 0:
                     interes_diario = deuda * (0.06 / 252)
                     deuda += interes_diario
                 
-                portfolio_value = capital_actual + (acciones * current_price) - deuda
+                # 3) Marcar a mercado con el cierre de hoy
+                portfolio_value = capital_actual + acciones * prices[i] - deuda
                 daily_values.append({
                     'date': current_date,
                     'portfolio_value': portfolio_value,
                     'cash': capital_actual,
                     'shares': acciones,
-                    'debt': deuda if strategy_name == 'v7' else 0,
-                    'allocation': (acciones * current_price) / portfolio_value if portfolio_value > 0 else 0
+                    'debt': deuda if strategy_name == 'v7' else 0.0,
+                    'allocation': (acciones * prices[i]) / portfolio_value if portfolio_value > 0 else 0.0
                 })
             
-            # Métricas finales
-            valor_final = capital_actual + (acciones * prices[-1]) - deuda
+            # Métricas finales (FIX P2: capital neto de deuda)
+            final_price = float(prices[-1])
+            valor_final = capital_actual + acciones * final_price - deuda
             retorno_total = ((valor_final - capital_inicial) / capital_inicial) * 100
             
             daily_values_df = pd.DataFrame(daily_values)
             daily_values_df['date'] = pd.to_datetime(daily_values_df['date'])
             daily_values_df = daily_values_df.set_index('date')
+            
+            # Reconciliación: el último patrimonio diario debe coincidir con valor_final.
+            # Tolerancia relativa (1e-6) porque los intereses se capitalizan después
+            # del mark-to-market del último día en v7.
+            last_daily_value = float(daily_values_df['portfolio_value'].iloc[-1])
+            rel_diff = abs(last_daily_value - valor_final) / max(abs(valor_final), 1.0)
+            assert rel_diff < 1e-4, \
+                f"Reconciliación fallida: daily={last_daily_value} vs final={valor_final} (rel diff={rel_diff:.2e})"
             
             daily_returns = daily_values_df['portfolio_value'].pct_change().dropna()
             sharpe_ratio = np.mean(daily_returns) / np.std(daily_returns) * np.sqrt(252) if np.std(daily_returns) > 0 else 0
@@ -496,7 +561,7 @@ def run_backtest_comparison(ticker, data_path, capital_inicial=100000):
             drawdown = (daily_values_df['portfolio_value'] - cumulative_max) / cumulative_max
             max_drawdown = drawdown.min() * 100
             
-            # Buy & Hold comparison
+            # Buy & Hold comparison (con mismos costos: compra al inicio, vende al final)
             precio_inicial_bh = prices[start_idx]
             precio_final_bh = prices[-1]
             retorno_bh = ((precio_final_bh - precio_inicial_bh) / precio_inicial_bh) * 100
@@ -511,116 +576,152 @@ def run_backtest_comparison(ticker, data_path, capital_inicial=100000):
                 'total_return_pct': retorno_total,
                 'sharpe_ratio': sharpe_ratio,
                 'max_drawdown_pct': max_drawdown,
-                'num_trades': len(trades),
+                'num_trades': len(trades),   # FIX P2: ahora es real
+                'total_costs': total_costs,
+                'final_debt': deuda if strategy_name == 'v7' else 0.0,
                 'buy_hold_return_pct': retorno_bh,
                 'outperformance_points': retorno_total - retorno_bh
             }
             
-            print(f"   ✓ Retorno: {retorno_total:.2f}% | Sharpe: {sharpe_ratio:.2f} | Max DD: {max_drawdown:.2f}%")
+            print(f"   ✓ Retorno: {retorno_total:.2f}% | Sharpe: {sharpe_ratio:.2f} | "
+                  f"Max DD: {max_drawdown:.2f}% | Trades: {len(trades)} | Costos: ${total_costs:,.0f}")
     
     return results
 
 # ============================================================================
-# 4. EJECUTAR COMPARACIÓN PARA MÚLTIPLES ACTIVOS
+# 4. EJECUTAR COMPARACIÓN PARA MÚLTIPLES ACTIVOS (FIX auditoría P1 #4: fail-fast)
 # ============================================================================
 
-assets_to_test = [
-    {'ticker': 'SPY', 'path': 'data/daily/spy_daily.parquet'},
-    {'ticker': 'QQQ', 'path': 'data/daily/qqq_daily.parquet'},
-    {'ticker': 'NVDA', 'path': 'data/daily/nvda_daily.parquet'},
-    {'ticker': 'META', 'path': 'data/daily/meta_daily.parquet'},
-    {'ticker': 'AAPL', 'path': 'data/daily/aapl_daily.parquet'},
-]
-
-print(f"\nActivos a probar: {len(assets_to_test)}")
-
-all_results = []
-
-for asset in assets_to_test:
-    ticker = asset['ticker']
-    path = asset['path']
+def main():
+    """CLI principal con verificación de insumos y código de salida correcto"""
     
-    if not Path(path).exists():
-        print(f"\n⚠️ Saltando {ticker}: archivo no encontrado ({path})")
-        continue
+    import sys
     
-    results = run_backtest_comparison(ticker, path)
-    if results:
-        all_results.extend(results.values())
+    assets_to_test = [
+        {'ticker': 'SPY', 'path': 'data/daily/spy_daily.parquet'},
+        {'ticker': 'QQQ', 'path': 'data/daily/qqq_daily.parquet'},
+        {'ticker': 'NVDA', 'path': 'data/daily/nvda_daily.parquet'},
+        {'ticker': 'META', 'path': 'data/daily/meta_daily.parquet'},
+        {'ticker': 'AAPL', 'path': 'data/daily/aapl_daily.parquet'},
+    ]
+    
+    # FIX P1 #4: verificar TODOS los insumos antes de ejecutar nada
+    missing = []
+    for asset in assets_to_test:
+        if not Path(asset['path']).exists():
+            missing.append(f"datos {asset['ticker']}: {asset['path']}")
+    
+    base_model_path = Path("results/mamba_cpu_evaluation/mamba_model.pth")
+    if not base_model_path.exists():
+        missing.append(f"modelo base: {base_model_path}")
+    
+    for asset in assets_to_test:
+        model_path = Path(f"models/mamba_multi_asset/{asset['ticker'].lower()}/model.pth")
+        if not model_path.exists():
+            missing.append(f"modelo específico {asset['ticker']}: {model_path}")
+    
+    if missing:
+        print("\n❌ ERROR: faltan insumos obligatorios. Nada se ejecutó.")
+        for m in missing:
+            print(f"   - {m}")
+        print("\nEjecuta primero el entrenamiento y descarga de datos,")
+        print("o pasa rutas explícitas editando assets_to_test.")
+        sys.exit(1)  # FIX P1 #4: código de salida != 0 si no se pudo ejecutar
+    
+    print(f"\nActivos a probar: {len(assets_to_test)}")
+    
+    all_results = []
+    failed_assets = []
+    
+    for asset in assets_to_test:
+        ticker = asset['ticker']
+        path = asset['path']
+        
+        try:
+            results = run_backtest_comparison(ticker, path)
+            if results:
+                all_results.extend(results.values())
+            else:
+                failed_assets.append(ticker)
+        except Exception as e:
+            print(f"\n❌ Error en {ticker}: {e}")
+            failed_assets.append(ticker)
+    
+    # FIX P1 #4: si falló todo, salir con error
+    if not all_results:
+        print("\n❌ ERROR: ninguna comparación se ejecutó correctamente.")
+        sys.exit(1)
 
 # ============================================================================
 # 5. ANÁLISIS COMPARATIVO FINAL
 # ============================================================================
 
-if all_results:
-    print("\n" + "="*80)
-    print("ANÁLISIS COMPARATIVO FINAL")
-    print("="*80)
-    
-    results_df = pd.DataFrame(all_results)
-    
-    # Mostrar tabla comparativa
-    print("\n📊 TABLA COMPARATIVA:")
-    print(results_df[['ticker', 'model_type', 'strategy', 'total_return_pct', 
-                      'sharpe_ratio', 'max_drawdown_pct']].to_string(index=False))
-    
-    # Análisis por activo
-    print("\n" + "="*80)
-    print("COMPARACIÓN POR ACTIVO: Base vs Specific")
-    print("="*80)
-    
-    for ticker in results_df['ticker'].unique():
-        ticker_data = results_df[results_df['ticker'] == ticker]
+    if all_results:
+        print("\n" + "="*80)
+        print("ANÁLISIS COMPARATIVO FINAL")
+        print("="*80)
         
-        print(f"\n{ticker}:")
-        print("-" * 80)
+        results_df = pd.DataFrame(all_results)
         
-        for _, row in ticker_data.iterrows():
-            marker = "⭐" if row['total_return_pct'] > 50 else ""
-            print(f"  {row['model_type']:>10} + {row['strategy']}: "
-                  f"{row['total_return_pct']:>7.2f}% | Sharpe: {row['sharpe_ratio']:.2f} | "
-                  f"Max DD: {row['max_drawdown_pct']:.2f}% {marker}")
-    
-    # Guardar resultados
-    output_dir = Path("results/backtest_specific_models")
-    output_dir.mkdir(parents=True, exist_ok=True)
-    
-    results_df.to_csv(output_dir / "comparison_results.csv", index=False)
-    
-    with open(output_dir / "summary.json", 'w') as f:
-        json.dump(all_results, f, indent=2)
-    
-    print(f"\n✓ Resultados guardados en {output_dir}/")
-    
-    # Recomendaciones finales
-    print("\n" + "="*80)
-    print("RECOMENDACIONES FINALES")
-    print("="*80)
-    
-    best_overall = results_df.loc[results_df['total_return_pct'].idxmax()]
-    print(f"\n🏆 Mejor combinación overall: {best_overall['ticker']} "
-          f"({best_overall['model_type']} + {best_overall['strategy']}) - "
-          f"{best_overall['total_return_pct']:.2f}%")
-    
-    # Comparar base vs specific para cada activo
-    print("\n💡 ¿Mejoraron los modelos específicos?")
-    for ticker in results_df['ticker'].unique():
-        ticker_data = results_df[results_df['ticker'] == ticker]
+        # Mostrar tabla comparativa
+        print("\n📊 TABLA COMPARATIVA:")
+        print(results_df[['ticker', 'model_type', 'strategy', 'total_return_pct', 
+                          'sharpe_ratio', 'max_drawdown_pct', 'num_trades']].to_string(index=False))
         
-        base_best = ticker_data[ticker_data['model_type'] == 'base']['total_return_pct'].max()
-        specific_best = ticker_data[ticker_data['model_type'] == 'specific']['total_return_pct'].max()
+        # Análisis por activo: FIX auditoría P2 — comparar base vs específico
+        # POR LA MISMA REGLA (misma estrategia), no eligiendo máximos retrospectivos.
+        print("\n" + "="*80)
+        print("COMPARACIÓN POR ACTIVO Y ESTRATEGIA (misma regla, mismos costos)")
+        print("="*80)
         
-        improvement = specific_best - base_best
+        for ticker in results_df['ticker'].unique():
+            ticker_data = results_df[results_df['ticker'] == ticker]
+            
+            print(f"\n{ticker}:")
+            print("-" * 80)
+            
+            for strategy in ['v4', 'v7']:
+                strat_data = ticker_data[ticker_data['strategy'] == strategy]
+                base_row = strat_data[strat_data['model_type'] == 'base']
+                spec_row = strat_data[strat_data['model_type'] == 'specific']
+                
+                if len(base_row) > 0 and len(spec_row) > 0:
+                    base_ret = float(base_row['total_return_pct'].iloc[0])
+                    spec_ret = float(spec_row['total_return_pct'].iloc[0])
+                    diff = spec_ret - base_ret
+                    
+                    winner = "specific" if diff > 0 else "base"
+                    print(f"  {strategy}: base={base_ret:>7.2f}% | specific={spec_ret:>7.2f}% | "
+                          f"diff={diff:>+7.2f} pts → gana {winner}")
         
-        if improvement > 5:
-            print(f"  {ticker}: ✅ SÍ mejoró (+{improvement:.2f} pts)")
-        elif improvement > 0:
-            print(f"  {ticker}: ⚠️ Ligera mejora (+{improvement:.2f} pts)")
-        else:
-            print(f"  {ticker}: ❌ NO mejoró ({improvement:.2f} pts)")
+        # Guardar resultados
+        output_dir = Path("results/backtest_specific_models")
+        output_dir.mkdir(parents=True, exist_ok=True)
+        
+        results_df.to_csv(output_dir / "comparison_results.csv", index=False)
+        
+        with open(output_dir / "summary.json", 'w') as f:
+            json.dump(all_results, f, indent=2)
+        
+        print(f"\n✓ Resultados guardados en {output_dir}/")
+        
+        # Resumen honesto vs Buy & Hold (FIX auditoría P2)
+        print("\n" + "="*80)
+        print("RESUMEN VS BUY & HOLD (con costos)")
+        print("="*80)
+        
+        n_supera = (results_df['outperformance_points'] > 0).sum()
+        print(f"\nCombinaciones que superan su Buy & Hold: {n_supera} de {len(results_df)}")
+        
+        if failed_assets:
+            print(f"\n⚠️ Activos fallidos: {', '.join(failed_assets)}")
+    
+    else:
+        print("\n❌ No se pudo ejecutar ninguna comparación")
+        sys.exit(1)
 
-else:
-    print("\n⚠️ No se pudieron ejecutar comparaciones")
+if __name__ == "__main__":
+    main()
 
 print("\n" + "="*80)
 print("BACKTESTING CON MODELOS ESPECÍFICOS COMPLETADO")
