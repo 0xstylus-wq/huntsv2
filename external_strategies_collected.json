@@ -1,0 +1,1972 @@
+[
+  {
+    "source_type": "github",
+    "source_name": "freqtrade/AlmgrenChrissStrategy",
+    "url": "https://github.com/freqtrade/freqtrade-strategies/blob/master/user_data/strategies/AlmgrenChrissStrategy.py",
+    "raw_data": {
+      "class_name": "AlmgrenChrissStrategy",
+      "timeframe": "15m",
+      "stoploss": -0.1,
+      "minimal_roi": {
+        "0": 0.02
+      },
+      "indicators": [
+        "SMA",
+        "RSI"
+      ],
+      "ma_period": null,
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "close_above_ma",
+          "ma": "sma",
+          "period": 200
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "stop": {
+          "rule": "fixed_from_fill",
+          "fraction": 0.1
+        }
+      }
+    }
+  },
+  {
+    "source_type": "github",
+    "source_name": "freqtrade/Bandtastic",
+    "url": "https://github.com/freqtrade/freqtrade-strategies/blob/master/user_data/strategies/Bandtastic.py",
+    "raw_data": {
+      "class_name": "Bandtastic",
+      "timeframe": "15m",
+      "stoploss": -0.345,
+      "minimal_roi": {
+        "0": 0.162,
+        "69": 0.097,
+        "229": 0.061,
+        "566": 0.0
+      },
+      "indicators": [
+        "EMA",
+        "RSI",
+        "BBANDS"
+      ],
+      "ma_period": null,
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "close_above_ma",
+          "ma": "ema",
+          "period": 200
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "stop": {
+          "rule": "fixed_from_fill",
+          "fraction": 0.345
+        }
+      }
+    }
+  },
+  {
+    "source_type": "github",
+    "source_name": "freqtrade/BreakEven",
+    "url": "https://github.com/freqtrade/freqtrade-strategies/blob/master/user_data/strategies/BreakEven.py",
+    "raw_data": {
+      "class_name": "BreakEven",
+      "timeframe": "5m",
+      "stoploss": -0.05,
+      "minimal_roi": {
+        "0": 0.0
+      },
+      "indicators": [
+        "RSI"
+      ],
+      "ma_period": null,
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "close_above_ma",
+          "ma": "sma",
+          "period": 200
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "stop": {
+          "rule": "fixed_from_fill",
+          "fraction": 0.05
+        }
+      }
+    }
+  },
+  {
+    "source_type": "github",
+    "source_name": "freqtrade/CustomStoplossWithPSAR",
+    "url": "https://github.com/freqtrade/freqtrade-strategies/blob/master/user_data/strategies/CustomStoplossWithPSAR.py",
+    "raw_data": {
+      "class_name": "CustomStoplossWithPSAR",
+      "timeframe": "1h",
+      "stoploss": -0.2,
+      "minimal_roi": {},
+      "indicators": [
+        "RSI"
+      ],
+      "ma_period": null,
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "close_above_ma",
+          "ma": "sma",
+          "period": 200
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "stop": {
+          "rule": "fixed_from_fill",
+          "fraction": 0.2
+        }
+      }
+    }
+  },
+  {
+    "source_type": "github",
+    "source_name": "freqtrade/Diamond",
+    "url": "https://github.com/freqtrade/freqtrade-strategies/blob/master/user_data/strategies/Diamond.py",
+    "raw_data": {
+      "class_name": "Diamond",
+      "timeframe": "5m",
+      "stoploss": -0.271,
+      "minimal_roi": {
+        "0": 0.242,
+        "13": 0.044,
+        "51": 0.02,
+        "170": 0.0
+      },
+      "indicators": [
+        "SMA",
+        "RSI"
+      ],
+      "ma_period": null,
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "close_above_ma",
+          "ma": "sma",
+          "period": 200
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "stop": {
+          "rule": "fixed_from_fill",
+          "fraction": 0.271
+        }
+      }
+    }
+  },
+  {
+    "source_type": "github",
+    "source_name": "freqtrade/FixedRiskRewardLoss",
+    "url": "https://github.com/freqtrade/freqtrade-strategies/blob/master/user_data/strategies/FixedRiskRewardLoss.py",
+    "raw_data": {
+      "class_name": "FixedRiskRewardLoss",
+      "timeframe": "5m",
+      "stoploss": -0.9,
+      "minimal_roi": {},
+      "indicators": [
+        "RSI",
+        "ATR"
+      ],
+      "ma_period": null,
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "close_above_ma",
+          "ma": "sma",
+          "period": 200
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "stop": {
+          "rule": "fixed_from_fill",
+          "fraction": 0.9
+        }
+      }
+    }
+  },
+  {
+    "source_type": "github",
+    "source_name": "freqtrade/GodStra",
+    "url": "https://github.com/freqtrade/freqtrade-strategies/blob/master/user_data/strategies/GodStra.py",
+    "raw_data": {
+      "class_name": "GodStra",
+      "timeframe": "12h",
+      "stoploss": -0.34549,
+      "minimal_roi": {
+        "0": 0.3556,
+        "4818": 0.21275,
+        "6395": 0.09024,
+        "22372": 0.0
+      },
+      "indicators": [
+        "RSI"
+      ],
+      "ma_period": null,
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "close_above_ma",
+          "ma": "sma",
+          "period": 200
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "stop": {
+          "rule": "fixed_from_fill",
+          "fraction": 0.34549
+        }
+      }
+    }
+  },
+  {
+    "source_type": "github",
+    "source_name": "freqtrade/Heracles",
+    "url": "https://github.com/freqtrade/freqtrade-strategies/blob/master/user_data/strategies/Heracles.py",
+    "raw_data": {
+      "class_name": "Heracles",
+      "timeframe": "4h",
+      "stoploss": -0.256,
+      "minimal_roi": {
+        "0": 0.598,
+        "644": 0.166,
+        "3269": 0.115,
+        "7289": 0.0
+      },
+      "indicators": [
+        "RSI",
+        "ATR"
+      ],
+      "ma_period": null,
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "close_above_ma",
+          "ma": "sma",
+          "period": 200
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "stop": {
+          "rule": "fixed_from_fill",
+          "fraction": 0.256
+        }
+      }
+    }
+  },
+  {
+    "source_type": "github",
+    "source_name": "freqtrade/HourBasedStrategy",
+    "url": "https://github.com/freqtrade/freqtrade-strategies/blob/master/user_data/strategies/HourBasedStrategy.py",
+    "raw_data": {
+      "class_name": "HourBasedStrategy",
+      "timeframe": "1h",
+      "stoploss": -0.292,
+      "minimal_roi": {
+        "0": 0.18,
+        "171": 0.155,
+        "315": 0.075,
+        "1035": 0.0
+      },
+      "indicators": [
+        "RSI"
+      ],
+      "ma_period": null,
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "close_above_ma",
+          "ma": "sma",
+          "period": 200
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "stop": {
+          "rule": "fixed_from_fill",
+          "fraction": 0.292
+        }
+      }
+    }
+  },
+  {
+    "source_type": "github",
+    "source_name": "freqtrade/InformativeSample",
+    "url": "https://github.com/freqtrade/freqtrade-strategies/blob/master/user_data/strategies/InformativeSample.py",
+    "raw_data": {
+      "class_name": "InformativeSample",
+      "timeframe": "5m",
+      "stoploss": -0.1,
+      "minimal_roi": {
+        "60": 0.01,
+        "30": 0.03,
+        "20": 0.04,
+        "0": 0.05
+      },
+      "indicators": [
+        "SMA",
+        "EMA",
+        "RSI"
+      ],
+      "ma_period": 20,
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "close_above_ma",
+          "ma": "ema",
+          "period": 20
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "stop": {
+          "rule": "fixed_from_fill",
+          "fraction": 0.1
+        }
+      }
+    }
+  },
+  {
+    "source_type": "github",
+    "source_name": "freqtrade/MultiMa",
+    "url": "https://github.com/freqtrade/freqtrade-strategies/blob/master/user_data/strategies/MultiMa.py",
+    "raw_data": {
+      "class_name": "MultiMa",
+      "timeframe": "4h",
+      "stoploss": -0.345,
+      "minimal_roi": {
+        "0": 0.523,
+        "1553": 0.123,
+        "2332": 0.076,
+        "3169": 0.0
+      },
+      "indicators": [
+        "EMA",
+        "RSI"
+      ],
+      "ma_period": null,
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "close_above_ma",
+          "ma": "ema",
+          "period": 200
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "stop": {
+          "rule": "fixed_from_fill",
+          "fraction": 0.345
+        }
+      }
+    }
+  },
+  {
+    "source_type": "github",
+    "source_name": "freqtrade/PatternRecognition",
+    "url": "https://github.com/freqtrade/freqtrade-strategies/blob/master/user_data/strategies/PatternRecognition.py",
+    "raw_data": {
+      "class_name": "PatternRecognition",
+      "timeframe": "1d",
+      "stoploss": -0.288,
+      "minimal_roi": {
+        "0": 0.936,
+        "5271": 0.332,
+        "18147": 0.086,
+        "48152": 0.0
+      },
+      "indicators": [
+        "RSI"
+      ],
+      "ma_period": null,
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "close_above_ma",
+          "ma": "sma",
+          "period": 200
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "stop": {
+          "rule": "fixed_from_fill",
+          "fraction": 0.288
+        }
+      }
+    }
+  },
+  {
+    "source_type": "github",
+    "source_name": "freqtrade/PowerTower",
+    "url": "https://github.com/freqtrade/freqtrade-strategies/blob/master/user_data/strategies/PowerTower.py",
+    "raw_data": {
+      "class_name": "PowerTower",
+      "timeframe": "5m",
+      "stoploss": -0.288,
+      "minimal_roi": {
+        "0": 0.213,
+        "39": 0.048,
+        "56": 0.029,
+        "159": 0.0
+      },
+      "indicators": [
+        "RSI"
+      ],
+      "ma_period": null,
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "close_above_ma",
+          "ma": "sma",
+          "period": 200
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "stop": {
+          "rule": "fixed_from_fill",
+          "fraction": 0.288
+        }
+      }
+    }
+  },
+  {
+    "source_type": "github",
+    "source_name": "freqtrade/Strategy001",
+    "url": "https://github.com/freqtrade/freqtrade-strategies/blob/master/user_data/strategies/Strategy001.py",
+    "raw_data": {
+      "class_name": "Strategy001",
+      "timeframe": "5m",
+      "stoploss": -0.1,
+      "minimal_roi": {
+        "60": 0.01,
+        "30": 0.03,
+        "20": 0.04,
+        "0": 0.05
+      },
+      "indicators": [
+        "EMA",
+        "RSI"
+      ],
+      "ma_period": null,
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "close_above_ma",
+          "ma": "ema",
+          "period": 200
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "stop": {
+          "rule": "fixed_from_fill",
+          "fraction": 0.1
+        }
+      }
+    }
+  },
+  {
+    "source_type": "github",
+    "source_name": "freqtrade/Strategy001_custom_exit",
+    "url": "https://github.com/freqtrade/freqtrade-strategies/blob/master/user_data/strategies/Strategy001_custom_exit.py",
+    "raw_data": {
+      "class_name": "Strategy001_custom_exit",
+      "timeframe": "5m",
+      "stoploss": -0.1,
+      "minimal_roi": {
+        "60": 0.01,
+        "30": 0.03,
+        "20": 0.04,
+        "0": 0.05
+      },
+      "indicators": [
+        "EMA",
+        "RSI"
+      ],
+      "ma_period": null,
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "close_above_ma",
+          "ma": "ema",
+          "period": 200
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "stop": {
+          "rule": "fixed_from_fill",
+          "fraction": 0.1
+        }
+      }
+    }
+  },
+  {
+    "source_type": "github",
+    "source_name": "freqtrade/Strategy002",
+    "url": "https://github.com/freqtrade/freqtrade-strategies/blob/master/user_data/strategies/Strategy002.py",
+    "raw_data": {
+      "class_name": "Strategy002",
+      "timeframe": "5m",
+      "stoploss": -0.1,
+      "minimal_roi": {
+        "60": 0.01,
+        "30": 0.03,
+        "20": 0.04,
+        "0": 0.05
+      },
+      "indicators": [
+        "RSI",
+        "BBANDS"
+      ],
+      "ma_period": null,
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "close_above_ma",
+          "ma": "sma",
+          "period": 200
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "stop": {
+          "rule": "fixed_from_fill",
+          "fraction": 0.1
+        }
+      }
+    }
+  },
+  {
+    "source_type": "github",
+    "source_name": "freqtrade/Strategy003",
+    "url": "https://github.com/freqtrade/freqtrade-strategies/blob/master/user_data/strategies/Strategy003.py",
+    "raw_data": {
+      "class_name": "Strategy003",
+      "timeframe": "5m",
+      "stoploss": -0.1,
+      "minimal_roi": {
+        "60": 0.01,
+        "30": 0.03,
+        "20": 0.04,
+        "0": 0.05
+      },
+      "indicators": [
+        "SMA",
+        "EMA",
+        "RSI",
+        "BBANDS"
+      ],
+      "ma_period": null,
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "close_above_ma",
+          "ma": "ema",
+          "period": 200
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "stop": {
+          "rule": "fixed_from_fill",
+          "fraction": 0.1
+        }
+      }
+    }
+  },
+  {
+    "source_type": "github",
+    "source_name": "freqtrade/Strategy004",
+    "url": "https://github.com/freqtrade/freqtrade-strategies/blob/master/user_data/strategies/Strategy004.py",
+    "raw_data": {
+      "class_name": "Strategy004",
+      "timeframe": "5m",
+      "stoploss": -0.1,
+      "minimal_roi": {
+        "60": 0.01,
+        "30": 0.03,
+        "20": 0.04,
+        "0": 0.05
+      },
+      "indicators": [
+        "SMA",
+        "EMA",
+        "RSI",
+        "ADX"
+      ],
+      "ma_period": 12,
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "close_above_ma",
+          "ma": "ema",
+          "period": 12
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "stop": {
+          "rule": "fixed_from_fill",
+          "fraction": 0.1
+        }
+      }
+    }
+  },
+  {
+    "source_type": "github",
+    "source_name": "freqtrade/Strategy005",
+    "url": "https://github.com/freqtrade/freqtrade-strategies/blob/master/user_data/strategies/Strategy005.py",
+    "raw_data": {
+      "class_name": "Strategy005",
+      "timeframe": "5m",
+      "stoploss": -0.1,
+      "minimal_roi": {
+        "1440": 0.01,
+        "80": 0.02,
+        "40": 0.03,
+        "20": 0.04,
+        "0": 0.05
+      },
+      "indicators": [
+        "SMA",
+        "RSI",
+        "MACD"
+      ],
+      "ma_period": null,
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "close_above_ma",
+          "ma": "sma",
+          "period": 200
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "stop": {
+          "rule": "fixed_from_fill",
+          "fraction": 0.1
+        }
+      }
+    }
+  },
+  {
+    "source_type": "github",
+    "source_name": "freqtrade/Supertrend",
+    "url": "https://github.com/freqtrade/freqtrade-strategies/blob/master/user_data/strategies/Supertrend.py",
+    "raw_data": {
+      "class_name": "Supertrend",
+      "timeframe": "1h",
+      "stoploss": -0.265,
+      "minimal_roi": {
+        "0": 0.087,
+        "372": 0.058,
+        "861": 0.029,
+        "2221": 0.0
+      },
+      "indicators": [
+        "RSI"
+      ],
+      "ma_period": null,
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "close_above_ma",
+          "ma": "sma",
+          "period": 200
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "stop": {
+          "rule": "fixed_from_fill",
+          "fraction": 0.265
+        }
+      }
+    }
+  },
+  {
+    "source_type": "github",
+    "source_name": "freqtrade/SwingHighToSky",
+    "url": "https://github.com/freqtrade/freqtrade-strategies/blob/master/user_data/strategies/SwingHighToSky.py",
+    "raw_data": {
+      "class_name": "SwingHighToSky",
+      "timeframe": "15m",
+      "stoploss": -0.34338,
+      "minimal_roi": {
+        "0": 0.27058,
+        "33": 0.0853,
+        "64": 0.04093,
+        "244": 0.0
+      },
+      "indicators": [
+        "RSI"
+      ],
+      "ma_period": null,
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "close_above_ma",
+          "ma": "sma",
+          "period": 200
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "stop": {
+          "rule": "fixed_from_fill",
+          "fraction": 0.34338
+        }
+      }
+    }
+  },
+  {
+    "source_type": "github",
+    "source_name": "freqtrade/TWAPStrategy",
+    "url": "https://github.com/freqtrade/freqtrade-strategies/blob/master/user_data/strategies/TWAPStrategy.py",
+    "raw_data": {
+      "class_name": "TWAPStrategy",
+      "timeframe": "15m",
+      "stoploss": -0.1,
+      "minimal_roi": {
+        "0": 0.02
+      },
+      "indicators": [
+        "RSI"
+      ],
+      "ma_period": null,
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "close_above_ma",
+          "ma": "sma",
+          "period": 200
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "stop": {
+          "rule": "fixed_from_fill",
+          "fraction": 0.1
+        }
+      }
+    }
+  },
+  {
+    "source_type": "github",
+    "source_name": "freqtrade/TrendRiderStrategy",
+    "url": "https://github.com/freqtrade/freqtrade-strategies/blob/master/user_data/strategies/TrendRiderStrategy.py",
+    "raw_data": {
+      "class_name": "TrendRiderStrategy",
+      "timeframe": "1h",
+      "stoploss": -0.06,
+      "minimal_roi": {
+        "0": 0.229,
+        "# 22.9% immediate\n        \"124": 0.136,
+        "# 13.6% after ~2h\n        \"290": 0.044,
+        "# 4.4% after ~5h\n        \"764": 0.0
+      },
+      "indicators": [
+        "SMA",
+        "EMA",
+        "RSI",
+        "BBANDS",
+        "MACD",
+        "ATR",
+        "ADX"
+      ],
+      "ma_period": null,
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "close_above_ma",
+          "ma": "ema",
+          "period": 200
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "stop": {
+          "rule": "fixed_from_fill",
+          "fraction": 0.06
+        }
+      }
+    }
+  },
+  {
+    "source_type": "github",
+    "source_name": "freqtrade/UniversalMACD",
+    "url": "https://github.com/freqtrade/freqtrade-strategies/blob/master/user_data/strategies/UniversalMACD.py",
+    "raw_data": {
+      "class_name": "UniversalMACD",
+      "timeframe": "5m",
+      "stoploss": -0.318,
+      "minimal_roi": {
+        "0": 0.213,
+        "27": 0.099,
+        "60": 0.03,
+        "164": 0.0
+      },
+      "indicators": [
+        "EMA",
+        "RSI",
+        "MACD"
+      ],
+      "ma_period": null,
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "close_above_ma",
+          "ma": "ema",
+          "period": 200
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "stop": {
+          "rule": "fixed_from_fill",
+          "fraction": 0.318
+        }
+      }
+    }
+  },
+  {
+    "source_type": "github",
+    "source_name": "freqtrade/hlhb",
+    "url": "https://github.com/freqtrade/freqtrade-strategies/blob/master/user_data/strategies/hlhb.py",
+    "raw_data": {
+      "class_name": "hlhb",
+      "timeframe": "4h",
+      "stoploss": -0.3211,
+      "minimal_roi": {
+        "0": 0.6225,
+        "703": 0.2187,
+        "2849": 0.0363,
+        "5520": 0.0
+      },
+      "indicators": [
+        "EMA",
+        "RSI",
+        "ADX"
+      ],
+      "ma_period": null,
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "close_above_ma",
+          "ma": "ema",
+          "period": 200
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "stop": {
+          "rule": "fixed_from_fill",
+          "fraction": 0.3211
+        }
+      }
+    }
+  },
+  {
+    "source_type": "github",
+    "source_name": "freqtrade/mabStra",
+    "url": "https://github.com/freqtrade/freqtrade-strategies/blob/master/user_data/strategies/mabStra.py",
+    "raw_data": {
+      "class_name": "mabStra",
+      "timeframe": "4h",
+      "stoploss": -0.128,
+      "minimal_roi": {
+        "0": 0.598,
+        "644": 0.166,
+        "3269": 0.115,
+        "7289": 0.0
+      },
+      "indicators": [
+        "SMA",
+        "RSI"
+      ],
+      "ma_period": null,
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "close_above_ma",
+          "ma": "sma",
+          "period": 200
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "stop": {
+          "rule": "fixed_from_fill",
+          "fraction": 0.128
+        }
+      }
+    }
+  },
+  {
+    "source_type": "github",
+    "source_name": "freqtrade/multi_tf",
+    "url": "https://github.com/freqtrade/freqtrade-strategies/blob/master/user_data/strategies/multi_tf.py",
+    "raw_data": {
+      "class_name": "multi_tf",
+      "timeframe": "5m",
+      "stoploss": -0.1,
+      "minimal_roi": {
+        "0": 0.2
+      },
+      "indicators": [
+        "RSI"
+      ],
+      "ma_period": null,
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "close_above_ma",
+          "ma": "sma",
+          "period": 200
+        },
+        "exit": {
+          "rule": "close_below_or_equal_ma"
+        },
+        "stop": {
+          "rule": "fixed_from_fill",
+          "fraction": 0.1
+        }
+      }
+    }
+  },
+  {
+    "source_type": "github",
+    "source_name": "quant-trading/Options Straddle",
+    "url": "https://github.com/je-suis-tm/quant-trading/blob/master/Options%20Straddle%20backtest.py",
+    "raw_data": {
+      "strategy_type": "volatility",
+      "parameters": {},
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "always_long"
+        },
+        "exit": {
+          "rule": "never"
+        }
+      }
+    }
+  },
+  {
+    "source_type": "github",
+    "source_name": "quant-trading/Pairs Trading",
+    "url": "https://github.com/je-suis-tm/quant-trading/blob/master/Pair%20trading%20backtest.py",
+    "raw_data": {
+      "strategy_type": "statistical_arb",
+      "parameters": {},
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "always_long"
+        },
+        "exit": {
+          "rule": "never"
+        }
+      }
+    }
+  },
+  {
+    "source_type": "github",
+    "source_name": "quant-trading/London Breakout",
+    "url": "https://github.com/je-suis-tm/quant-trading/blob/master/London%20Breakout%20backtest.py",
+    "raw_data": {
+      "strategy_type": "time_breakout",
+      "parameters": {},
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "always_long"
+        },
+        "exit": {
+          "rule": "never"
+        }
+      }
+    }
+  },
+  {
+    "source_type": "github",
+    "source_name": "quant-trading/RSI Divergence",
+    "url": "https://github.com/je-suis-tm/quant-trading/blob/master/RSI%20Pattern%20Recognition%20backtest.py",
+    "raw_data": {
+      "strategy_type": "momentum",
+      "parameters": {},
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "always_long"
+        },
+        "exit": {
+          "rule": "never"
+        }
+      }
+    }
+  },
+  {
+    "source_type": "github",
+    "source_name": "quant-trading/MACD Crossover",
+    "url": "https://github.com/je-suis-tm/quant-trading/blob/master/MACD%20Oscillator%20backtest.py",
+    "raw_data": {
+      "strategy_type": "trend_following",
+      "parameters": {},
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "always_long"
+        },
+        "exit": {
+          "rule": "never"
+        }
+      }
+    }
+  },
+  {
+    "source_type": "github",
+    "source_name": "quant-trading/Parabolic SAR",
+    "url": "https://github.com/je-suis-tm/quant-trading/blob/master/Parabolic%20SAR%20backtest.py",
+    "raw_data": {
+      "strategy_type": "trend_reversal",
+      "parameters": {},
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "always_long"
+        },
+        "exit": {
+          "rule": "never"
+        }
+      }
+    }
+  },
+  {
+    "source_type": "github",
+    "source_name": "quant-trading/Shooting Star Pattern",
+    "url": "https://github.com/je-suis-tm/quant-trading/blob/master/Shooting%20Star%20backtest.py",
+    "raw_data": {
+      "strategy_type": "candlestick",
+      "parameters": {},
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "always_long"
+        },
+        "exit": {
+          "rule": "never"
+        }
+      }
+    }
+  },
+  {
+    "source_type": "github",
+    "source_name": "quant-trading/Awesome Oscillator",
+    "url": "https://github.com/je-suis-tm/quant-trading/blob/master/Awesome%20Oscillator%20backtest.py",
+    "raw_data": {
+      "strategy_type": "momentum",
+      "parameters": {},
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "always_long"
+        },
+        "exit": {
+          "rule": "never"
+        }
+      }
+    }
+  },
+  {
+    "source_type": "github",
+    "source_name": "quant-trading/Dual Thrust",
+    "url": "https://github.com/je-suis-tm/quant-trading/blob/master/Dual%20Thrust%20backtest.py",
+    "raw_data": {
+      "strategy_type": "breakout",
+      "parameters": {},
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "always_long"
+        },
+        "exit": {
+          "rule": "never"
+        }
+      }
+    }
+  },
+  {
+    "source_type": "github",
+    "source_name": "quant-trading/Bollinger Bands",
+    "url": "https://github.com/je-suis-tm/quant-trading/blob/master/Bollinger%20Bands%20Pattern%20Recognition%20backtest.py",
+    "raw_data": {
+      "strategy_type": "mean_reversion",
+      "parameters": {
+        "bb_period": 20
+      },
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "always_long"
+        },
+        "exit": {
+          "rule": "never"
+        }
+      }
+    }
+  },
+  {
+    "source_type": "paper",
+    "source_name": "awesome-systematic-trading/130/30 investing: just another hype or here to stay?",
+    "url": "https://paperswithbacktest.com/strategies/investing-just-another-hype-or-here-to-stay",
+    "raw_data": {
+      "paper_title": "130/30 investing: just another hype or here to stay?",
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "always_long"
+        },
+        "exit": {
+          "rule": "never"
+        }
+      }
+    }
+  },
+  {
+    "source_type": "paper",
+    "source_name": "awesome-systematic-trading/25 years of Dutch IPOs",
+    "url": "https://paperswithbacktest.com/strategies/years-of-dutch-ipos",
+    "raw_data": {
+      "paper_title": "25 years of Dutch IPOs",
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "always_long"
+        },
+        "exit": {
+          "rule": "never"
+        }
+      }
+    }
+  },
+  {
+    "source_type": "paper",
+    "source_name": "awesome-systematic-trading/4-Factor Model for Overnight Returns",
+    "url": "https://paperswithbacktest.com/strategies/4-factor-model-for-overnight-returns",
+    "raw_data": {
+      "paper_title": "4-Factor Model for Overnight Returns",
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "always_long"
+        },
+        "exit": {
+          "rule": "never"
+        }
+      }
+    }
+  },
+  {
+    "source_type": "paper",
+    "source_name": "awesome-systematic-trading/50 Years in PEAD Research",
+    "url": "https://paperswithbacktest.com/strategies/years-in-pead-research",
+    "raw_data": {
+      "paper_title": "50 Years in PEAD Research",
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "always_long"
+        },
+        "exit": {
+          "rule": "never"
+        }
+      }
+    }
+  },
+  {
+    "source_type": "paper",
+    "source_name": "awesome-systematic-trading/A Backtesting Protocol in the Era of Machine Learning",
+    "url": "https://paperswithbacktest.com/strategies/a-backtesting-protocol-in-the-era-of-machine-learning",
+    "raw_data": {
+      "paper_title": "A Backtesting Protocol in the Era of Machine Learning",
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "always_long"
+        },
+        "exit": {
+          "rule": "never"
+        }
+      }
+    }
+  },
+  {
+    "source_type": "paper",
+    "source_name": "awesome-systematic-trading/A Behavioral Factor Model for China A-share Market",
+    "url": "https://paperswithbacktest.com/strategies/a-behavioral-factor-model-for-china-a-share-market",
+    "raw_data": {
+      "paper_title": "A Behavioral Factor Model for China A-share Market",
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "always_long"
+        },
+        "exit": {
+          "rule": "never"
+        }
+      }
+    }
+  },
+  {
+    "source_type": "paper",
+    "source_name": "awesome-systematic-trading/A Better Three-Factor Model That Explains More Anomalies",
+    "url": "https://paperswithbacktest.com/strategies/a-better-three-factor-model-that-explains-more-anomalies",
+    "raw_data": {
+      "paper_title": "A Better Three-Factor Model That Explains More Anomalies",
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "always_long"
+        },
+        "exit": {
+          "rule": "never"
+        }
+      }
+    }
+  },
+  {
+    "source_type": "paper",
+    "source_name": "awesome-systematic-trading/A Case Study in Multiperiod Portfolio Optimization: A Classi",
+    "url": "https://paperswithbacktest.com/strategies/a-case-study-in-multiperiod-portfolio-optimization-a-classic-problem-revisited",
+    "raw_data": {
+      "paper_title": "A Case Study in Multiperiod Portfolio Optimization: A Classic Problem Revisited",
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "always_long"
+        },
+        "exit": {
+          "rule": "never"
+        }
+      }
+    }
+  },
+  {
+    "source_type": "paper",
+    "source_name": "awesome-systematic-trading/A closed-form solution for optimal mean-reverting trading st",
+    "url": "https://paperswithbacktest.com/strategies/a-closed-form-solution-for-optimal-mean-reverting-trading-strategies",
+    "raw_data": {
+      "paper_title": "A closed-form solution for optimal mean-reverting trading strategies",
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "always_long"
+        },
+        "exit": {
+          "rule": "never"
+        }
+      }
+    }
+  },
+  {
+    "source_type": "paper",
+    "source_name": "awesome-systematic-trading/A Combined Signal Approach to Technical Analysis On",
+    "url": "https://paperswithbacktest.com/strategies/a-combined-signal-approach-to-technical-analysis-on",
+    "raw_data": {
+      "paper_title": "A Combined Signal Approach to Technical Analysis On",
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "always_long"
+        },
+        "exit": {
+          "rule": "never"
+        }
+      }
+    }
+  },
+  {
+    "source_type": "paper",
+    "source_name": "awesome-systematic-trading/A comparative analysis of ability of mimicking portfolios in",
+    "url": "https://paperswithbacktest.com/strategies/a-comparative-analysis-of-ability-of-mimicking-portfolios-in-representing-the-background-factors",
+    "raw_data": {
+      "paper_title": "A comparative analysis of ability of mimicking portfolios in representing the background factors",
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "always_long"
+        },
+        "exit": {
+          "rule": "never"
+        }
+      }
+    }
+  },
+  {
+    "source_type": "paper",
+    "source_name": "awesome-systematic-trading/A comparison of the historical performance of rolling bond l",
+    "url": "https://paperswithbacktest.com/strategies/a-comparison-of-the-historical-performance-of-rolling-bond-ladders-and-bond-index-funds",
+    "raw_data": {
+      "paper_title": "A comparison of the historical performance of rolling bond ladders and bond index funds",
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "always_long"
+        },
+        "exit": {
+          "rule": "never"
+        }
+      }
+    }
+  },
+  {
+    "source_type": "paper",
+    "source_name": "awesome-systematic-trading/A Credit-Based Theory of the Currency Risk Premium",
+    "url": "https://paperswithbacktest.com/strategies/a-credit-based-theory-of-the-currency-risk-premium",
+    "raw_data": {
+      "paper_title": "A Credit-Based Theory of the Currency Risk Premium",
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "always_long"
+        },
+        "exit": {
+          "rule": "never"
+        }
+      }
+    }
+  },
+  {
+    "source_type": "paper",
+    "source_name": "awesome-systematic-trading/A Frequency-Specific Factorization to Identify Commonalities",
+    "url": "https://paperswithbacktest.com/strategies/a-frequency-specific-factorization-to-identify-commonalities-with-an-application-to-the-european-bond-markets",
+    "raw_data": {
+      "paper_title": "A Frequency-Specific Factorization to Identify Commonalities with an Application to the European Bond Markets",
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "always_long"
+        },
+        "exit": {
+          "rule": "never"
+        }
+      }
+    }
+  },
+  {
+    "source_type": "paper",
+    "source_name": "awesome-systematic-trading/A Key Rate Approach to Replicating Annuities with U.S. Treas",
+    "url": "https://paperswithbacktest.com/strategies/a-key-rate-approach-to-replicating-annuities-with-u-s-treasury-funds",
+    "raw_data": {
+      "paper_title": "A Key Rate Approach to Replicating Annuities with U.S. Treasury Funds",
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "always_long"
+        },
+        "exit": {
+          "rule": "never"
+        }
+      }
+    }
+  },
+  {
+    "source_type": "paper",
+    "source_name": "awesome-systematic-trading/A research-based approach to fixed income factor portfolio i",
+    "url": "https://paperswithbacktest.com/strategies/a-research-based-approach-to-fixed-income-factor-portfolio-implementation",
+    "raw_data": {
+      "paper_title": "A research-based approach to fixed income factor portfolio implementation",
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "always_long"
+        },
+        "exit": {
+          "rule": "never"
+        }
+      }
+    }
+  },
+  {
+    "source_type": "paper",
+    "source_name": "awesome-systematic-trading/A Sharper Angle on Optimization",
+    "url": "https://paperswithbacktest.com/strategies/a-sharper-angle-on-optimization",
+    "raw_data": {
+      "paper_title": "A Sharper Angle on Optimization",
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "always_long"
+        },
+        "exit": {
+          "rule": "never"
+        }
+      }
+    }
+  },
+  {
+    "source_type": "paper",
+    "source_name": "awesome-systematic-trading/A Study on the Effectiveness of China Bond Market ESG Invest",
+    "url": "https://paperswithbacktest.com/strategies/a-study-on-the-effectiveness-of-china-bond-market-esg-investment-practice",
+    "raw_data": {
+      "paper_title": "A Study on the Effectiveness of China Bond Market ESG Investment Practice",
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "always_long"
+        },
+        "exit": {
+          "rule": "never"
+        }
+      }
+    }
+  },
+  {
+    "source_type": "paper",
+    "source_name": "awesome-systematic-trading/An agent-based model of dynamics in corporate bond trading",
+    "url": "https://paperswithbacktest.com/strategies/an-agent-based-model-of-dynamics-in-corporate-bond-trading",
+    "raw_data": {
+      "paper_title": "An agent-based model of dynamics in corporate bond trading",
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "always_long"
+        },
+        "exit": {
+          "rule": "never"
+        }
+      }
+    }
+  },
+  {
+    "source_type": "paper",
+    "source_name": "awesome-systematic-trading/Are Bond Returns Predictable with Real-Time Macro Data?",
+    "url": "https://paperswithbacktest.com/strategies/are-bond-returns-predictable-with-real-time-macro-data",
+    "raw_data": {
+      "paper_title": "Are Bond Returns Predictable with Real-Time Macro Data?",
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "always_long"
+        },
+        "exit": {
+          "rule": "never"
+        }
+      }
+    }
+  },
+  {
+    "source_type": "paper",
+    "source_name": "awesome-systematic-trading/Are there pricing spillovers within ETFs? Evidence from Emer",
+    "url": "https://paperswithbacktest.com/strategies/are-there-pricing-spillovers-within-etfs-evidence-from-emerging-market-corporate-bonds",
+    "raw_data": {
+      "paper_title": "Are there pricing spillovers within ETFs? Evidence from Emerging Market Corporate Bonds",
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "always_long"
+        },
+        "exit": {
+          "rule": "never"
+        }
+      }
+    }
+  },
+  {
+    "source_type": "paper",
+    "source_name": "awesome-systematic-trading/Asymmetric Violations of the Spanning Hypothesis",
+    "url": "https://paperswithbacktest.com/strategies/asymmetric-violations-of-the-spanning-hypothesis",
+    "raw_data": {
+      "paper_title": "Asymmetric Violations of the Spanning Hypothesis",
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "always_long"
+        },
+        "exit": {
+          "rule": "never"
+        }
+      }
+    }
+  },
+  {
+    "source_type": "paper",
+    "source_name": "awesome-systematic-trading/Banks\u2019 exposure to interest rate risk, their earnings from t",
+    "url": "https://paperswithbacktest.com/strategies/banks-exposure-to-interest-rate-risk-their-earnings-from-term-transformation-and-the-dynamics-of-the-term-structure",
+    "raw_data": {
+      "paper_title": "Banks\u2019 exposure to interest rate risk, their earnings from term transformation, and the dynamics of the term structure",
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "always_long"
+        },
+        "exit": {
+          "rule": "never"
+        }
+      }
+    }
+  },
+  {
+    "source_type": "paper",
+    "source_name": "awesome-systematic-trading/A Trend Factor in Commodity Futures Markets: Any Economic Ga",
+    "url": "https://paperswithbacktest.com/strategies/a-trend-factor-in-commodity-futures-markets-any-economic-gains-from-using-information",
+    "raw_data": {
+      "paper_title": "A Trend Factor in Commodity Futures Markets: Any Economic Gains from Using Information over Investment Horizons?",
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "always_long"
+        },
+        "exit": {
+          "rule": "never"
+        }
+      }
+    }
+  },
+  {
+    "source_type": "paper",
+    "source_name": "awesome-systematic-trading/Alternative Beta Strategies in Commodities",
+    "url": "https://paperswithbacktest.com/strategies/alternative-beta-strategies-in-commodities",
+    "raw_data": {
+      "paper_title": "Alternative Beta Strategies in Commodities",
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "always_long"
+        },
+        "exit": {
+          "rule": "never"
+        }
+      }
+    }
+  },
+  {
+    "source_type": "paper",
+    "source_name": "awesome-systematic-trading/Decomposing Alpha in a Machine-Learning Gold Timing System: ",
+    "url": "https://paperswithbacktest.com/strategies/decomposing-alpha-in-a-machine-learning-gold-timing-system-trend-following-forecast",
+    "raw_data": {
+      "paper_title": "Decomposing Alpha in a Machine-Learning Gold Timing System: Trend Following, Forecast Quality, and the Cost of Look-Ahead Bias",
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "always_long"
+        },
+        "exit": {
+          "rule": "never"
+        }
+      }
+    }
+  },
+  {
+    "source_type": "paper",
+    "source_name": "awesome-systematic-trading/Diversification Return, Portfolio Rebalancing, and the Commo",
+    "url": "https://paperswithbacktest.com/strategies/diversification-return-portfolio-rebalancing-and-the-commodity-return-puzzle",
+    "raw_data": {
+      "paper_title": "Diversification Return, Portfolio Rebalancing, and the Commodity Return Puzzle",
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "always_long"
+        },
+        "exit": {
+          "rule": "never"
+        }
+      }
+    }
+  },
+  {
+    "source_type": "paper",
+    "source_name": "awesome-systematic-trading/Dynamic Regime Strategy for Stress Testing and Optimizing In",
+    "url": "https://paperswithbacktest.com/strategies/dynamic-regime-strategy-for-stress-testing-and-optimizing-institutional-investor-port",
+    "raw_data": {
+      "paper_title": "Dynamic Regime Strategy for Stress Testing and Optimizing Institutional Investor Portfolios",
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "always_long"
+        },
+        "exit": {
+          "rule": "never"
+        }
+      }
+    }
+  },
+  {
+    "source_type": "paper",
+    "source_name": "awesome-systematic-trading/Ensembling ARIMAX Model in Algorithmic Investment Strategies",
+    "url": "https://paperswithbacktest.com/strategies/ensembling-arimax-model-in-algorithmic-investment-strategies-on-commodities-market",
+    "raw_data": {
+      "paper_title": "Ensembling ARIMAX Model in Algorithmic Investment Strategies on Commodities Market",
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "always_long"
+        },
+        "exit": {
+          "rule": "never"
+        }
+      }
+    }
+  },
+  {
+    "source_type": "paper",
+    "source_name": "awesome-systematic-trading/Financialization and Commodity Markets Serial Dependence",
+    "url": "https://paperswithbacktest.com/strategies/financialization-and-commodity-markets-serial-dependence",
+    "raw_data": {
+      "paper_title": "Financialization and Commodity Markets Serial Dependence",
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "always_long"
+        },
+        "exit": {
+          "rule": "never"
+        }
+      }
+    }
+  },
+  {
+    "source_type": "paper",
+    "source_name": "awesome-systematic-trading/Forecasting Crude Oil Prices: Does Global Financial Uncertai",
+    "url": "https://paperswithbacktest.com/strategies/forecasting-crude-oil-prices-does-global-financial-uncertainty-matter",
+    "raw_data": {
+      "paper_title": "Forecasting Crude Oil Prices: Does Global Financial Uncertainty Matter?",
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "always_long"
+        },
+        "exit": {
+          "rule": "never"
+        }
+      }
+    }
+  },
+  {
+    "source_type": "paper",
+    "source_name": "awesome-systematic-trading/Forecasting Real Oil Returns Using a Deep Forest Ensemble Ap",
+    "url": "https://paperswithbacktest.com/strategies/forecasting-real-oil-returns-using-a-deep-forest-ensemble-approach",
+    "raw_data": {
+      "paper_title": "Forecasting Real Oil Returns Using a Deep Forest Ensemble Approach",
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "always_long"
+        },
+        "exit": {
+          "rule": "never"
+        }
+      }
+    }
+  },
+  {
+    "source_type": "paper",
+    "source_name": "awesome-systematic-trading/Gold and Oil Prices: Abnormal Returns, Momentum and Contrari",
+    "url": "https://paperswithbacktest.com/strategies/gold-and-oil-prices-abnormal-returns-momentum-and-contrarian-effects",
+    "raw_data": {
+      "paper_title": "Gold and Oil Prices: Abnormal Returns, Momentum and Contrarian Effects",
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "always_long"
+        },
+        "exit": {
+          "rule": "never"
+        }
+      }
+    }
+  },
+  {
+    "source_type": "paper",
+    "source_name": "awesome-systematic-trading/How Do Portfolio Weighting Schemes Affect Commodity Futures ",
+    "url": "https://paperswithbacktest.com/strategies/miffre-faff-how-do-portfolio-weighting-schemes-affect-commodity-futures-risk-premia",
+    "raw_data": {
+      "paper_title": "How Do Portfolio Weighting Schemes Affect Commodity Futures Risk Premia?",
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "always_long"
+        },
+        "exit": {
+          "rule": "never"
+        }
+      }
+    }
+  },
+  {
+    "source_type": "paper",
+    "source_name": "awesome-systematic-trading/How to Improve Commodity Momentum Using Intra-Market Correla",
+    "url": "https://paperswithbacktest.com/strategies/how-to-improve-commodity-momentum-using-intra-market-correlation",
+    "raw_data": {
+      "paper_title": "How to Improve Commodity Momentum Using Intra-Market Correlation",
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "always_long"
+        },
+        "exit": {
+          "rule": "never"
+        }
+      }
+    }
+  },
+  {
+    "source_type": "paper",
+    "source_name": "awesome-systematic-trading/A Habit-Based Explanation of the Exchange Rate Risk Premium",
+    "url": "https://paperswithbacktest.com/strategies/a-habit-based-explanation-of-the-exchange-rate-risk-premium",
+    "raw_data": {
+      "paper_title": "A Habit-Based Explanation of the Exchange Rate Risk Premium",
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "always_long"
+        },
+        "exit": {
+          "rule": "never"
+        }
+      }
+    }
+  },
+  {
+    "source_type": "paper",
+    "source_name": "awesome-systematic-trading/A Hamiltonian Phase-Space Approach to Foreign Exchange: Phys",
+    "url": "https://paperswithbacktest.com/strategies/a-hamiltonian-phase-space-approach-to-foreign-exchange-physics-based-predictive-distributions-without-curve-fitting",
+    "raw_data": {
+      "paper_title": "A Hamiltonian Phase-Space Approach to Foreign Exchange: Physics-Based Predictive Distributions without Curve Fitting",
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "always_long"
+        },
+        "exit": {
+          "rule": "never"
+        }
+      }
+    }
+  },
+  {
+    "source_type": "paper",
+    "source_name": "awesome-systematic-trading/A Liquidity-Based Resolution of the Uncovered Interest Parit",
+    "url": "https://paperswithbacktest.com/strategies/a-liquidity-based-resolution-of-the-uncovered-interest-parity-puzzle",
+    "raw_data": {
+      "paper_title": "A Liquidity-Based Resolution of the Uncovered Interest Parity Puzzle",
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "always_long"
+        },
+        "exit": {
+          "rule": "never"
+        }
+      }
+    }
+  },
+  {
+    "source_type": "paper",
+    "source_name": "awesome-systematic-trading/A Low-Risk Strategy based on Higher Moments in Currency Mark",
+    "url": "https://paperswithbacktest.com/strategies/a-low-risk-strategy-based-on-higher-moments-in-currency-markets",
+    "raw_data": {
+      "paper_title": "A Low-Risk Strategy based on Higher Moments in Currency Markets",
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "always_long"
+        },
+        "exit": {
+          "rule": "never"
+        }
+      }
+    }
+  },
+  {
+    "source_type": "paper",
+    "source_name": "awesome-systematic-trading/A Multi-Strategy Approach to Trading Foreign Exchange Future",
+    "url": "https://paperswithbacktest.com/strategies/a-multi-strategy-approach-to-trading-foreign-exchange-futures",
+    "raw_data": {
+      "paper_title": "A Multi-Strategy Approach to Trading Foreign Exchange Futures",
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "always_long"
+        },
+        "exit": {
+          "rule": "never"
+        }
+      }
+    }
+  },
+  {
+    "source_type": "paper",
+    "source_name": "awesome-systematic-trading/A Test of Momentum Trading Strategies in Foreign Exchange Ma",
+    "url": "https://paperswithbacktest.com/strategies/a-test-of-momentum-trading-strategies-in-foreign-exchange-markets-evidence-from-the-g",
+    "raw_data": {
+      "paper_title": "A Test of Momentum Trading Strategies in Foreign Exchange Markets",
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "always_long"
+        },
+        "exit": {
+          "rule": "never"
+        }
+      }
+    }
+  },
+  {
+    "source_type": "paper",
+    "source_name": "awesome-systematic-trading/Algorithmic Trading Model for Manifold Learning in FX",
+    "url": "https://paperswithbacktest.com/strategies/algorithmic-trading-model-for-manifold-learning-in-fx",
+    "raw_data": {
+      "paper_title": "Algorithmic Trading Model for Manifold Learning in FX",
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "always_long"
+        },
+        "exit": {
+          "rule": "never"
+        }
+      }
+    }
+  },
+  {
+    "source_type": "paper",
+    "source_name": "awesome-systematic-trading/Alpha Asymmetry in Foreign Exchange Markets An Investigation",
+    "url": "https://paperswithbacktest.com/strategies/alpha-asymmetry-in-foreign-exchange-markets-an-investigation-of-exploitability",
+    "raw_data": {
+      "paper_title": "Alpha Asymmetry in Foreign Exchange Markets An Investigation of Exploitability",
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "always_long"
+        },
+        "exit": {
+          "rule": "never"
+        }
+      }
+    }
+  },
+  {
+    "source_type": "paper",
+    "source_name": "awesome-systematic-trading/An Interpretation of Carry Trade Profitability",
+    "url": "https://paperswithbacktest.com/strategies/an-interpretation-of-carry-trade-profitability",
+    "raw_data": {
+      "paper_title": "An Interpretation of Carry Trade Profitability",
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "always_long"
+        },
+        "exit": {
+          "rule": "never"
+        }
+      }
+    }
+  },
+  {
+    "source_type": "paper",
+    "source_name": "awesome-systematic-trading/Analyst Forecasts and Currency Markets",
+    "url": "https://paperswithbacktest.com/strategies/analyst-forecasts-and-currency-markets",
+    "raw_data": {
+      "paper_title": "Analyst Forecasts and Currency Markets",
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "always_long"
+        },
+        "exit": {
+          "rule": "never"
+        }
+      }
+    }
+  },
+  {
+    "source_type": "paper",
+    "source_name": "awesome-systematic-trading/ANANTA: A Systematic Quantitative FX Trading Strategy",
+    "url": "https://paperswithbacktest.com/strategies/a-systematic-quantitative-fx-trading-strategy",
+    "raw_data": {
+      "paper_title": "ANANTA: A Systematic Quantitative FX Trading Strategy",
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "always_long"
+        },
+        "exit": {
+          "rule": "never"
+        }
+      }
+    }
+  },
+  {
+    "source_type": "paper",
+    "source_name": "awesome-systematic-trading/Anatomy of Alpha Illusion in Daily FX Markets",
+    "url": "https://paperswithbacktest.com/strategies/anatomy-of-alpha-illusion-in-daily-fx-markets",
+    "raw_data": {
+      "paper_title": "Anatomy of Alpha Illusion in Daily FX Markets",
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "always_long"
+        },
+        "exit": {
+          "rule": "never"
+        }
+      }
+    }
+  },
+  {
+    "source_type": "paper",
+    "source_name": "awesome-systematic-trading/A Filtered-Label Calibrated XGBoost Framework with Walk-Forw",
+    "url": "https://paperswithbacktest.com/strategies/a-filtered-label-calibrated-xgboost-framework-with-walk-forward-validation-for-robust",
+    "raw_data": {
+      "paper_title": "A Filtered-Label Calibrated XGBoost Framework with Walk-Forward Validation for Robust Bitcoin Direction Prediction",
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "always_long"
+        },
+        "exit": {
+          "rule": "never"
+        }
+      }
+    }
+  },
+  {
+    "source_type": "paper",
+    "source_name": "awesome-systematic-trading/A Prospect Theory Model for Predicting Cryptocurrency Return",
+    "url": "https://paperswithbacktest.com/strategies/a-prospect-theory-model-for-predicting-cryptocurrency-returns",
+    "raw_data": {
+      "paper_title": "A Prospect Theory Model for Predicting Cryptocurrency Returns",
+      "spec": {
+        "schema_version": 1,
+        "entry": {
+          "rule": "always_long"
+        },
+        "exit": {
+          "rule": "never"
+        }
+      }
+    }
+  }
+]

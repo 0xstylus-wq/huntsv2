@@ -1,0 +1,976 @@
+{
+  "metadata": {
+    "generated_at": "2026-12-09T14:33:27.985037",
+    "total_local_strategies": 100,
+    "total_external_strategies": 86,
+    "sources": [
+      "research.db",
+      "freqtrade-strategies",
+      "quant-trading",
+      "awesome-systematic-trading"
+    ]
+  },
+  "local_strategies_analysis": {
+    "top_10_by_return": [
+      {
+        "rank": 22,
+        "strategy_id": "0177e660dade8422",
+        "config_hash": "0177e660dade8422",
+        "total_return_pct": 184.0467,
+        "cagr": 0.0,
+        "sharpe_ratio": 0.0,
+        "max_drawdown_pct": 13.8084,
+        "win_rate": 0.0,
+        "n_trades": 86,
+        "volatility": 0.0,
+        "status": "success",
+        "return_dd_ratio": 13.328604327800468
+      },
+      {
+        "rank": 24,
+        "strategy_id": "d5b4cea40dfaf273",
+        "config_hash": "d5b4cea40dfaf273",
+        "total_return_pct": 182.142,
+        "cagr": 0.0,
+        "sharpe_ratio": 0.0,
+        "max_drawdown_pct": 15.4184,
+        "win_rate": 0.0,
+        "n_trades": 82,
+        "volatility": 0.0,
+        "status": "success",
+        "return_dd_ratio": 11.813288019509157
+      },
+      {
+        "rank": 21,
+        "strategy_id": "6449626b61eeeb5e",
+        "config_hash": "6449626b61eeeb5e",
+        "total_return_pct": 180.9151,
+        "cagr": 0.0,
+        "sharpe_ratio": 0.0,
+        "max_drawdown_pct": 15.8327,
+        "win_rate": 0.0,
+        "n_trades": 82,
+        "volatility": 0.0,
+        "status": "success",
+        "return_dd_ratio": 11.426673909061625
+      },
+      {
+        "rank": 25,
+        "strategy_id": "df3aa39621f2a0b0",
+        "config_hash": "df3aa39621f2a0b0",
+        "total_return_pct": 180.9151,
+        "cagr": 0.0,
+        "sharpe_ratio": 0.0,
+        "max_drawdown_pct": 15.8327,
+        "win_rate": 0.0,
+        "n_trades": 82,
+        "volatility": 0.0,
+        "status": "success",
+        "return_dd_ratio": 11.426673909061625
+      },
+      {
+        "rank": 44,
+        "strategy_id": "3a6d8950d7a93d20",
+        "config_hash": "3a6d8950d7a93d20",
+        "total_return_pct": 158.8074,
+        "cagr": 0.0,
+        "sharpe_ratio": 0.0,
+        "max_drawdown_pct": 19.4254,
+        "win_rate": 0.0,
+        "n_trades": 52,
+        "volatility": 0.0,
+        "status": "success",
+        "return_dd_ratio": 8.175244782604219
+      },
+      {
+        "rank": 43,
+        "strategy_id": "bcd1ad54f8b190af",
+        "config_hash": "bcd1ad54f8b190af",
+        "total_return_pct": 154.7857,
+        "cagr": 0.0,
+        "sharpe_ratio": 0.0,
+        "max_drawdown_pct": 20.2061,
+        "win_rate": 0.0,
+        "n_trades": 50,
+        "volatility": 0.0,
+        "status": "success",
+        "return_dd_ratio": 7.6603451432983105
+      },
+      {
+        "rank": 39,
+        "strategy_id": "e3ea283477141850",
+        "config_hash": "e3ea283477141850",
+        "total_return_pct": 152.264,
+        "cagr": 0.0,
+        "sharpe_ratio": 0.0,
+        "max_drawdown_pct": 18.7547,
+        "win_rate": 0.0,
+        "n_trades": 50,
+        "volatility": 0.0,
+        "status": "success",
+        "return_dd_ratio": 8.118711576298208
+      },
+      {
+        "rank": 45,
+        "strategy_id": "34a18817588003f9",
+        "config_hash": "34a18817588003f9",
+        "total_return_pct": 152.264,
+        "cagr": 0.0,
+        "sharpe_ratio": 0.0,
+        "max_drawdown_pct": 18.7547,
+        "win_rate": 0.0,
+        "n_trades": 50,
+        "volatility": 0.0,
+        "status": "success",
+        "return_dd_ratio": 8.118711576298208
+      },
+      {
+        "rank": 42,
+        "strategy_id": "d9a67f160bbb1028",
+        "config_hash": "d9a67f160bbb1028",
+        "total_return_pct": 146.2356,
+        "cagr": 0.0,
+        "sharpe_ratio": 0.0,
+        "max_drawdown_pct": 20.6845,
+        "win_rate": 0.0,
+        "n_trades": 78,
+        "volatility": 0.0,
+        "status": "success",
+        "return_dd_ratio": 7.069815562377626
+      },
+      {
+        "rank": 33,
+        "strategy_id": "e0ae454bcbaba78e",
+        "config_hash": "e0ae454bcbaba78e",
+        "total_return_pct": 140.2632,
+        "cagr": 0.0,
+        "sharpe_ratio": 0.0,
+        "max_drawdown_pct": 18.5189,
+        "win_rate": 0.0,
+        "n_trades": 96,
+        "volatility": 0.0,
+        "status": "success",
+        "return_dd_ratio": 7.574056774430448
+      }
+    ],
+    "top_10_by_risk_adjusted": [
+      {
+        "rank": 22,
+        "strategy_id": "0177e660dade8422",
+        "config_hash": "0177e660dade8422",
+        "total_return_pct": 184.0467,
+        "cagr": 0.0,
+        "sharpe_ratio": 0.0,
+        "max_drawdown_pct": 13.8084,
+        "win_rate": 0.0,
+        "n_trades": 86,
+        "volatility": 0.0,
+        "status": "success",
+        "return_dd_ratio": 13.328604327800468
+      },
+      {
+        "rank": 24,
+        "strategy_id": "d5b4cea40dfaf273",
+        "config_hash": "d5b4cea40dfaf273",
+        "total_return_pct": 182.142,
+        "cagr": 0.0,
+        "sharpe_ratio": 0.0,
+        "max_drawdown_pct": 15.4184,
+        "win_rate": 0.0,
+        "n_trades": 82,
+        "volatility": 0.0,
+        "status": "success",
+        "return_dd_ratio": 11.813288019509157
+      },
+      {
+        "rank": 21,
+        "strategy_id": "6449626b61eeeb5e",
+        "config_hash": "6449626b61eeeb5e",
+        "total_return_pct": 180.9151,
+        "cagr": 0.0,
+        "sharpe_ratio": 0.0,
+        "max_drawdown_pct": 15.8327,
+        "win_rate": 0.0,
+        "n_trades": 82,
+        "volatility": 0.0,
+        "status": "success",
+        "return_dd_ratio": 11.426673909061625
+      },
+      {
+        "rank": 25,
+        "strategy_id": "df3aa39621f2a0b0",
+        "config_hash": "df3aa39621f2a0b0",
+        "total_return_pct": 180.9151,
+        "cagr": 0.0,
+        "sharpe_ratio": 0.0,
+        "max_drawdown_pct": 15.8327,
+        "win_rate": 0.0,
+        "n_trades": 82,
+        "volatility": 0.0,
+        "status": "success",
+        "return_dd_ratio": 11.426673909061625
+      },
+      {
+        "rank": 44,
+        "strategy_id": "3a6d8950d7a93d20",
+        "config_hash": "3a6d8950d7a93d20",
+        "total_return_pct": 158.8074,
+        "cagr": 0.0,
+        "sharpe_ratio": 0.0,
+        "max_drawdown_pct": 19.4254,
+        "win_rate": 0.0,
+        "n_trades": 52,
+        "volatility": 0.0,
+        "status": "success",
+        "return_dd_ratio": 8.175244782604219
+      },
+      {
+        "rank": 39,
+        "strategy_id": "e3ea283477141850",
+        "config_hash": "e3ea283477141850",
+        "total_return_pct": 152.264,
+        "cagr": 0.0,
+        "sharpe_ratio": 0.0,
+        "max_drawdown_pct": 18.7547,
+        "win_rate": 0.0,
+        "n_trades": 50,
+        "volatility": 0.0,
+        "status": "success",
+        "return_dd_ratio": 8.118711576298208
+      },
+      {
+        "rank": 45,
+        "strategy_id": "34a18817588003f9",
+        "config_hash": "34a18817588003f9",
+        "total_return_pct": 152.264,
+        "cagr": 0.0,
+        "sharpe_ratio": 0.0,
+        "max_drawdown_pct": 18.7547,
+        "win_rate": 0.0,
+        "n_trades": 50,
+        "volatility": 0.0,
+        "status": "success",
+        "return_dd_ratio": 8.118711576298208
+      },
+      {
+        "rank": 43,
+        "strategy_id": "bcd1ad54f8b190af",
+        "config_hash": "bcd1ad54f8b190af",
+        "total_return_pct": 154.7857,
+        "cagr": 0.0,
+        "sharpe_ratio": 0.0,
+        "max_drawdown_pct": 20.2061,
+        "win_rate": 0.0,
+        "n_trades": 50,
+        "volatility": 0.0,
+        "status": "success",
+        "return_dd_ratio": 7.6603451432983105
+      },
+      {
+        "rank": 33,
+        "strategy_id": "e0ae454bcbaba78e",
+        "config_hash": "e0ae454bcbaba78e",
+        "total_return_pct": 140.2632,
+        "cagr": 0.0,
+        "sharpe_ratio": 0.0,
+        "max_drawdown_pct": 18.5189,
+        "win_rate": 0.0,
+        "n_trades": 96,
+        "volatility": 0.0,
+        "status": "success",
+        "return_dd_ratio": 7.574056774430448
+      },
+      {
+        "rank": 42,
+        "strategy_id": "d9a67f160bbb1028",
+        "config_hash": "d9a67f160bbb1028",
+        "total_return_pct": 146.2356,
+        "cagr": 0.0,
+        "sharpe_ratio": 0.0,
+        "max_drawdown_pct": 20.6845,
+        "win_rate": 0.0,
+        "n_trades": 78,
+        "volatility": 0.0,
+        "status": "success",
+        "return_dd_ratio": 7.069815562377626
+      }
+    ],
+    "characteristics": {
+      "total_strategies": 100,
+      "ma_types": [
+        "SMA",
+        "EMA"
+      ],
+      "periods": [
+        20,
+        50,
+        100,
+        150,
+        200
+      ],
+      "filters": [
+        "none",
+        "volume_20d"
+      ],
+      "stops": [
+        "none",
+        "1%",
+        "2%",
+        "3%",
+        "5%"
+      ],
+      "best_return": 184.0467,
+      "median_return": 42.544450000000005
+    }
+  },
+  "external_strategies_analysis": {
+    "freqtrade_sample": [
+      {
+        "source_type": "github",
+        "source_name": "freqtrade/AlmgrenChrissStrategy",
+        "url": "https://github.com/freqtrade/freqtrade-strategies/blob/master/user_data/strategies/AlmgrenChrissStrategy.py",
+        "raw_data": {
+          "class_name": "AlmgrenChrissStrategy",
+          "timeframe": "15m",
+          "stoploss": -0.1,
+          "minimal_roi": {
+            "0": 0.02
+          },
+          "indicators": [
+            "SMA",
+            "RSI"
+          ],
+          "ma_period": null,
+          "spec": {
+            "schema_version": 1,
+            "entry": {
+              "rule": "close_above_ma",
+              "ma": "sma",
+              "period": 200
+            },
+            "exit": {
+              "rule": "close_below_or_equal_ma"
+            },
+            "stop": {
+              "rule": "fixed_from_fill",
+              "fraction": 0.1
+            }
+          }
+        }
+      },
+      {
+        "source_type": "github",
+        "source_name": "freqtrade/Bandtastic",
+        "url": "https://github.com/freqtrade/freqtrade-strategies/blob/master/user_data/strategies/Bandtastic.py",
+        "raw_data": {
+          "class_name": "Bandtastic",
+          "timeframe": "15m",
+          "stoploss": -0.345,
+          "minimal_roi": {
+            "0": 0.162,
+            "69": 0.097,
+            "229": 0.061,
+            "566": 0.0
+          },
+          "indicators": [
+            "EMA",
+            "RSI",
+            "BBANDS"
+          ],
+          "ma_period": null,
+          "spec": {
+            "schema_version": 1,
+            "entry": {
+              "rule": "close_above_ma",
+              "ma": "ema",
+              "period": 200
+            },
+            "exit": {
+              "rule": "close_below_or_equal_ma"
+            },
+            "stop": {
+              "rule": "fixed_from_fill",
+              "fraction": 0.345
+            }
+          }
+        }
+      },
+      {
+        "source_type": "github",
+        "source_name": "freqtrade/BreakEven",
+        "url": "https://github.com/freqtrade/freqtrade-strategies/blob/master/user_data/strategies/BreakEven.py",
+        "raw_data": {
+          "class_name": "BreakEven",
+          "timeframe": "5m",
+          "stoploss": -0.05,
+          "minimal_roi": {
+            "0": 0.0
+          },
+          "indicators": [
+            "RSI"
+          ],
+          "ma_period": null,
+          "spec": {
+            "schema_version": 1,
+            "entry": {
+              "rule": "close_above_ma",
+              "ma": "sma",
+              "period": 200
+            },
+            "exit": {
+              "rule": "close_below_or_equal_ma"
+            },
+            "stop": {
+              "rule": "fixed_from_fill",
+              "fraction": 0.05
+            }
+          }
+        }
+      },
+      {
+        "source_type": "github",
+        "source_name": "freqtrade/CustomStoplossWithPSAR",
+        "url": "https://github.com/freqtrade/freqtrade-strategies/blob/master/user_data/strategies/CustomStoplossWithPSAR.py",
+        "raw_data": {
+          "class_name": "CustomStoplossWithPSAR",
+          "timeframe": "1h",
+          "stoploss": -0.2,
+          "minimal_roi": {},
+          "indicators": [
+            "RSI"
+          ],
+          "ma_period": null,
+          "spec": {
+            "schema_version": 1,
+            "entry": {
+              "rule": "close_above_ma",
+              "ma": "sma",
+              "period": 200
+            },
+            "exit": {
+              "rule": "close_below_or_equal_ma"
+            },
+            "stop": {
+              "rule": "fixed_from_fill",
+              "fraction": 0.2
+            }
+          }
+        }
+      },
+      {
+        "source_type": "github",
+        "source_name": "freqtrade/Diamond",
+        "url": "https://github.com/freqtrade/freqtrade-strategies/blob/master/user_data/strategies/Diamond.py",
+        "raw_data": {
+          "class_name": "Diamond",
+          "timeframe": "5m",
+          "stoploss": -0.271,
+          "minimal_roi": {
+            "0": 0.242,
+            "13": 0.044,
+            "51": 0.02,
+            "170": 0.0
+          },
+          "indicators": [
+            "SMA",
+            "RSI"
+          ],
+          "ma_period": null,
+          "spec": {
+            "schema_version": 1,
+            "entry": {
+              "rule": "close_above_ma",
+              "ma": "sma",
+              "period": 200
+            },
+            "exit": {
+              "rule": "close_below_or_equal_ma"
+            },
+            "stop": {
+              "rule": "fixed_from_fill",
+              "fraction": 0.271
+            }
+          }
+        }
+      },
+      {
+        "source_type": "github",
+        "source_name": "freqtrade/FixedRiskRewardLoss",
+        "url": "https://github.com/freqtrade/freqtrade-strategies/blob/master/user_data/strategies/FixedRiskRewardLoss.py",
+        "raw_data": {
+          "class_name": "FixedRiskRewardLoss",
+          "timeframe": "5m",
+          "stoploss": -0.9,
+          "minimal_roi": {},
+          "indicators": [
+            "RSI",
+            "ATR"
+          ],
+          "ma_period": null,
+          "spec": {
+            "schema_version": 1,
+            "entry": {
+              "rule": "close_above_ma",
+              "ma": "sma",
+              "period": 200
+            },
+            "exit": {
+              "rule": "close_below_or_equal_ma"
+            },
+            "stop": {
+              "rule": "fixed_from_fill",
+              "fraction": 0.9
+            }
+          }
+        }
+      },
+      {
+        "source_type": "github",
+        "source_name": "freqtrade/GodStra",
+        "url": "https://github.com/freqtrade/freqtrade-strategies/blob/master/user_data/strategies/GodStra.py",
+        "raw_data": {
+          "class_name": "GodStra",
+          "timeframe": "12h",
+          "stoploss": -0.34549,
+          "minimal_roi": {
+            "0": 0.3556,
+            "4818": 0.21275,
+            "6395": 0.09024,
+            "22372": 0.0
+          },
+          "indicators": [
+            "RSI"
+          ],
+          "ma_period": null,
+          "spec": {
+            "schema_version": 1,
+            "entry": {
+              "rule": "close_above_ma",
+              "ma": "sma",
+              "period": 200
+            },
+            "exit": {
+              "rule": "close_below_or_equal_ma"
+            },
+            "stop": {
+              "rule": "fixed_from_fill",
+              "fraction": 0.34549
+            }
+          }
+        }
+      },
+      {
+        "source_type": "github",
+        "source_name": "freqtrade/Heracles",
+        "url": "https://github.com/freqtrade/freqtrade-strategies/blob/master/user_data/strategies/Heracles.py",
+        "raw_data": {
+          "class_name": "Heracles",
+          "timeframe": "4h",
+          "stoploss": -0.256,
+          "minimal_roi": {
+            "0": 0.598,
+            "644": 0.166,
+            "3269": 0.115,
+            "7289": 0.0
+          },
+          "indicators": [
+            "RSI",
+            "ATR"
+          ],
+          "ma_period": null,
+          "spec": {
+            "schema_version": 1,
+            "entry": {
+              "rule": "close_above_ma",
+              "ma": "sma",
+              "period": 200
+            },
+            "exit": {
+              "rule": "close_below_or_equal_ma"
+            },
+            "stop": {
+              "rule": "fixed_from_fill",
+              "fraction": 0.256
+            }
+          }
+        }
+      },
+      {
+        "source_type": "github",
+        "source_name": "freqtrade/HourBasedStrategy",
+        "url": "https://github.com/freqtrade/freqtrade-strategies/blob/master/user_data/strategies/HourBasedStrategy.py",
+        "raw_data": {
+          "class_name": "HourBasedStrategy",
+          "timeframe": "1h",
+          "stoploss": -0.292,
+          "minimal_roi": {
+            "0": 0.18,
+            "171": 0.155,
+            "315": 0.075,
+            "1035": 0.0
+          },
+          "indicators": [
+            "RSI"
+          ],
+          "ma_period": null,
+          "spec": {
+            "schema_version": 1,
+            "entry": {
+              "rule": "close_above_ma",
+              "ma": "sma",
+              "period": 200
+            },
+            "exit": {
+              "rule": "close_below_or_equal_ma"
+            },
+            "stop": {
+              "rule": "fixed_from_fill",
+              "fraction": 0.292
+            }
+          }
+        }
+      },
+      {
+        "source_type": "github",
+        "source_name": "freqtrade/InformativeSample",
+        "url": "https://github.com/freqtrade/freqtrade-strategies/blob/master/user_data/strategies/InformativeSample.py",
+        "raw_data": {
+          "class_name": "InformativeSample",
+          "timeframe": "5m",
+          "stoploss": -0.1,
+          "minimal_roi": {
+            "60": 0.01,
+            "30": 0.03,
+            "20": 0.04,
+            "0": 0.05
+          },
+          "indicators": [
+            "SMA",
+            "EMA",
+            "RSI"
+          ],
+          "ma_period": 20,
+          "spec": {
+            "schema_version": 1,
+            "entry": {
+              "rule": "close_above_ma",
+              "ma": "ema",
+              "period": 20
+            },
+            "exit": {
+              "rule": "close_below_or_equal_ma"
+            },
+            "stop": {
+              "rule": "fixed_from_fill",
+              "fraction": 0.1
+            }
+          }
+        }
+      }
+    ],
+    "quant_trading_sample": [
+      {
+        "source_type": "github",
+        "source_name": "quant-trading/Options Straddle",
+        "url": "https://github.com/je-suis-tm/quant-trading/blob/master/Options%20Straddle%20backtest.py",
+        "raw_data": {
+          "strategy_type": "volatility",
+          "parameters": {},
+          "spec": {
+            "schema_version": 1,
+            "entry": {
+              "rule": "always_long"
+            },
+            "exit": {
+              "rule": "never"
+            }
+          }
+        }
+      },
+      {
+        "source_type": "github",
+        "source_name": "quant-trading/Pairs Trading",
+        "url": "https://github.com/je-suis-tm/quant-trading/blob/master/Pair%20trading%20backtest.py",
+        "raw_data": {
+          "strategy_type": "statistical_arb",
+          "parameters": {},
+          "spec": {
+            "schema_version": 1,
+            "entry": {
+              "rule": "always_long"
+            },
+            "exit": {
+              "rule": "never"
+            }
+          }
+        }
+      },
+      {
+        "source_type": "github",
+        "source_name": "quant-trading/London Breakout",
+        "url": "https://github.com/je-suis-tm/quant-trading/blob/master/London%20Breakout%20backtest.py",
+        "raw_data": {
+          "strategy_type": "time_breakout",
+          "parameters": {},
+          "spec": {
+            "schema_version": 1,
+            "entry": {
+              "rule": "always_long"
+            },
+            "exit": {
+              "rule": "never"
+            }
+          }
+        }
+      },
+      {
+        "source_type": "github",
+        "source_name": "quant-trading/RSI Divergence",
+        "url": "https://github.com/je-suis-tm/quant-trading/blob/master/RSI%20Pattern%20Recognition%20backtest.py",
+        "raw_data": {
+          "strategy_type": "momentum",
+          "parameters": {},
+          "spec": {
+            "schema_version": 1,
+            "entry": {
+              "rule": "always_long"
+            },
+            "exit": {
+              "rule": "never"
+            }
+          }
+        }
+      },
+      {
+        "source_type": "github",
+        "source_name": "quant-trading/MACD Crossover",
+        "url": "https://github.com/je-suis-tm/quant-trading/blob/master/MACD%20Oscillator%20backtest.py",
+        "raw_data": {
+          "strategy_type": "trend_following",
+          "parameters": {},
+          "spec": {
+            "schema_version": 1,
+            "entry": {
+              "rule": "always_long"
+            },
+            "exit": {
+              "rule": "never"
+            }
+          }
+        }
+      }
+    ],
+    "papers_sample": [
+      {
+        "source_type": "paper",
+        "source_name": "awesome-systematic-trading/130/30 investing: just another hype or here to stay?",
+        "url": "https://paperswithbacktest.com/strategies/investing-just-another-hype-or-here-to-stay",
+        "raw_data": {
+          "paper_title": "130/30 investing: just another hype or here to stay?",
+          "spec": {
+            "schema_version": 1,
+            "entry": {
+              "rule": "always_long"
+            },
+            "exit": {
+              "rule": "never"
+            }
+          }
+        }
+      },
+      {
+        "source_type": "paper",
+        "source_name": "awesome-systematic-trading/25 years of Dutch IPOs",
+        "url": "https://paperswithbacktest.com/strategies/years-of-dutch-ipos",
+        "raw_data": {
+          "paper_title": "25 years of Dutch IPOs",
+          "spec": {
+            "schema_version": 1,
+            "entry": {
+              "rule": "always_long"
+            },
+            "exit": {
+              "rule": "never"
+            }
+          }
+        }
+      },
+      {
+        "source_type": "paper",
+        "source_name": "awesome-systematic-trading/4-Factor Model for Overnight Returns",
+        "url": "https://paperswithbacktest.com/strategies/4-factor-model-for-overnight-returns",
+        "raw_data": {
+          "paper_title": "4-Factor Model for Overnight Returns",
+          "spec": {
+            "schema_version": 1,
+            "entry": {
+              "rule": "always_long"
+            },
+            "exit": {
+              "rule": "never"
+            }
+          }
+        }
+      },
+      {
+        "source_type": "paper",
+        "source_name": "awesome-systematic-trading/50 Years in PEAD Research",
+        "url": "https://paperswithbacktest.com/strategies/years-in-pead-research",
+        "raw_data": {
+          "paper_title": "50 Years in PEAD Research",
+          "spec": {
+            "schema_version": 1,
+            "entry": {
+              "rule": "always_long"
+            },
+            "exit": {
+              "rule": "never"
+            }
+          }
+        }
+      },
+      {
+        "source_type": "paper",
+        "source_name": "awesome-systematic-trading/A Backtesting Protocol in the Era of Machine Learning",
+        "url": "https://paperswithbacktest.com/strategies/a-backtesting-protocol-in-the-era-of-machine-learning",
+        "raw_data": {
+          "paper_title": "A Backtesting Protocol in the Era of Machine Learning",
+          "spec": {
+            "schema_version": 1,
+            "entry": {
+              "rule": "always_long"
+            },
+            "exit": {
+              "rule": "never"
+            }
+          }
+        }
+      },
+      {
+        "source_type": "paper",
+        "source_name": "awesome-systematic-trading/A Behavioral Factor Model for China A-share Market",
+        "url": "https://paperswithbacktest.com/strategies/a-behavioral-factor-model-for-china-a-share-market",
+        "raw_data": {
+          "paper_title": "A Behavioral Factor Model for China A-share Market",
+          "spec": {
+            "schema_version": 1,
+            "entry": {
+              "rule": "always_long"
+            },
+            "exit": {
+              "rule": "never"
+            }
+          }
+        }
+      },
+      {
+        "source_type": "paper",
+        "source_name": "awesome-systematic-trading/A Better Three-Factor Model That Explains More Anomalies",
+        "url": "https://paperswithbacktest.com/strategies/a-better-three-factor-model-that-explains-more-anomalies",
+        "raw_data": {
+          "paper_title": "A Better Three-Factor Model That Explains More Anomalies",
+          "spec": {
+            "schema_version": 1,
+            "entry": {
+              "rule": "always_long"
+            },
+            "exit": {
+              "rule": "never"
+            }
+          }
+        }
+      },
+      {
+        "source_type": "paper",
+        "source_name": "awesome-systematic-trading/A Case Study in Multiperiod Portfolio Optimization: A Classi",
+        "url": "https://paperswithbacktest.com/strategies/a-case-study-in-multiperiod-portfolio-optimization-a-classic-problem-revisited",
+        "raw_data": {
+          "paper_title": "A Case Study in Multiperiod Portfolio Optimization: A Classic Problem Revisited",
+          "spec": {
+            "schema_version": 1,
+            "entry": {
+              "rule": "always_long"
+            },
+            "exit": {
+              "rule": "never"
+            }
+          }
+        }
+      },
+      {
+        "source_type": "paper",
+        "source_name": "awesome-systematic-trading/A closed-form solution for optimal mean-reverting trading st",
+        "url": "https://paperswithbacktest.com/strategies/a-closed-form-solution-for-optimal-mean-reverting-trading-strategies",
+        "raw_data": {
+          "paper_title": "A closed-form solution for optimal mean-reverting trading strategies",
+          "spec": {
+            "schema_version": 1,
+            "entry": {
+              "rule": "always_long"
+            },
+            "exit": {
+              "rule": "never"
+            }
+          }
+        }
+      },
+      {
+        "source_type": "paper",
+        "source_name": "awesome-systematic-trading/A Combined Signal Approach to Technical Analysis On",
+        "url": "https://paperswithbacktest.com/strategies/a-combined-signal-approach-to-technical-analysis-on",
+        "raw_data": {
+          "paper_title": "A Combined Signal Approach to Technical Analysis On",
+          "spec": {
+            "schema_version": 1,
+            "entry": {
+              "rule": "always_long"
+            },
+            "exit": {
+              "rule": "never"
+            }
+          }
+        }
+      }
+    ],
+    "characteristics": {
+      "freqtrade_count": 27,
+      "quant_trading_count": 10,
+      "papers_count": 49,
+      "indicator_types": [
+        "MACD",
+        "SMA",
+        "RSI",
+        "EMA",
+        "ADX",
+        "BBANDS",
+        "ATR"
+      ],
+      "timeframes": [
+        "1d",
+        "12h",
+        "4h",
+        "5m",
+        "15m",
+        "1h"
+      ]
+    }
+  },
+  "recommendations": [
+    {
+      "category": "Implementaci\u00f3n inmediata",
+      "items": [
+        "Ensemble de top 10 estrategias locales con risk parity",
+        "Adaptar FreqTrade strategies a daily timeframe",
+        "Backtest de Pair Trading y London Breakout"
+      ]
+    },
+    {
+      "category": "Investigaci\u00f3n futura",
+      "items": [
+        "Replicar 5 papers acad\u00e9micos seleccionados",
+        "Explorar machine learning para optimizaci\u00f3n din\u00e1mica",
+        "Integrar se\u00f1ales de sentimiento (PCR, Twitter)"
+      ]
+    }
+  ]
+}
