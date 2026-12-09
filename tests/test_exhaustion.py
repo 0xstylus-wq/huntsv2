@@ -380,8 +380,12 @@ class TestNoMoreEvaluationSpent(unittest.TestCase):
 
         self.store.mark_exhausted("spent", "espacio diminuto agotado")
 
+        # FIX (auditoría 001): pasar --db explícitamente hacia la SQLite temporal.
+        # Sin esto, research.main() usaba data/research.db del repo y la prueba
+       # leía el estado de la campaña equivocado ("completed" en vez de agotada).
         argv = [
-            "research.py", "continuous", "--campaign", "spent",
+            "research.py", "--db", str(self.db_path),
+            "continuous", "--campaign", "spent",
             "--max-generations", "5", "--max-evals", "100", "--time-limit", "2.0",
         ]
         buffer = io.StringIO()
@@ -394,7 +398,9 @@ class TestNoMoreEvaluationSpent(unittest.TestCase):
             sys.argv = original_argv
 
         output = buffer.getvalue()
-        self.assertIn("AGOTADO", output)
+        # FIX (auditoría 001): el mensaje real es "CAMPAÑA AGOTADA" (con tilde y
+        # mayúsculas); la prueba buscaba "AGOTADO" sin tilde y nunca matcheaba.
+        self.assertIn("AGOTAD", output)  # matchea AGOTADA/AGOTADO
         # No debe haber generado ni evaluado nada.
         stats = self.store.get_stats("spent")
         self.assertEqual(stats["total_evaluations"], 0)
