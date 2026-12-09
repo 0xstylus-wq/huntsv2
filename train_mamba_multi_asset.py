@@ -509,9 +509,14 @@ def train_model_for_asset(config: TrainingConfig) -> Dict:
             df['Date'] = df['Date'].astype(str)
             
             # Intentar formatos explícitamente en orden de preferencia:
-            # 1. ISO 8601 (2020-01-01 o 2020-01-01T00:00:00)
-            # 2. Compacto YYYYMMDD (20200101) — admitido explícitamente
-            parsed = pd.to_datetime(df['Date'], format='%Y-%m-%d', errors='coerce')
+            # 1. ISO 8601 con hora (2020-01-01T00:00:00)
+            # 2. ISO 8601 sin hora (2020-01-01)
+            # 3. Compacto YYYYMMDD (20200101) — admitido explícitamente
+            parsed = pd.to_datetime(df['Date'], format='%Y-%m-%dT%H:%M:%S', errors='coerce')
+            
+            if parsed.isna().all():
+                # Intentar formato ISO sin hora
+                parsed = pd.to_datetime(df['Date'], format='%Y-%m-%d', errors='coerce')
             
             if parsed.isna().all():
                 # Intentar formato compacto YYYYMMDD
@@ -520,9 +525,18 @@ def train_model_for_asset(config: TrainingConfig) -> Dict:
                 if parsed.isna().any():
                     raise ValueError(
                         f"CSV {config.data_path}: la columna 'Date' tiene valores que no coinciden "
-                        "con los formatos admitidos (ISO '%Y-%m-%d' o compacto '%Y%m%d'). "
+                        "con los formatos admitidos ('%Y-%m-%dT%H:%M:%S', '%Y-%m-%d' o '%Y%m%d'). "
                         "Valores problemáticos: " + str(df['Date'][parsed.isna()].head(3).tolist())
                     )
+            
+            # FIX (auditoría 001 v7): validar que el parseo no haya producido NaT
+            # ANTES de set_index, para dar error sobre formatos en vez de orden.
+            if parsed.isna().any():
+                raise ValueError(
+                    f"CSV {config.data_path}: la columna 'Date' tiene valores que no coinciden "
+                    "con los formatos admitidos ('%Y-%m-%dT%H:%M:%S', '%Y-%m-%d' o '%Y%m%d'). "
+                    "Valores problemáticos: " + str(df['Date'][parsed.isna()].head(3).tolist())
+                )
             
             df['Date'] = parsed
             df = df.set_index('Date')
