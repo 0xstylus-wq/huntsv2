@@ -1,0 +1,61 @@
+BACKTEST: PCR + POSITION SIZING DINÁMICO
+==========================================
+
+Período: 2016-11-29 00:00:00-05:00 → 2026-12-08 00:00:00-05:00 (~10 años)
+Días de trading: 2,520
+
+ESTRATEGIA:
+Position sizing basado en Put/Call Ratio (indicador contrarian):
+
+- PCR > 1.3 (miedo excesivo) → 100% LONG (señal de compra)
+- PCR 1.0 - 1.3 (miedo moderado) → 75% LONG  
+- PCR 0.8 - 1.0 (neutral) → 50% LONG
+- PCR 0.6 - 0.8 (codicia leve) → 25% LONG (implementado como CASH)
+- PCR < 0.6 (codicia excesiva) → 0% CASH
+
+Lógica: Contrarian indicator
+- Mucho miedo (PCR alto) = oportunidad de compra
+- Mucha codicia (PCR bajo) = cautela/venda
+
+RESULTADOS:
+- Retorno Total: +9.41%
+- Sharpe Ratio: 0.146
+- Max Drawdown: 18.04%
+- Trades ejecutados: 446
+- Exposure promedio: 31.2%
+
+COMPARACIÓN CON BUY & HOLD:
+- Alpha: -274.55%
+- Sharpe improvement: -0.686
+
+DISTRIBUCIÓN DE SEÑALES:
+- 100% (PCR>1.3): 1 días (0.0%)
+- 75% (PCR 1.0-1.3): 79 días (3.1%)
+- 50% (PCR 0.8-1.0): 705 días (28.0%)
+- 25% (PCR 0.6-0.8): 1470 días (58.3%)
+- 0% (PCR<0.6): 265 días (10.5%)
+
+CONCLUSIÓN:
+⚠️  Buy & Hold fue mejor en retorno
+
+VENTAJAS DE ESTA ESTRATEGIA:
+✓ Basada en sentiment indicator reconocido (PCR)
+✓ Position sizing dinámico según condiciones de mercado
+✓ Contrarian: compra cuando hay miedo, vende cuando hay codicia
+✓ Puede reducir drawdowns en mercados burbuja
+
+DESVENTAJAS Y LIMITACIONES:
+✗ PCR simulado (datos reales requieren suscripción profesional)
+✗ Implementación simplificada (solo LONG/CASH, no exposición parcial real)
+✗ El PCR puede permanecer extremo por períodos largos
+✗ No captura todos los movimientos del mercado
+
+NOTA SOBRE IMPLEMENTACIÓN REAL:
+En producción, esta estrategia requeriría:
+1. Datos reales de CBOE Put/Call Ratio (gratis con delay, o profesional en tiempo real)
+2. Position sizing real (no solo LONG/CASH binario)
+3. Posiblemente opciones para crear exposición parcial eficiente
+4. Filtros adicionales para confirmar señales
+
+El PCR es una herramienta valiosa pero NO debe usarse como única señal.
+Combinar con: tendencia, volumen, VIX, y otros indicadores de sentiment.

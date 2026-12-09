@@ -20,20 +20,15 @@ share/python-wheels/
 *.egg-info/
 .installed.cfg
 *.egg
+MANIFEST
 
 # Virtual environments
 venv/
 ENV/
 env/
-.venv/
-.env
-ENV/
-virtual/
+.venv
 
-# Jupyter Notebook
-.ipynb_checkpoints
-
-# IDE
+# IDEs
 .vscode/
 .idea/
 *.swp
@@ -42,29 +37,47 @@ virtual/
 
 # Logs
 *.log
-paper_trading_log.json
-
-# Model files (muy grandes para GitHub)
-*.zip
-*.h5
-*.pth
-*.pt
-*.onnx
-
-# Data files
-*.csv
-*.parquet
-*.hdf5
-data/
 logs/
+
+# Model files (too large for GitHub)
+models/**/*.safetensors
+models/**/*.bin
+models/**/*.h5
+models/**/*.pth
+models/**/*.pt
+models/**/*.ckpt
+*.model
+*.weights
+
+# Data files (large)
+data/raw/
+data/interim/
+data/external/
+*.parquet
+*.csv.gz
+*.zip
+*.tar.gz
+
+# Results (keep summaries but exclude large data)
+results/**/daily_portfolio_values.csv
+results/**/trades_log.csv
+results/**/*.png
+results/**/*.jpg
+results/**/*.jpeg
 
 # OS
 .DS_Store
 Thumbs.db
 
-# Streamlit
-.streamlit/secrets.toml
+# Jupyter Notebook
+.ipynb_checkpoints
 
-# Tensorboard
-runs/
-logs/
+# Environment variables
+.env
+.env.local
+
+# Temporary files
+*.tmp
+*.tempmodels/
+*.safetensors
+*.pth

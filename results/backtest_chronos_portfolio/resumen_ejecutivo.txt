@@ -1,0 +1,63 @@
+BACKTEST: CHRONOS-3 PORTFOLIO BALANCING
+=========================================
+
+Período: 2021-12-01 00:00:00-05:00 → 2026-12-08 00:00:00-05:00 (~5 años)
+Días de trading: 1,260
+
+ESTRATEGIA:
+Usa Chronos-3-tiny para predecir retorno forward de SPY (próximos 5 días):
+
+MAPEO DE PREDICCIÓN A EXPOSICIÓN:
+- strong_bullish (> +3% esperado) → 100% LONG
+- bullish (+1% a +3%) → 75% LONG  
+- neutral (±1%) → 50%→CASH
+- bearish (-3% a -1%) → 25%→CASH
+- strong_bearish (< -3%) → 0% CASH
+
+IMPLEMENTACIÓN:
+- Muestreo cada 5 días para hacer viable el backtest
+- Contexto de 200 velas (~1 año) para cada predicción
+- Quantiles [0.1, 0.5, 0.9] para medir confianza
+
+RESULTADOS:
+- Retorno Total: -6.98%
+- Sharpe Ratio: -0.602
+- Max Drawdown: 7.16%
+- Trades ejecutados: 12
+- Exposure promedio: 0.6%
+
+COMPARACIÓN CON BUY & HOLD:
+- Alpha: -78.89%
+- Sharpe improvement: -1.309
+
+DISTRIBUCIÓN DE PREDICCIONES:
+- strong_bullish: 0 veces (0.0%)
+- bullish: 0 veces (0.0%)
+- neutral: 0 veces (0.0%)
+- bearish: 0 veces (0.0%)
+- strong_bearish: 0 veces (0.0%)
+
+CONCLUSIÓN:
+⚠️  Buy & Hold fue mejor en retorno
+
+VENTAJAS DE ESTA ESTRATEGIA:
+✓ Usa ML predictivo (Chronos-3) en vez de indicadores rezagados
+✓ Position sizing dinámico basado en predicciones probabilísticas
+✓ Considera incertidumbre mediante percentiles (0.1, 0.5, 0.9)
+✓ Potencialmente más adaptativo a cambios de régimen
+
+DESVENTAJAS Y LIMITACIONES:
+✗ Chronos es LENTO en CPU (backtest tomó mucho tiempo)
+✗ Muestreo cada 5 días puede perder señales importantes
+✗ Modelo tiny (25M params) menos preciso que base/large con GPU
+✗ Requiere recalibración periódica del modelo
+
+RECOMENDACIONES PARA PRODUCCIÓN:
+1. Usar Chronos-3-base o large con GPU para mejor precisión
+2. Reducir muestreo a cada 1-2 días (no 5)
+3. Agregar ensemble con otros modelos (TimesFM, Prophet)
+4. Implementar position sizing real (no solo LONG/CASH)
+5. Walk-forward validation antes de live trading
+
+Esta estrategia demuestra el potencial de ML para timing de mercado,
+pero requiere infraestructura GPU y optimización para ser viable.

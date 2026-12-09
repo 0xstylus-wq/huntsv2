@@ -1,0 +1,14 @@
+{
+  "model": "mamba_timeseries_custom",
+  "device": "cpu",
+  "architecture": "Simple Mamba-style with SSM components",
+  "mae": 6.293095247395095,
+  "mse": 60.23794881705688,
+  "rmse": 7.761311024373194,
+  "mape": 0.9130403048346425,
+  "directional_accuracy": 50.742574257425744,
+  "num_predictions": 404,
+  "test_period": "2025-05-01 00:00:00-04:00 to 2026-12-08 00:00:00-05:00",
+  "training_epochs": 15,
+  "model_parameters": 99073
+}

@@ -1,0 +1,60 @@
+BACKTEST: ESTRATEGIA HÍBRIDA PCR + TENDENCIA
+==============================================
+
+Período: 2016-11-29 00:00:00-05:00 → 2026-12-08 00:00:00-05:00 (~10 años)
+Días de trading: 2,520
+
+ESTRATEGIA:
+Combina Put/Call Ratio (sentiment) con Tendencia (MA50 vs MA200):
+
+MATRIZ DE DECISIONES:
+- Tendencia ALCISTA + PCR ALTO (>1.0) → 100% LONG (Compra Fuerte)
+- Tendencia ALCISTA + PCR MEDIO (0.7-1.0) → 75% LONG (Compra)  
+- Tendencia ALCISTA + PCR BAJO (<0.7) → 50% LONG (Mantener)
+- Tendencia BAJISTA + PCR ALTO (>1.0) → 75% LONG (Oportunidad rebote)
+- Tendencia BAJISTA + PCR MEDIO (0.7-1.0) → 50%→CASH (Balanceado)
+- Tendencia BAJISTA + PCR BAJO (<0.7) → 25%→CASH (Cautela)
+
+RESULTADOS:
+- Retorno Total: +111.14%
+- Sharpe Ratio: 0.582
+- Max Drawdown: 32.35%
+- Trades ejecutados: 10
+- Exposure promedio: 76.1%
+
+COMPARACIÓN CON BUY & HOLD:
+- Alpha: -172.82%
+- Sharpe improvement: -0.251
+
+DISTRIBUCIÓN DE SEÑALES:
+- Compra Fuerte (PCR>1.0, Alcista): 1 días (0.0%)
+- Compra (PCR 0.7-1.0, Alcista): 711 días (28.2%)
+- Mantener (PCR<0.7, Alcista): 1406 días (55.8%)
+- Oportunidad (PCR>1.0, Bajista): 0 días (0.0%)
+- Balanceado (PCR 0.7-1.0, Bajista): 141 días (5.6%)
+- Cautela (PCR<0.7, Bajista): 261 días (10.4%)
+
+CONCLUSIÓN:
+⚠️  Buy & Hold fue mejor en retorno
+
+VENTAJAS DE ESTA ESTRATEGIA:
+✓ Combina dos fuentes de información (sentiment + tendencia)
+✓ Position sizing dinámico según condiciones de mercado
+✓ Más robusta que PCR solo o tendencia sola
+✓ Reduce exposición en mercados bearish con codicia
+
+DESVENTAJAS:
+✗ PCR simulado (requiere datos reales para producción)
+✗ Implementación simplificada (LONG/CASH binario, no posición parcial real)
+✗ Puede ser demasiado conservadora en bull markets prolongados
+✗ Requiere confirmación de múltiples indicadores
+
+RECOMENDACIONES PARA PRODUCCIÓN:
+1. Usar datos reales de CBOE Put/Call Ratio
+2. Implementar position sizing real (no solo LONG/CASH)
+3. Agregar más filtros (VIX, volumen, etc.)
+4. Backtest en múltiples activos y períodos
+5. Walk-forward validation antes de live trading
+
+Esta estrategia es más sofisticada que las anteriores pero aún requiere
+mejoras para ser viable en producción con dinero real.

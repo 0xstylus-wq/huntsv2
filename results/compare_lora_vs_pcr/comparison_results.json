@@ -1,0 +1,12 @@
+{
+  "winner": "PCR",
+  "lora_mae": 11.798415679014278,
+  "lora_accuracy": 19.839679358717436,
+  "pcr_accuracy": 27.054108216432866,
+  "dynamic_strategy_return": -2.0371,
+  "buy_hold_return": 21.9558,
+  "alpha": -23.9929,
+  "sharpe_improvement": -0.7898,
+  "n_predictions": 499,
+  "test_period": "2024-12-04 00:00:00-05:00 to 2026-12-08 00:00:00-05:00"
+}

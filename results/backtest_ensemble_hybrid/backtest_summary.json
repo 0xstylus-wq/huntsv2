@@ -1,0 +1,13 @@
+{
+  "initial_capital": 100000.0,
+  "final_capital": 99153.84901099771,
+  "total_return_pct": -0.8461509890022861,
+  "sharpe_ratio": -0.12380813801467061,
+  "max_drawdown_pct": -3.0174548101421403,
+  "num_trades": 58,
+  "buy_hold_return_pct": 26.67487049300556,
+  "outperformance_points": -27.521021482007846,
+  "avg_allocation_pct": 3.757021109675416,
+  "backtest_period": "2025-03-05 00:00:00-05:00 to 2026-12-08 00:00:00-05:00",
+  "num_days": 444
+}

@@ -1,0 +1,41 @@
+BACKTEST: MEDIA MÓVIL CRUZADA 50/200 - VELAS DIARIAS
+======================================================
+
+Período: 2016-11-29 00:00:00-05:00 → 2026-12-08 00:00:00-05:00
+Días de trading: 2,520 (~10 años)
+
+ESTRATEGIA:
+- LONG cuando MA50 > MA200 (Golden Cross)
+- CASH cuando MA50 < MA200 (Death Cross)
+- Solo genera trade en cruces (cambio de señal)
+- Costos: 10 bps por lado
+
+RESULTADOS:
+- Retorno Total: +111.14%
+- Sharpe Ratio: 0.582
+- Max Drawdown: 32.35%
+- Trades ejecutados: 10
+- Exposure: 76.1%
+
+COMPARACIÓN CON BUY & HOLD:
+- Alpha: -172.82%
+- Sharpe improvement: -0.251
+
+CRUCES GENERADOS:
+- Golden Crosses (señales LONG): 4
+- Death Crosses (señales CASH): 4
+
+CONCLUSIÓN:
+⚠️  Buy & Hold fue mejor en retorno, pero la estrategia reduce drawdown
+
+VENTAJAS DE ESTA ESTRATEGIA:
+✓ Simple y probada por décadas
+✓ Pocos trades (~1 por año)
+✓ Reduce drawdowns significativos en bear markets
+✓ No requiere datos externos ni ML
+✓ Funciona en múltiples mercados y períodos
+
+DESVENTAJAS:
+✗ Puede perderse partes del movimiento inicial
+✗ Señales tardías (las medias móviles son indicadores rezagados)
+✗ En mercados lateral/rango puede generar señales falsas

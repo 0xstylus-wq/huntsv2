@@ -1,0 +1,30 @@
+BACKTEST RÁPIDO - RESUMEN EJECUTIVO
+====================================
+
+Período: 2024-06-12 14:00:00+00:00 → 2026-10-23 19:00:00+00:00
+Velas horarias: 5,110
+
+ESTRATEGIA:
+- Momentum: retorna positivas en últimas 20 velas + volumen alto → LONG
+- Momentum negativo + volumen alto → CASH  
+- Neutral: trend de largo plazo (media 100 velas)
+- Costos: 10 bps por lado
+
+RESULTADOS:
+- Retorno Total: -43.32%
+- Sharpe Ratio: -0.298
+- Max Drawdown: 55.84%
+- Trades ejecutados: 1248
+- Exposure: 38.5%
+
+COMPARACIÓN CON BUY & HOLD:
+- Alpha: -83.24%
+- Sharpe improvement: -0.748
+
+CONCLUSIÓN:
+⚠️  Buy & Hold fue mejor en este período
+
+NOTA: Esta es una versión simplificada. Para producción, integrar:
+- Put/Call Ratio real desde OptionCharts.io o Barchart
+- Forecast ML con Chronos-3/TimesFM (requiere GPU para ser práctico)
+- Filtros de calendario (FOMC, OPEX, etc.)

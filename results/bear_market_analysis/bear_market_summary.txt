@@ -1,0 +1,27 @@
+ANÁLISIS DE PREDICCIÓN DE CAÍDAS CON LORA Y PCR
+==================================================
+
+Períodos de caída analizados: 48
+Umbral de caída: -10.0% en 20 días
+
+CAPACIDAD PREDICTIVA:
+- LoRA predijo caídas correctamente: 0/48 (0.0%)
+- PCR predijo caídas correctamente: 48/48 (100.0%)
+
+RETORNOS EN PERÍODOS DE CAÍDA:
+- LoRA esperaba (promedio): +3.56%
+- Real ocurrió (promedio): -2.73%
+- Correlación esperado vs real: 0.162
+
+RESULTADOS BACKTEST CRASH-AWARE:
+- Retorno Total: +34.62%
+- Sharpe Ratio: 0.903
+- Max Drawdown: 15.49%
+
+COMPARACIÓN CON BUY & HOLD:
+- Alpha: -29.85%
+- Mejora en Drawdown: +3.27 puntos porcentuales
+
+CONCLUSIÓN:
+⚠️  Mejora limitada en drawdown
+❌ LoRA no predice bien las caídas

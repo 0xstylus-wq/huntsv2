@@ -1,0 +1,16 @@
+ESTRATEGIA HÍBRIDA LORA + PCR - RESUMEN
+==========================================
+
+Período de test: 2023-12-04 00:00:00-05:00 → 2026-12-08 00:00:00-05:00
+Días de trading: 756
+
+RESULTADOS:
+- Retorno Total: +14.30%
+- Sharpe Ratio: 0.759
+- Max Drawdown: 10.19%
+
+COMPARACIÓN CON BUY & HOLD:
+- Alpha: -50.17%
+- Mejora en Drawdown: +8.56 puntos porcentuales
+
+PCR REAL OBTENIDO: NO (usando simulado)

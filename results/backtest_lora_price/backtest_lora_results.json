@@ -1,0 +1,13 @@
+{
+  "strategy": "LoRA Price Prediction + Dynamic Allocation",
+  "final_equity": 12665.371725856077,
+  "total_return_pct": 26.6981,
+  "sharpe_ratio": 0.9261,
+  "max_drawdown_pct": 10.7401,
+  "buy_hold_return_pct": 64.4655,
+  "alpha": -37.76740000000001,
+  "mae_price_prediction": 10.98716571264356,
+  "correlation_expected_vs_actual": 0.05510892338383435,
+  "n_predictions": 751,
+  "test_period": "2023-12-04 00:00:00-05:00 to 2026-12-08 00:00:00-05:00"
+}

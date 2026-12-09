@@ -1,0 +1,18 @@
+{
+  "initial_capital": 100000.0,
+  "final_capital": 122634.97163586193,
+  "total_return_pct": 22.634971635861934,
+  "sharpe_ratio": 0.9163092404369547,
+  "calmar_ratio": 2.2038763318024546,
+  "max_drawdown_pct": -10.270527120435009,
+  "win_rate_pct": 100.0,
+  "num_trades": 7,
+  "buy_hold_return_pct": 45.86421919121465,
+  "buy_hold_sharpe": 0.921648238626238,
+  "buy_hold_max_dd": -18.755232257133663,
+  "outperformance_points": -23.229247555352718,
+  "avg_allocation_pct": 53.33651919717069,
+  "time_in_market_pct": 83.33333333333334,
+  "backtest_period": "2024-03-01 00:00:00-05:00 to 2026-12-08 00:00:00-05:00",
+  "num_days": 696
+}

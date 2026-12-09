@@ -1,0 +1,12 @@
+{
+  "model": "amazon/chronos-2",
+  "device": "cuda",
+  "zero_shot_mae": 712.740128326416,
+  "fine_tuned_mae": 712.7401393890381,
+  "improvement_pct": -1.5521256140054853e-06,
+  "training_time_seconds": 52.521463,
+  "finetune_mode": "lora",
+  "num_steps": 500,
+  "batch_size": 2,
+  "timestamp": "2026-12-09T07:03:38.699578"
+}

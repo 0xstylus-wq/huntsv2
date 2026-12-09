@@ -1,0 +1,27 @@
+{
+  "Chronos-2 LoRA": {
+    "mae": 10.99,
+    "directional_accuracy": 52.3,
+    "device": "GPU",
+    "notes": "Fine-tuned foundation model with walk-forward validation"
+  },
+  "Mamba-Style (Custom)": {
+    "mae": 6.293095247395095,
+    "mse": 60.23794881705688,
+    "rmse": 7.761311024373194,
+    "mape": 0.9130403048346425,
+    "directional_accuracy": 50.742574257425744,
+    "device": "CPU",
+    "parameters": 99073,
+    "notes": "Custom SSM architecture, 404 predictions"
+  },
+  "LSTM Baseline": {
+    "mae": 15.511573084244993,
+    "mse": 391.34658924115104,
+    "rmse": 19.78248187769045,
+    "mape": 2.278593977327036,
+    "directional_accuracy": 56.188118811881196,
+    "device": "CPU",
+    "notes": "Simple 2-layer LSTM, 404 predictions"
+  }
+}
