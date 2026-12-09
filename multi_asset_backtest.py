@@ -437,13 +437,19 @@ def run_backtest_asset(ticker, data_path, strategy='v4', capital_inicial=100000)
             'allocation': (acciones * current_price) / portfolio_value if portfolio_value > 0 else 0
         })
     
-    # Métricas finales
-    valor_final = capital_actual + (acciones * prices[-1])
+    # Métricas finales (FIX auditoría P2: capital NETO de deuda, igual que la serie diaria)
+    valor_final = capital_actual + (acciones * prices[-1]) - deuda
     retorno_total = ((valor_final - capital_inicial) / capital_inicial) * 100
     
     daily_values_df = pd.DataFrame(daily_values)
     daily_values_df['date'] = pd.to_datetime(daily_values_df['date'])
     daily_values_df = daily_values_df.set_index('date')
+    
+    # Reconciliación: el último patrimonio diario debe coincidir con valor_final
+    last_daily_value = float(daily_values_df['portfolio_value'].iloc[-1])
+    rel_diff = abs(last_daily_value - valor_final) / max(abs(valor_final), 1.0)
+    assert rel_diff < 1e-4, \
+        f"Reconciliación fallida: daily={last_daily_value} vs final={valor_final} (rel diff={rel_diff:.2e})"
     
     daily_returns = daily_values_df['portfolio_value'].pct_change().dropna()
     sharpe_ratio = np.mean(daily_returns) / np.std(daily_returns) * np.sqrt(252) if np.std(daily_returns) > 0 else 0
