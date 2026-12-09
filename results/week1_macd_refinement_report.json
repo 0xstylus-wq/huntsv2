@@ -1,0 +1,7571 @@
+{
+  "schema_version": "week1_macd_v2",
+  "generated_at": "2026-12-09T20:38:31.591255",
+  "coverage": "full",
+  "missing_assets": [],
+  "spy_data_sha256": "25ef53db363cc80666eeefe2a6f35c58776eb75c6f20255242b5aef51e63e95a",
+  "n_configs_evaluated": 210,
+  "results": [
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "SPY",
+      "parameters": {
+        "fast": 8,
+        "slow": 21,
+        "signal": 5
+      },
+      "stop": {
+        "mode": "none",
+        "fraction": null
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-12-31",
+        "end": "2025-12-31"
+      },
+      "metrics": {
+        "total_return_pct": -28.95069,
+        "cagr_pct": -3.368091,
+        "sharpe_ratio": -0.123294,
+        "sortino_ratio": -0.16894,
+        "max_drawdown_pct": 46.714558,
+        "calmar": -0.072099
+      },
+      "n_fills": 636,
+      "n_reversals": 0,
+      "total_costs_paid": 3103.2801,
+      "final_equity": 7104.931,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "SPY",
+      "parameters": {
+        "fast": 8,
+        "slow": 21,
+        "signal": 5
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.03
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-12-31",
+        "end": "2025-12-31"
+      },
+      "metrics": {
+        "total_return_pct": -30.971343,
+        "cagr_pct": -3.647159,
+        "sharpe_ratio": -0.14437,
+        "sortino_ratio": -0.201788,
+        "max_drawdown_pct": 47.947661,
+        "calmar": -0.076065
+      },
+      "n_fills": 662,
+      "n_reversals": 2,
+      "total_costs_paid": 3176.3922,
+      "final_equity": 6902.8657,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "SPY",
+      "parameters": {
+        "fast": 8,
+        "slow": 21,
+        "signal": 5
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.05
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-12-31",
+        "end": "2025-12-31"
+      },
+      "metrics": {
+        "total_return_pct": -34.287444,
+        "cagr_pct": -4.121481,
+        "sharpe_ratio": -0.169309,
+        "sortino_ratio": -0.231305,
+        "max_drawdown_pct": 50.717007,
+        "calmar": -0.081264
+      },
+      "n_fills": 640,
+      "n_reversals": 1,
+      "total_costs_paid": 3117.0768,
+      "final_equity": 6571.2556,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "SPY",
+      "parameters": {
+        "fast": 8,
+        "slow": 21,
+        "signal": 5
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.08
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-12-31",
+        "end": "2025-12-31"
+      },
+      "metrics": {
+        "total_return_pct": -28.95069,
+        "cagr_pct": -3.368091,
+        "sharpe_ratio": -0.123294,
+        "sortino_ratio": -0.16894,
+        "max_drawdown_pct": 46.714558,
+        "calmar": -0.072099
+      },
+      "n_fills": 636,
+      "n_reversals": 0,
+      "total_costs_paid": 3103.2801,
+      "final_equity": 7104.931,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "SPY",
+      "parameters": {
+        "fast": 8,
+        "slow": 21,
+        "signal": 5
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.03
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-12-31",
+        "end": "2025-12-31"
+      },
+      "metrics": {
+        "total_return_pct": -26.511453,
+        "cagr_pct": -3.040574,
+        "sharpe_ratio": -0.114777,
+        "sortino_ratio": -0.172681,
+        "max_drawdown_pct": 38.571719,
+        "calmar": -0.078829
+      },
+      "n_fills": 742,
+      "n_reversals": 7,
+      "total_costs_paid": 3546.913,
+      "final_equity": 7348.8547,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "SPY",
+      "parameters": {
+        "fast": 8,
+        "slow": 21,
+        "signal": 5
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.05
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-12-31",
+        "end": "2025-12-31"
+      },
+      "metrics": {
+        "total_return_pct": -41.077024,
+        "cagr_pct": -5.163909,
+        "sharpe_ratio": -0.242761,
+        "sortino_ratio": -0.341858,
+        "max_drawdown_pct": 51.278988,
+        "calmar": -0.100702
+      },
+      "n_fills": 658,
+      "n_reversals": 2,
+      "total_costs_paid": 2954.9751,
+      "final_equity": 5892.2976,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "SPY",
+      "parameters": {
+        "fast": 8,
+        "slow": 21,
+        "signal": 5
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.08
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-12-31",
+        "end": "2025-12-31"
+      },
+      "metrics": {
+        "total_return_pct": -33.692835,
+        "cagr_pct": -4.034869,
+        "sharpe_ratio": -0.16754,
+        "sortino_ratio": -0.227624,
+        "max_drawdown_pct": 47.144819,
+        "calmar": -0.085585
+      },
+      "n_fills": 640,
+      "n_reversals": 0,
+      "total_costs_paid": 3010.5646,
+      "final_equity": 6630.7165,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "SPY",
+      "parameters": {
+        "fast": 12,
+        "slow": 26,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "none",
+        "fraction": null
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-12-31",
+        "end": "2025-12-31"
+      },
+      "metrics": {
+        "total_return_pct": -26.361738,
+        "cagr_pct": -3.020792,
+        "sharpe_ratio": -0.102681,
+        "sortino_ratio": -0.144795,
+        "max_drawdown_pct": 43.48876,
+        "calmar": -0.069461
+      },
+      "n_fills": 426,
+      "n_reversals": 0,
+      "total_costs_paid": 2106.4297,
+      "final_equity": 7363.8262,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "SPY",
+      "parameters": {
+        "fast": 12,
+        "slow": 26,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.03
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-12-31",
+        "end": "2025-12-31"
+      },
+      "metrics": {
+        "total_return_pct": -32.400329,
+        "cagr_pct": -3.848985,
+        "sharpe_ratio": -0.15776,
+        "sortino_ratio": -0.224563,
+        "max_drawdown_pct": 43.863388,
+        "calmar": -0.087749
+      },
+      "n_fills": 462,
+      "n_reversals": 2,
+      "total_costs_paid": 2150.3624,
+      "final_equity": 6759.9671,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "SPY",
+      "parameters": {
+        "fast": 12,
+        "slow": 26,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.05
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-12-31",
+        "end": "2025-12-31"
+      },
+      "metrics": {
+        "total_return_pct": -25.864109,
+        "cagr_pct": -2.955298,
+        "sharpe_ratio": -0.098859,
+        "sortino_ratio": -0.140309,
+        "max_drawdown_pct": 41.436219,
+        "calmar": -0.071322
+      },
+      "n_fills": 428,
+      "n_reversals": 0,
+      "total_costs_paid": 2081.8721,
+      "final_equity": 7413.5891,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "SPY",
+      "parameters": {
+        "fast": 12,
+        "slow": 26,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.08
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-12-31",
+        "end": "2025-12-31"
+      },
+      "metrics": {
+        "total_return_pct": -31.213255,
+        "cagr_pct": -3.68106,
+        "sharpe_ratio": -0.146978,
+        "sortino_ratio": -0.210469,
+        "max_drawdown_pct": 47.211895,
+        "calmar": -0.077969
+      },
+      "n_fills": 428,
+      "n_reversals": 0,
+      "total_costs_paid": 2104.4825,
+      "final_equity": 6878.6745,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "SPY",
+      "parameters": {
+        "fast": 12,
+        "slow": 26,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.03
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-12-31",
+        "end": "2025-12-31"
+      },
+      "metrics": {
+        "total_return_pct": -30.540599,
+        "cagr_pct": -3.587059,
+        "sharpe_ratio": -0.152077,
+        "sortino_ratio": -0.234619,
+        "max_drawdown_pct": 38.129531,
+        "calmar": -0.094076
+      },
+      "n_fills": 606,
+      "n_reversals": 8,
+      "total_costs_paid": 2734.1024,
+      "final_equity": 6945.9401,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "SPY",
+      "parameters": {
+        "fast": 12,
+        "slow": 26,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.05
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-12-31",
+        "end": "2025-12-31"
+      },
+      "metrics": {
+        "total_return_pct": -30.412705,
+        "cagr_pct": -3.569279,
+        "sharpe_ratio": -0.146238,
+        "sortino_ratio": -0.216788,
+        "max_drawdown_pct": 38.105472,
+        "calmar": -0.093668
+      },
+      "n_fills": 466,
+      "n_reversals": 1,
+      "total_costs_paid": 2141.6451,
+      "final_equity": 6958.7295,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "SPY",
+      "parameters": {
+        "fast": 12,
+        "slow": 26,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.08
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-12-31",
+        "end": "2025-12-31"
+      },
+      "metrics": {
+        "total_return_pct": -35.710966,
+        "cagr_pct": -4.331735,
+        "sharpe_ratio": -0.185796,
+        "sortino_ratio": -0.258588,
+        "max_drawdown_pct": 46.791663,
+        "calmar": -0.092575
+      },
+      "n_fills": 432,
+      "n_reversals": 0,
+      "total_costs_paid": 2040.4165,
+      "final_equity": 6428.9034,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "SPY",
+      "parameters": {
+        "fast": 19,
+        "slow": 39,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "none",
+        "fraction": null
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-12-31",
+        "end": "2025-12-31"
+      },
+      "metrics": {
+        "total_return_pct": -16.904745,
+        "cagr_pct": -1.839123,
+        "sharpe_ratio": -0.031467,
+        "sortino_ratio": -0.044219,
+        "max_drawdown_pct": 42.113408,
+        "calmar": -0.043671
+      },
+      "n_fills": 358,
+      "n_reversals": 0,
+      "total_costs_paid": 1718.8476,
+      "final_equity": 8309.5255,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "SPY",
+      "parameters": {
+        "fast": 19,
+        "slow": 39,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.03
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-12-31",
+        "end": "2025-12-31"
+      },
+      "metrics": {
+        "total_return_pct": -23.330677,
+        "cagr_pct": -2.62788,
+        "sharpe_ratio": -0.084582,
+        "sortino_ratio": -0.123085,
+        "max_drawdown_pct": 41.736366,
+        "calmar": -0.062964
+      },
+      "n_fills": 390,
+      "n_reversals": 1,
+      "total_costs_paid": 1814.6799,
+      "final_equity": 7666.9323,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "SPY",
+      "parameters": {
+        "fast": 19,
+        "slow": 39,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.05
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-12-31",
+        "end": "2025-12-31"
+      },
+      "metrics": {
+        "total_return_pct": -16.377851,
+        "cagr_pct": -1.77691,
+        "sharpe_ratio": -0.029154,
+        "sortino_ratio": -0.041614,
+        "max_drawdown_pct": 39.92276,
+        "calmar": -0.044509
+      },
+      "n_fills": 358,
+      "n_reversals": 0,
+      "total_costs_paid": 1712.8045,
+      "final_equity": 8362.2149,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "SPY",
+      "parameters": {
+        "fast": 19,
+        "slow": 39,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.08
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-12-31",
+        "end": "2025-12-31"
+      },
+      "metrics": {
+        "total_return_pct": -17.251534,
+        "cagr_pct": -1.880265,
+        "sharpe_ratio": -0.034065,
+        "sortino_ratio": -0.047864,
+        "max_drawdown_pct": 42.354991,
+        "calmar": -0.044393
+      },
+      "n_fills": 358,
+      "n_reversals": 0,
+      "total_costs_paid": 1716.135,
+      "final_equity": 8274.8466,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "SPY",
+      "parameters": {
+        "fast": 19,
+        "slow": 39,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.03
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-12-31",
+        "end": "2025-12-31"
+      },
+      "metrics": {
+        "total_return_pct": -27.542424,
+        "cagr_pct": -3.177791,
+        "sharpe_ratio": -0.125342,
+        "sortino_ratio": -0.191857,
+        "max_drawdown_pct": 38.94842,
+        "calmar": -0.08159
+      },
+      "n_fills": 558,
+      "n_reversals": 9,
+      "total_costs_paid": 2447.6146,
+      "final_equity": 7245.7576,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "SPY",
+      "parameters": {
+        "fast": 19,
+        "slow": 39,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.05
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-12-31",
+        "end": "2025-12-31"
+      },
+      "metrics": {
+        "total_return_pct": -26.175629,
+        "cagr_pct": -2.996251,
+        "sharpe_ratio": -0.109473,
+        "sortino_ratio": -0.159656,
+        "max_drawdown_pct": 38.40132,
+        "calmar": -0.078025
+      },
+      "n_fills": 414,
+      "n_reversals": 1,
+      "total_costs_paid": 1824.8951,
+      "final_equity": 7382.4371,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "SPY",
+      "parameters": {
+        "fast": 19,
+        "slow": 39,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.08
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-12-31",
+        "end": "2025-12-31"
+      },
+      "metrics": {
+        "total_return_pct": -25.62526,
+        "cagr_pct": -2.924003,
+        "sharpe_ratio": -0.101297,
+        "sortino_ratio": -0.141492,
+        "max_drawdown_pct": 42.313484,
+        "calmar": -0.069103
+      },
+      "n_fills": 366,
+      "n_reversals": 0,
+      "total_costs_paid": 1638.7697,
+      "final_equity": 7437.474,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "QQQ",
+      "parameters": {
+        "fast": 8,
+        "slow": 21,
+        "signal": 5
+      },
+      "stop": {
+        "mode": "none",
+        "fraction": null
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -50.499623,
+        "cagr_pct": -5.735729,
+        "sharpe_ratio": -0.17915,
+        "sortino_ratio": -0.252524,
+        "max_drawdown_pct": 59.879495,
+        "calmar": -0.095788
+      },
+      "n_fills": 762,
+      "n_reversals": 0,
+      "total_costs_paid": 2677.3961,
+      "final_equity": 4950.0377,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "QQQ",
+      "parameters": {
+        "fast": 8,
+        "slow": 21,
+        "signal": 5
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.03
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -51.735749,
+        "cagr_pct": -5.935761,
+        "sharpe_ratio": -0.197787,
+        "sortino_ratio": -0.289731,
+        "max_drawdown_pct": 60.185619,
+        "calmar": -0.098624
+      },
+      "n_fills": 816,
+      "n_reversals": 3,
+      "total_costs_paid": 2872.7101,
+      "final_equity": 4826.4251,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "QQQ",
+      "parameters": {
+        "fast": 8,
+        "slow": 21,
+        "signal": 5
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.05
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -50.121959,
+        "cagr_pct": -5.675527,
+        "sharpe_ratio": -0.178664,
+        "sortino_ratio": -0.254061,
+        "max_drawdown_pct": 59.573395,
+        "calmar": -0.095269
+      },
+      "n_fills": 776,
+      "n_reversals": 0,
+      "total_costs_paid": 2775.3807,
+      "final_equity": 4987.8041,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "QQQ",
+      "parameters": {
+        "fast": 8,
+        "slow": 21,
+        "signal": 5
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.08
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -50.499623,
+        "cagr_pct": -5.735729,
+        "sharpe_ratio": -0.17915,
+        "sortino_ratio": -0.252524,
+        "max_drawdown_pct": 59.879495,
+        "calmar": -0.095788
+      },
+      "n_fills": 762,
+      "n_reversals": 0,
+      "total_costs_paid": 2677.3961,
+      "final_equity": 4950.0377,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "QQQ",
+      "parameters": {
+        "fast": 8,
+        "slow": 21,
+        "signal": 5
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.03
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -46.359121,
+        "cagr_pct": -5.0975,
+        "sharpe_ratio": -0.169692,
+        "sortino_ratio": -0.266406,
+        "max_drawdown_pct": 55.248802,
+        "calmar": -0.092264
+      },
+      "n_fills": 1000,
+      "n_reversals": 10,
+      "total_costs_paid": 3509.1168,
+      "final_equity": 5364.0879,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "QQQ",
+      "parameters": {
+        "fast": 8,
+        "slow": 21,
+        "signal": 5
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.05
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -50.502548,
+        "cagr_pct": -5.736197,
+        "sharpe_ratio": -0.189391,
+        "sortino_ratio": -0.277215,
+        "max_drawdown_pct": 56.95889,
+        "calmar": -0.100708
+      },
+      "n_fills": 814,
+      "n_reversals": 2,
+      "total_costs_paid": 2851.8141,
+      "final_equity": 4949.7452,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "QQQ",
+      "parameters": {
+        "fast": 8,
+        "slow": 21,
+        "signal": 5
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.08
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -58.597554,
+        "cagr_pct": -7.139678,
+        "sharpe_ratio": -0.25466,
+        "sortino_ratio": -0.354875,
+        "max_drawdown_pct": 65.491297,
+        "calmar": -0.109017
+      },
+      "n_fills": 770,
+      "n_reversals": 0,
+      "total_costs_paid": 2501.4863,
+      "final_equity": 4140.2446,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "QQQ",
+      "parameters": {
+        "fast": 12,
+        "slow": 26,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "none",
+        "fraction": null
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -59.234884,
+        "cagr_pct": -7.260607,
+        "sharpe_ratio": -0.259859,
+        "sortino_ratio": -0.370294,
+        "max_drawdown_pct": 66.833764,
+        "calmar": -0.108637
+      },
+      "n_fills": 466,
+      "n_reversals": 0,
+      "total_costs_paid": 1602.4412,
+      "final_equity": 4076.5116,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "QQQ",
+      "parameters": {
+        "fast": 12,
+        "slow": 26,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.03
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -58.348243,
+        "cagr_pct": -7.092837,
+        "sharpe_ratio": -0.260348,
+        "sortino_ratio": -0.38359,
+        "max_drawdown_pct": 66.1378,
+        "calmar": -0.107243
+      },
+      "n_fills": 556,
+      "n_reversals": 5,
+      "total_costs_paid": 1909.6339,
+      "final_equity": 4165.1757,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "QQQ",
+      "parameters": {
+        "fast": 12,
+        "slow": 26,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.05
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -62.389621,
+        "cagr_pct": -7.885956,
+        "sharpe_ratio": -0.294719,
+        "sortino_ratio": -0.423609,
+        "max_drawdown_pct": 69.23968,
+        "calmar": -0.113894
+      },
+      "n_fills": 482,
+      "n_reversals": 1,
+      "total_costs_paid": 1631.0047,
+      "final_equity": 3761.0379,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "QQQ",
+      "parameters": {
+        "fast": 12,
+        "slow": 26,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.08
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -62.536611,
+        "cagr_pct": -7.916251,
+        "sharpe_ratio": -0.289414,
+        "sortino_ratio": -0.40776,
+        "max_drawdown_pct": 69.520027,
+        "calmar": -0.11387
+      },
+      "n_fills": 468,
+      "n_reversals": 1,
+      "total_costs_paid": 1597.3733,
+      "final_equity": 3746.3389,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "QQQ",
+      "parameters": {
+        "fast": 12,
+        "slow": 26,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.03
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -48.994235,
+        "cagr_pct": -5.498214,
+        "sharpe_ratio": -0.189897,
+        "sortino_ratio": -0.302217,
+        "max_drawdown_pct": 56.115797,
+        "calmar": -0.09798
+      },
+      "n_fills": 832,
+      "n_reversals": 9,
+      "total_costs_paid": 2973.9645,
+      "final_equity": 5100.5765,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "QQQ",
+      "parameters": {
+        "fast": 12,
+        "slow": 26,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.05
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -52.753553,
+        "cagr_pct": -6.104018,
+        "sharpe_ratio": -0.211548,
+        "sortino_ratio": -0.31434,
+        "max_drawdown_pct": 59.114872,
+        "calmar": -0.103257
+      },
+      "n_fills": 572,
+      "n_reversals": 2,
+      "total_costs_paid": 2043.8397,
+      "final_equity": 4724.6447,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "QQQ",
+      "parameters": {
+        "fast": 12,
+        "slow": 26,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.08
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -64.053324,
+        "cagr_pct": -8.235367,
+        "sharpe_ratio": -0.315628,
+        "sortino_ratio": -0.448036,
+        "max_drawdown_pct": 70.340772,
+        "calmar": -0.117078
+      },
+      "n_fills": 484,
+      "n_reversals": 0,
+      "total_costs_paid": 1543.5098,
+      "final_equity": 3594.6676,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "QQQ",
+      "parameters": {
+        "fast": 19,
+        "slow": 39,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "none",
+        "fraction": null
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -62.437433,
+        "cagr_pct": -7.895798,
+        "sharpe_ratio": -0.290189,
+        "sortino_ratio": -0.418892,
+        "max_drawdown_pct": 67.614203,
+        "calmar": -0.116777
+      },
+      "n_fills": 388,
+      "n_reversals": 0,
+      "total_costs_paid": 1214.3884,
+      "final_equity": 3756.2567,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "QQQ",
+      "parameters": {
+        "fast": 19,
+        "slow": 39,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.03
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -53.999202,
+        "cagr_pct": -6.314519,
+        "sharpe_ratio": -0.217503,
+        "sortino_ratio": -0.318187,
+        "max_drawdown_pct": 60.865533,
+        "calmar": -0.103745
+      },
+      "n_fills": 482,
+      "n_reversals": 6,
+      "total_costs_paid": 1627.5559,
+      "final_equity": 4600.0798,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "QQQ",
+      "parameters": {
+        "fast": 19,
+        "slow": 39,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.05
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -57.541365,
+        "cagr_pct": -6.942979,
+        "sharpe_ratio": -0.245798,
+        "sortino_ratio": -0.359879,
+        "max_drawdown_pct": 63.392898,
+        "calmar": -0.109523
+      },
+      "n_fills": 408,
+      "n_reversals": 0,
+      "total_costs_paid": 1307.9571,
+      "final_equity": 4245.8635,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "QQQ",
+      "parameters": {
+        "fast": 19,
+        "slow": 39,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.08
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -62.192534,
+        "cagr_pct": -7.845507,
+        "sharpe_ratio": -0.288107,
+        "sortino_ratio": -0.417033,
+        "max_drawdown_pct": 67.403055,
+        "calmar": -0.116397
+      },
+      "n_fills": 390,
+      "n_reversals": 0,
+      "total_costs_paid": 1221.5269,
+      "final_equity": 3780.7466,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "QQQ",
+      "parameters": {
+        "fast": 19,
+        "slow": 39,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.03
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -53.035026,
+        "cagr_pct": -6.151135,
+        "sharpe_ratio": -0.225063,
+        "sortino_ratio": -0.363,
+        "max_drawdown_pct": 58.887082,
+        "calmar": -0.104456
+      },
+      "n_fills": 810,
+      "n_reversals": 11,
+      "total_costs_paid": 2639.5722,
+      "final_equity": 4696.4974,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "QQQ",
+      "parameters": {
+        "fast": 19,
+        "slow": 39,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.05
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -64.904952,
+        "cagr_pct": -8.419998,
+        "sharpe_ratio": -0.330847,
+        "sortino_ratio": -0.491417,
+        "max_drawdown_pct": 68.246108,
+        "calmar": -0.123377
+      },
+      "n_fills": 524,
+      "n_reversals": 2,
+      "total_costs_paid": 1524.2523,
+      "final_equity": 3509.5048,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "QQQ",
+      "parameters": {
+        "fast": 19,
+        "slow": 39,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.08
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -69.377656,
+        "cagr_pct": -9.462765,
+        "sharpe_ratio": -0.377459,
+        "sortino_ratio": -0.541119,
+        "max_drawdown_pct": 73.179681,
+        "calmar": -0.129309
+      },
+      "n_fills": 422,
+      "n_reversals": 0,
+      "total_costs_paid": 1193.9717,
+      "final_equity": 3062.2344,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "IWM",
+      "parameters": {
+        "fast": 8,
+        "slow": 21,
+        "signal": 5
+      },
+      "stop": {
+        "mode": "none",
+        "fraction": null
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -54.624142,
+        "cagr_pct": -6.422102,
+        "sharpe_ratio": -0.21107,
+        "sortino_ratio": -0.323547,
+        "max_drawdown_pct": 64.899738,
+        "calmar": -0.098954
+      },
+      "n_fills": 750,
+      "n_reversals": 0,
+      "total_costs_paid": 3075.4757,
+      "final_equity": 4537.5858,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "IWM",
+      "parameters": {
+        "fast": 8,
+        "slow": 21,
+        "signal": 5
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.03
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -58.785364,
+        "cagr_pct": -7.175136,
+        "sharpe_ratio": -0.25319,
+        "sortino_ratio": -0.392584,
+        "max_drawdown_pct": 68.807989,
+        "calmar": -0.104278
+      },
+      "n_fills": 802,
+      "n_reversals": 5,
+      "total_costs_paid": 3312.8708,
+      "final_equity": 4121.4636,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "IWM",
+      "parameters": {
+        "fast": 8,
+        "slow": 21,
+        "signal": 5
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.05
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -63.520623,
+        "cagr_pct": -8.121905,
+        "sharpe_ratio": -0.297665,
+        "sortino_ratio": -0.451599,
+        "max_drawdown_pct": 68.813446,
+        "calmar": -0.118028
+      },
+      "n_fills": 762,
+      "n_reversals": 1,
+      "total_costs_paid": 2832.3566,
+      "final_equity": 3647.9377,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "IWM",
+      "parameters": {
+        "fast": 8,
+        "slow": 21,
+        "signal": 5
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.08
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -54.624142,
+        "cagr_pct": -6.422102,
+        "sharpe_ratio": -0.21107,
+        "sortino_ratio": -0.323547,
+        "max_drawdown_pct": 64.899738,
+        "calmar": -0.098954
+      },
+      "n_fills": 750,
+      "n_reversals": 0,
+      "total_costs_paid": 3075.4757,
+      "final_equity": 4537.5858,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "IWM",
+      "parameters": {
+        "fast": 8,
+        "slow": 21,
+        "signal": 5
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.03
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -66.715232,
+        "cagr_pct": -8.8265,
+        "sharpe_ratio": -0.353524,
+        "sortino_ratio": -0.575043,
+        "max_drawdown_pct": 70.139284,
+        "calmar": -0.125842
+      },
+      "n_fills": 1000,
+      "n_reversals": 10,
+      "total_costs_paid": 3701.6269,
+      "final_equity": 3328.4768,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "IWM",
+      "parameters": {
+        "fast": 8,
+        "slow": 21,
+        "signal": 5
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.05
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -62.504906,
+        "cagr_pct": -7.909707,
+        "sharpe_ratio": -0.29049,
+        "sortino_ratio": -0.452561,
+        "max_drawdown_pct": 67.091749,
+        "calmar": -0.117894
+      },
+      "n_fills": 798,
+      "n_reversals": 1,
+      "total_costs_paid": 2970.8642,
+      "final_equity": 3749.5094,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "IWM",
+      "parameters": {
+        "fast": 8,
+        "slow": 21,
+        "signal": 5
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.08
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -58.057535,
+        "cagr_pct": -7.038541,
+        "sharpe_ratio": -0.244017,
+        "sortino_ratio": -0.373174,
+        "max_drawdown_pct": 66.411968,
+        "calmar": -0.105983
+      },
+      "n_fills": 760,
+      "n_reversals": 0,
+      "total_costs_paid": 3037.0911,
+      "final_equity": 4194.2465,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "IWM",
+      "parameters": {
+        "fast": 12,
+        "slow": 26,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "none",
+        "fraction": null
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -8.917772,
+        "cagr_pct": -0.781553,
+        "sharpe_ratio": 0.067833,
+        "sortino_ratio": 0.102594,
+        "max_drawdown_pct": 48.72532,
+        "calmar": -0.01604
+      },
+      "n_fills": 486,
+      "n_reversals": 0,
+      "total_costs_paid": 2449.1406,
+      "final_equity": 9108.2228,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "IWM",
+      "parameters": {
+        "fast": 12,
+        "slow": 26,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.03
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -3.333541,
+        "cagr_pct": -0.284386,
+        "sharpe_ratio": 0.089843,
+        "sortino_ratio": 0.139454,
+        "max_drawdown_pct": 48.678221,
+        "calmar": -0.005842
+      },
+      "n_fills": 562,
+      "n_reversals": 3,
+      "total_costs_paid": 3012.6989,
+      "final_equity": 9666.6459,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "IWM",
+      "parameters": {
+        "fast": 12,
+        "slow": 26,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.05
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -1.255911,
+        "cagr_pct": -0.106108,
+        "sharpe_ratio": 0.099095,
+        "sortino_ratio": 0.151985,
+        "max_drawdown_pct": 44.640001,
+        "calmar": -0.002377
+      },
+      "n_fills": 496,
+      "n_reversals": 0,
+      "total_costs_paid": 2586.0861,
+      "final_equity": 9874.4089,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "IWM",
+      "parameters": {
+        "fast": 12,
+        "slow": 26,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.08
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -18.917487,
+        "cagr_pct": -1.74608,
+        "sharpe_ratio": 0.022222,
+        "sortino_ratio": 0.033077,
+        "max_drawdown_pct": 52.07711,
+        "calmar": -0.033529
+      },
+      "n_fills": 490,
+      "n_reversals": 1,
+      "total_costs_paid": 2378.7465,
+      "final_equity": 8108.2513,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "IWM",
+      "parameters": {
+        "fast": 12,
+        "slow": 26,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.03
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": 0.37811,
+        "cagr_pct": 0.031706,
+        "sharpe_ratio": 0.102031,
+        "sortino_ratio": 0.170014,
+        "max_drawdown_pct": 39.476985,
+        "calmar": 0.000803
+      },
+      "n_fills": 842,
+      "n_reversals": 9,
+      "total_costs_paid": 4358.6286,
+      "final_equity": 10037.811,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "IWM",
+      "parameters": {
+        "fast": 12,
+        "slow": 26,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.05
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -6.680627,
+        "cagr_pct": -0.579113,
+        "sharpe_ratio": 0.074727,
+        "sortino_ratio": 0.118974,
+        "max_drawdown_pct": 45.534102,
+        "calmar": -0.012718
+      },
+      "n_fills": 578,
+      "n_reversals": 0,
+      "total_costs_paid": 3020.7468,
+      "final_equity": 9331.9373,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "IWM",
+      "parameters": {
+        "fast": 12,
+        "slow": 26,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.08
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -3.061927,
+        "cagr_pct": -0.260881,
+        "sharpe_ratio": 0.091589,
+        "sortino_ratio": 0.140639,
+        "max_drawdown_pct": 42.408876,
+        "calmar": -0.006152
+      },
+      "n_fills": 496,
+      "n_reversals": 0,
+      "total_costs_paid": 2525.2041,
+      "final_equity": 9693.8073,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "IWM",
+      "parameters": {
+        "fast": 19,
+        "slow": 39,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "none",
+        "fraction": null
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -28.774562,
+        "cagr_pct": -2.810052,
+        "sharpe_ratio": -0.02831,
+        "sortino_ratio": -0.04196,
+        "max_drawdown_pct": 53.177398,
+        "calmar": -0.052843
+      },
+      "n_fills": 384,
+      "n_reversals": 0,
+      "total_costs_paid": 1665.3172,
+      "final_equity": 7122.5438,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "IWM",
+      "parameters": {
+        "fast": 19,
+        "slow": 39,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.03
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -31.242178,
+        "cagr_pct": -3.097483,
+        "sharpe_ratio": -0.048694,
+        "sortino_ratio": -0.074733,
+        "max_drawdown_pct": 50.268687,
+        "calmar": -0.061619
+      },
+      "n_fills": 476,
+      "n_reversals": 2,
+      "total_costs_paid": 2051.0945,
+      "final_equity": 6875.7822,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "IWM",
+      "parameters": {
+        "fast": 19,
+        "slow": 39,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.05
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -35.373745,
+        "cagr_pct": -3.600595,
+        "sharpe_ratio": -0.070193,
+        "sortino_ratio": -0.106908,
+        "max_drawdown_pct": 53.046602,
+        "calmar": -0.067876
+      },
+      "n_fills": 410,
+      "n_reversals": 1,
+      "total_costs_paid": 1737.4821,
+      "final_equity": 6462.6255,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "IWM",
+      "parameters": {
+        "fast": 19,
+        "slow": 39,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.08
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -26.606743,
+        "cagr_pct": -2.564971,
+        "sharpe_ratio": -0.019206,
+        "sortino_ratio": -0.029302,
+        "max_drawdown_pct": 51.752305,
+        "calmar": -0.049562
+      },
+      "n_fills": 388,
+      "n_reversals": 0,
+      "total_costs_paid": 1684.7828,
+      "final_equity": 7339.3257,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "IWM",
+      "parameters": {
+        "fast": 19,
+        "slow": 39,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.03
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -25.156822,
+        "cagr_pct": -2.404726,
+        "sharpe_ratio": -0.017821,
+        "sortino_ratio": -0.029441,
+        "max_drawdown_pct": 46.635989,
+        "calmar": -0.051564
+      },
+      "n_fills": 786,
+      "n_reversals": 10,
+      "total_costs_paid": 3373.0302,
+      "final_equity": 7484.3178,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "IWM",
+      "parameters": {
+        "fast": 19,
+        "slow": 39,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.05
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -33.281857,
+        "cagr_pct": -3.342292,
+        "sharpe_ratio": -0.062777,
+        "sortino_ratio": -0.101593,
+        "max_drawdown_pct": 51.386842,
+        "calmar": -0.065042
+      },
+      "n_fills": 512,
+      "n_reversals": 0,
+      "total_costs_paid": 2157.2394,
+      "final_equity": 6671.8143,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "IWM",
+      "parameters": {
+        "fast": 19,
+        "slow": 39,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.08
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -23.158891,
+        "cagr_pct": -2.188512,
+        "sharpe_ratio": -0.001656,
+        "sortino_ratio": -0.002558,
+        "max_drawdown_pct": 47.022524,
+        "calmar": -0.046542
+      },
+      "n_fills": 410,
+      "n_reversals": 0,
+      "total_costs_paid": 1814.4806,
+      "final_equity": 7684.1109,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "AAPL",
+      "parameters": {
+        "fast": 8,
+        "slow": 21,
+        "signal": 5
+      },
+      "stop": {
+        "mode": "none",
+        "fraction": null
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -42.70967,
+        "cagr_pct": -4.571339,
+        "sharpe_ratio": -0.028716,
+        "sortino_ratio": -0.037028,
+        "max_drawdown_pct": 50.994346,
+        "calmar": -0.089644
+      },
+      "n_fills": 712,
+      "n_reversals": 0,
+      "total_costs_paid": 2822.9341,
+      "final_equity": 5729.033,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "AAPL",
+      "parameters": {
+        "fast": 8,
+        "slow": 21,
+        "signal": 5
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.03
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -50.614394,
+        "cagr_pct": -5.754107,
+        "sharpe_ratio": -0.092695,
+        "sortino_ratio": -0.130942,
+        "max_drawdown_pct": 59.051009,
+        "calmar": -0.097443
+      },
+      "n_fills": 854,
+      "n_reversals": 22,
+      "total_costs_paid": 3392.2401,
+      "final_equity": 4938.5606,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "AAPL",
+      "parameters": {
+        "fast": 8,
+        "slow": 21,
+        "signal": 5
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.05
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -16.87369,
+        "cagr_pct": -1.540407,
+        "sharpe_ratio": 0.078064,
+        "sortino_ratio": 0.106657,
+        "max_drawdown_pct": 49.407736,
+        "calmar": -0.031177
+      },
+      "n_fills": 726,
+      "n_reversals": 3,
+      "total_costs_paid": 3857.244,
+      "final_equity": 8312.631,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "AAPL",
+      "parameters": {
+        "fast": 8,
+        "slow": 21,
+        "signal": 5
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.08
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -28.832072,
+        "cagr_pct": -2.816646,
+        "sharpe_ratio": 0.032624,
+        "sortino_ratio": 0.043782,
+        "max_drawdown_pct": 49.336641,
+        "calmar": -0.05709
+      },
+      "n_fills": 712,
+      "n_reversals": 0,
+      "total_costs_paid": 3376.185,
+      "final_equity": 7116.7928,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "AAPL",
+      "parameters": {
+        "fast": 8,
+        "slow": 21,
+        "signal": 5
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.03
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -25.873647,
+        "cagr_pct": -2.483591,
+        "sharpe_ratio": 0.021784,
+        "sortino_ratio": 0.033871,
+        "max_drawdown_pct": 48.877708,
+        "calmar": -0.050812
+      },
+      "n_fills": 1138,
+      "n_reversals": 38,
+      "total_costs_paid": 5614.011,
+      "final_equity": 7412.6353,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "AAPL",
+      "parameters": {
+        "fast": 8,
+        "slow": 21,
+        "signal": 5
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.05
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -11.549159,
+        "cagr_pct": -1.02558,
+        "sharpe_ratio": 0.090969,
+        "sortino_ratio": 0.129416,
+        "max_drawdown_pct": 38.622444,
+        "calmar": -0.026554
+      },
+      "n_fills": 818,
+      "n_reversals": 5,
+      "total_costs_paid": 4138.533,
+      "final_equity": 8845.0841,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "AAPL",
+      "parameters": {
+        "fast": 8,
+        "slow": 21,
+        "signal": 5
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.08
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -20.346906,
+        "cagr_pct": -1.892768,
+        "sharpe_ratio": 0.061793,
+        "sortino_ratio": 0.085478,
+        "max_drawdown_pct": 48.891469,
+        "calmar": -0.038714
+      },
+      "n_fills": 728,
+      "n_reversals": 1,
+      "total_costs_paid": 3740.3629,
+      "final_equity": 7965.3094,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "AAPL",
+      "parameters": {
+        "fast": 12,
+        "slow": 26,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "none",
+        "fraction": null
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": 129.202046,
+        "cagr_pct": 7.215692,
+        "sharpe_ratio": 0.394648,
+        "sortino_ratio": 0.541687,
+        "max_drawdown_pct": 48.969786,
+        "calmar": 0.14735
+      },
+      "n_fills": 428,
+      "n_reversals": 0,
+      "total_costs_paid": 5003.6868,
+      "final_equity": 22920.2046,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "AAPL",
+      "parameters": {
+        "fast": 12,
+        "slow": 26,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.03
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": 70.775926,
+        "cagr_pct": 4.59811,
+        "sharpe_ratio": 0.303143,
+        "sortino_ratio": 0.432494,
+        "max_drawdown_pct": 48.025658,
+        "calmar": 0.095743
+      },
+      "n_fills": 602,
+      "n_reversals": 16,
+      "total_costs_paid": 5783.2572,
+      "final_equity": 17077.5926,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "AAPL",
+      "parameters": {
+        "fast": 12,
+        "slow": 26,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.05
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": 128.443836,
+        "cagr_pct": 7.185854,
+        "sharpe_ratio": 0.396133,
+        "sortino_ratio": 0.558941,
+        "max_drawdown_pct": 47.831585,
+        "calmar": 0.150232
+      },
+      "n_fills": 480,
+      "n_reversals": 2,
+      "total_costs_paid": 5520.4629,
+      "final_equity": 22844.3836,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "AAPL",
+      "parameters": {
+        "fast": 12,
+        "slow": 26,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.08
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": 132.270984,
+        "cagr_pct": 7.335548,
+        "sharpe_ratio": 0.399252,
+        "sortino_ratio": 0.550958,
+        "max_drawdown_pct": 47.635341,
+        "calmar": 0.153994
+      },
+      "n_fills": 442,
+      "n_reversals": 0,
+      "total_costs_paid": 5097.3253,
+      "final_equity": 23227.0984,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "AAPL",
+      "parameters": {
+        "fast": 12,
+        "slow": 26,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.03
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": 94.865404,
+        "cagr_pct": 5.763964,
+        "sharpe_ratio": 0.349771,
+        "sortino_ratio": 0.552628,
+        "max_drawdown_pct": 48.741742,
+        "calmar": 0.118255
+      },
+      "n_fills": 1004,
+      "n_reversals": 36,
+      "total_costs_paid": 10094.0199,
+      "final_equity": 19486.5404,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "AAPL",
+      "parameters": {
+        "fast": 12,
+        "slow": 26,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.05
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": 56.339461,
+        "cagr_pct": 3.824958,
+        "sharpe_ratio": 0.274503,
+        "sortino_ratio": 0.399847,
+        "max_drawdown_pct": 44.170091,
+        "calmar": 0.086596
+      },
+      "n_fills": 638,
+      "n_reversals": 4,
+      "total_costs_paid": 5678.7243,
+      "final_equity": 15633.9461,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "AAPL",
+      "parameters": {
+        "fast": 12,
+        "slow": 26,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.08
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": 160.957318,
+        "cagr_pct": 8.390654,
+        "sharpe_ratio": 0.438855,
+        "sortino_ratio": 0.622312,
+        "max_drawdown_pct": 48.635317,
+        "calmar": 0.172522
+      },
+      "n_fills": 472,
+      "n_reversals": 0,
+      "total_costs_paid": 5898.8277,
+      "final_equity": 26095.7318,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "AAPL",
+      "parameters": {
+        "fast": 19,
+        "slow": 39,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "none",
+        "fraction": null
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": 136.011521,
+        "cagr_pct": 7.479686,
+        "sharpe_ratio": 0.405737,
+        "sortino_ratio": 0.574551,
+        "max_drawdown_pct": 49.099138,
+        "calmar": 0.152338
+      },
+      "n_fills": 350,
+      "n_reversals": 0,
+      "total_costs_paid": 4537.2353,
+      "final_equity": 23601.1521,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "AAPL",
+      "parameters": {
+        "fast": 19,
+        "slow": 39,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.03
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": 91.574579,
+        "cagr_pct": 5.612757,
+        "sharpe_ratio": 0.34088,
+        "sortino_ratio": 0.49443,
+        "max_drawdown_pct": 54.355675,
+        "calmar": 0.10326
+      },
+      "n_fills": 502,
+      "n_reversals": 14,
+      "total_costs_paid": 5821.1708,
+      "final_equity": 19157.4579,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "AAPL",
+      "parameters": {
+        "fast": 19,
+        "slow": 39,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.05
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": 126.41712,
+        "cagr_pct": 7.105649,
+        "sharpe_ratio": 0.393701,
+        "sortino_ratio": 0.562535,
+        "max_drawdown_pct": 51.806511,
+        "calmar": 0.137157
+      },
+      "n_fills": 408,
+      "n_reversals": 0,
+      "total_costs_paid": 5196.2684,
+      "final_equity": 22641.712,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "AAPL",
+      "parameters": {
+        "fast": 19,
+        "slow": 39,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.08
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": 151.333261,
+        "cagr_pct": 8.049061,
+        "sharpe_ratio": 0.425847,
+        "sortino_ratio": 0.603213,
+        "max_drawdown_pct": 48.832353,
+        "calmar": 0.16483
+      },
+      "n_fills": 360,
+      "n_reversals": 0,
+      "total_costs_paid": 4886.7237,
+      "final_equity": 25133.3261,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "AAPL",
+      "parameters": {
+        "fast": 19,
+        "slow": 39,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.03
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": 147.752393,
+        "cagr_pct": 7.918898,
+        "sharpe_ratio": 0.431983,
+        "sortino_ratio": 0.715664,
+        "max_drawdown_pct": 46.960183,
+        "calmar": 0.16863
+      },
+      "n_fills": 948,
+      "n_reversals": 36,
+      "total_costs_paid": 12375.8052,
+      "final_equity": 24775.2393,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "AAPL",
+      "parameters": {
+        "fast": 19,
+        "slow": 39,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.05
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": 75.070023,
+        "cagr_pct": 4.816533,
+        "sharpe_ratio": 0.311419,
+        "sortino_ratio": 0.471603,
+        "max_drawdown_pct": 54.168092,
+        "calmar": 0.088918
+      },
+      "n_fills": 582,
+      "n_reversals": 3,
+      "total_costs_paid": 6511.8284,
+      "final_equity": 17507.0023,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "AAPL",
+      "parameters": {
+        "fast": 19,
+        "slow": 39,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.08
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": 203.153514,
+        "cagr_pct": 9.763933,
+        "sharpe_ratio": 0.488772,
+        "sortino_ratio": 0.72333,
+        "max_drawdown_pct": 47.270924,
+        "calmar": 0.206553
+      },
+      "n_fills": 416,
+      "n_reversals": 0,
+      "total_costs_paid": 6589.7325,
+      "final_equity": 30315.3514,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "AMZN",
+      "parameters": {
+        "fast": 8,
+        "slow": 21,
+        "signal": 5
+      },
+      "stop": {
+        "mode": "none",
+        "fraction": null
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -82.371,
+        "cagr_pct": -13.566296,
+        "sharpe_ratio": -0.281687,
+        "sortino_ratio": -0.38448,
+        "max_drawdown_pct": 91.778776,
+        "calmar": -0.147815
+      },
+      "n_fills": 736,
+      "n_reversals": 1,
+      "total_costs_paid": 3457.6199,
+      "final_equity": 1762.9,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "AMZN",
+      "parameters": {
+        "fast": 8,
+        "slow": 21,
+        "signal": 5
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.03
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -81.043863,
+        "cagr_pct": -13.037706,
+        "sharpe_ratio": -0.307814,
+        "sortino_ratio": -0.457533,
+        "max_drawdown_pct": 89.739954,
+        "calmar": -0.145283
+      },
+      "n_fills": 884,
+      "n_reversals": 38,
+      "total_costs_paid": 3882.2276,
+      "final_equity": 1895.6137,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "AMZN",
+      "parameters": {
+        "fast": 8,
+        "slow": 21,
+        "signal": 5
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.05
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -78.968038,
+        "cagr_pct": -12.275298,
+        "sharpe_ratio": -0.260574,
+        "sortino_ratio": -0.375044,
+        "max_drawdown_pct": 90.586964,
+        "calmar": -0.135508
+      },
+      "n_fills": 772,
+      "n_reversals": 6,
+      "total_costs_paid": 3963.0219,
+      "final_equity": 2103.1962,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "AMZN",
+      "parameters": {
+        "fast": 8,
+        "slow": 21,
+        "signal": 5
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.08
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -77.979731,
+        "cagr_pct": -11.936265,
+        "sharpe_ratio": -0.234833,
+        "sortino_ratio": -0.33466,
+        "max_drawdown_pct": 89.96767,
+        "calmar": -0.132673
+      },
+      "n_fills": 746,
+      "n_reversals": 2,
+      "total_costs_paid": 3581.1466,
+      "final_equity": 2202.0269,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "AMZN",
+      "parameters": {
+        "fast": 8,
+        "slow": 21,
+        "signal": 5
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.03
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -69.100146,
+        "cagr_pct": -9.394129,
+        "sharpe_ratio": -0.195042,
+        "sortino_ratio": -0.328248,
+        "max_drawdown_pct": 85.185735,
+        "calmar": -0.110278
+      },
+      "n_fills": 1314,
+      "n_reversals": 62,
+      "total_costs_paid": 7021.8958,
+      "final_equity": 3089.9854,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "AMZN",
+      "parameters": {
+        "fast": 8,
+        "slow": 21,
+        "signal": 5
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.05
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -78.190787,
+        "cagr_pct": -12.007479,
+        "sharpe_ratio": -0.268404,
+        "sortino_ratio": -0.407428,
+        "max_drawdown_pct": 87.862966,
+        "calmar": -0.136661
+      },
+      "n_fills": 918,
+      "n_reversals": 7,
+      "total_costs_paid": 4302.9278,
+      "final_equity": 2180.9213,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "AMZN",
+      "parameters": {
+        "fast": 8,
+        "slow": 21,
+        "signal": 5
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.08
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -80.466524,
+        "cagr_pct": -12.81827,
+        "sharpe_ratio": -0.273079,
+        "sortino_ratio": -0.39297,
+        "max_drawdown_pct": 89.593544,
+        "calmar": -0.143071
+      },
+      "n_fills": 782,
+      "n_reversals": 2,
+      "total_costs_paid": 3514.1081,
+      "final_equity": 1953.3476,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "AMZN",
+      "parameters": {
+        "fast": 12,
+        "slow": 26,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "none",
+        "fraction": null
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -83.994244,
+        "cagr_pct": -14.264793,
+        "sharpe_ratio": -0.32045,
+        "sortino_ratio": -0.452069,
+        "max_drawdown_pct": 87.993665,
+        "calmar": -0.162112
+      },
+      "n_fills": 490,
+      "n_reversals": 0,
+      "total_costs_paid": 1218.8612,
+      "final_equity": 1600.5756,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "AMZN",
+      "parameters": {
+        "fast": 12,
+        "slow": 26,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.03
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -69.584753,
+        "cagr_pct": -9.514358,
+        "sharpe_ratio": -0.173463,
+        "sortino_ratio": -0.260072,
+        "max_drawdown_pct": 77.125538,
+        "calmar": -0.123362
+      },
+      "n_fills": 684,
+      "n_reversals": 28,
+      "total_costs_paid": 2236.1155,
+      "final_equity": 3041.5247,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "AMZN",
+      "parameters": {
+        "fast": 12,
+        "slow": 26,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.05
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -82.985825,
+        "cagr_pct": -13.823646,
+        "sharpe_ratio": -0.315395,
+        "sortino_ratio": -0.453655,
+        "max_drawdown_pct": 86.869001,
+        "calmar": -0.159132
+      },
+      "n_fills": 568,
+      "n_reversals": 6,
+      "total_costs_paid": 1389.7482,
+      "final_equity": 1701.4175,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "AMZN",
+      "parameters": {
+        "fast": 12,
+        "slow": 26,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.08
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -80.722916,
+        "cagr_pct": -12.914977,
+        "sharpe_ratio": -0.280292,
+        "sortino_ratio": -0.40612,
+        "max_drawdown_pct": 84.497849,
+        "calmar": -0.152844
+      },
+      "n_fills": 510,
+      "n_reversals": 1,
+      "total_costs_paid": 1314.6547,
+      "final_equity": 1927.7084,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "AMZN",
+      "parameters": {
+        "fast": 12,
+        "slow": 26,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.03
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -72.367659,
+        "cagr_pct": -10.240777,
+        "sharpe_ratio": -0.235235,
+        "sortino_ratio": -0.407822,
+        "max_drawdown_pct": 79.15866,
+        "calmar": -0.12937
+      },
+      "n_fills": 1252,
+      "n_reversals": 61,
+      "total_costs_paid": 4021.6324,
+      "final_equity": 2763.2341,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "AMZN",
+      "parameters": {
+        "fast": 12,
+        "slow": 26,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.05
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -79.951576,
+        "cagr_pct": -12.627505,
+        "sharpe_ratio": -0.301611,
+        "sortino_ratio": -0.47251,
+        "max_drawdown_pct": 84.499452,
+        "calmar": -0.149439
+      },
+      "n_fills": 780,
+      "n_reversals": 7,
+      "total_costs_paid": 1966.0649,
+      "final_equity": 2004.8424,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "AMZN",
+      "parameters": {
+        "fast": 12,
+        "slow": 26,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.08
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -81.467228,
+        "cagr_pct": -13.202545,
+        "sharpe_ratio": -0.295894,
+        "sortino_ratio": -0.430541,
+        "max_drawdown_pct": 85.594398,
+        "calmar": -0.154245
+      },
+      "n_fills": 582,
+      "n_reversals": 1,
+      "total_costs_paid": 1454.7967,
+      "final_equity": 1853.2772,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "AMZN",
+      "parameters": {
+        "fast": 19,
+        "slow": 39,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "none",
+        "fraction": null
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -72.858552,
+        "cagr_pct": -10.375825,
+        "sharpe_ratio": -0.190984,
+        "sortino_ratio": -0.276282,
+        "max_drawdown_pct": 85.508725,
+        "calmar": -0.121342
+      },
+      "n_fills": 382,
+      "n_reversals": 0,
+      "total_costs_paid": 1611.249,
+      "final_equity": 2714.1448,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "AMZN",
+      "parameters": {
+        "fast": 19,
+        "slow": 39,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.03
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -73.142759,
+        "cagr_pct": -10.455038,
+        "sharpe_ratio": -0.212457,
+        "sortino_ratio": -0.32065,
+        "max_drawdown_pct": 84.369365,
+        "calmar": -0.12392
+      },
+      "n_fills": 602,
+      "n_reversals": 22,
+      "total_costs_paid": 2470.1508,
+      "final_equity": 2685.7241,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "AMZN",
+      "parameters": {
+        "fast": 19,
+        "slow": 39,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.05
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -76.97554,
+        "cagr_pct": -11.60577,
+        "sharpe_ratio": -0.242878,
+        "sortino_ratio": -0.35493,
+        "max_drawdown_pct": 87.349522,
+        "calmar": -0.132866
+      },
+      "n_fills": 460,
+      "n_reversals": 3,
+      "total_costs_paid": 1868.9755,
+      "final_equity": 2302.446,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "AMZN",
+      "parameters": {
+        "fast": 19,
+        "slow": 39,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.08
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -78.094722,
+        "cagr_pct": -11.974987,
+        "sharpe_ratio": -0.251429,
+        "sortino_ratio": -0.364499,
+        "max_drawdown_pct": 87.612638,
+        "calmar": -0.136681
+      },
+      "n_fills": 402,
+      "n_reversals": 1,
+      "total_costs_paid": 1609.077,
+      "final_equity": 2190.5278,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "AMZN",
+      "parameters": {
+        "fast": 19,
+        "slow": 39,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.03
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -74.040868,
+        "cagr_pct": -10.710504,
+        "sharpe_ratio": -0.249171,
+        "sortino_ratio": -0.422608,
+        "max_drawdown_pct": 84.412497,
+        "calmar": -0.126883
+      },
+      "n_fills": 1204,
+      "n_reversals": 58,
+      "total_costs_paid": 4962.2402,
+      "final_equity": 2595.9132,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "AMZN",
+      "parameters": {
+        "fast": 19,
+        "slow": 39,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.05
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -82.559756,
+        "cagr_pct": -13.644418,
+        "sharpe_ratio": -0.339786,
+        "sortino_ratio": -0.530443,
+        "max_drawdown_pct": 89.219814,
+        "calmar": -0.15293
+      },
+      "n_fills": 722,
+      "n_reversals": 6,
+      "total_costs_paid": 2472.2555,
+      "final_equity": 1744.0244,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "AMZN",
+      "parameters": {
+        "fast": 19,
+        "slow": 39,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.08
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -75.227738,
+        "cagr_pct": -11.060821,
+        "sharpe_ratio": -0.2213,
+        "sortino_ratio": -0.327761,
+        "max_drawdown_pct": 85.921241,
+        "calmar": -0.128732
+      },
+      "n_fills": 510,
+      "n_reversals": 1,
+      "total_costs_paid": 2126.7902,
+      "final_equity": 2477.2262,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "GOOGL",
+      "parameters": {
+        "fast": 8,
+        "slow": 21,
+        "signal": 5
+      },
+      "stop": {
+        "mode": "none",
+        "fraction": null
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -90.969546,
+        "cagr_pct": -18.289173,
+        "sharpe_ratio": -0.550904,
+        "sortino_ratio": -0.803502,
+        "max_drawdown_pct": 92.794704,
+        "calmar": -0.197093
+      },
+      "n_fills": 774,
+      "n_reversals": 0,
+      "total_costs_paid": 1506.4265,
+      "final_equity": 903.0454,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "GOOGL",
+      "parameters": {
+        "fast": 8,
+        "slow": 21,
+        "signal": 5
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.03
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -93.109882,
+        "cagr_pct": -20.124969,
+        "sharpe_ratio": -0.657417,
+        "sortino_ratio": -0.984235,
+        "max_drawdown_pct": 93.899618,
+        "calmar": -0.214324
+      },
+      "n_fills": 936,
+      "n_reversals": 28,
+      "total_costs_paid": 1599.9132,
+      "final_equity": 689.0118,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "GOOGL",
+      "parameters": {
+        "fast": 8,
+        "slow": 21,
+        "signal": 5
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.05
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -92.464538,
+        "cagr_pct": -19.52199,
+        "sharpe_ratio": -0.607661,
+        "sortino_ratio": -0.894822,
+        "max_drawdown_pct": 93.520118,
+        "calmar": -0.208746
+      },
+      "n_fills": 816,
+      "n_reversals": 2,
+      "total_costs_paid": 1444.5276,
+      "final_equity": 753.5462,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "GOOGL",
+      "parameters": {
+        "fast": 8,
+        "slow": 21,
+        "signal": 5
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.08
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -91.717623,
+        "cagr_pct": -18.880546,
+        "sharpe_ratio": -0.576443,
+        "sortino_ratio": -0.840634,
+        "max_drawdown_pct": 93.312734,
+        "calmar": -0.202336
+      },
+      "n_fills": 780,
+      "n_reversals": 0,
+      "total_costs_paid": 1436.4645,
+      "final_equity": 828.2377,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "GOOGL",
+      "parameters": {
+        "fast": 8,
+        "slow": 21,
+        "signal": 5
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.03
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -91.729891,
+        "cagr_pct": -18.890646,
+        "sharpe_ratio": -0.655766,
+        "sortino_ratio": -1.057353,
+        "max_drawdown_pct": 92.86872,
+        "calmar": -0.203412
+      },
+      "n_fills": 1236,
+      "n_reversals": 39,
+      "total_costs_paid": 2252.8193,
+      "final_equity": 827.0109,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "GOOGL",
+      "parameters": {
+        "fast": 8,
+        "slow": 21,
+        "signal": 5
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.05
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -92.141587,
+        "cagr_pct": -19.237803,
+        "sharpe_ratio": -0.611599,
+        "sortino_ratio": -0.932233,
+        "max_drawdown_pct": 93.569616,
+        "calmar": -0.205599
+      },
+      "n_fills": 912,
+      "n_reversals": 4,
+      "total_costs_paid": 1617.9311,
+      "final_equity": 785.8413,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "GOOGL",
+      "parameters": {
+        "fast": 8,
+        "slow": 21,
+        "signal": 5
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.08
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -91.402186,
+        "cagr_pct": -18.625451,
+        "sharpe_ratio": -0.568313,
+        "sortino_ratio": -0.824729,
+        "max_drawdown_pct": 93.272342,
+        "calmar": -0.199689
+      },
+      "n_fills": 788,
+      "n_reversals": 0,
+      "total_costs_paid": 1507.2797,
+      "final_equity": 859.7814,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "GOOGL",
+      "parameters": {
+        "fast": 12,
+        "slow": 26,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "none",
+        "fraction": null
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -79.298792,
+        "cagr_pct": -12.392026,
+        "sharpe_ratio": -0.318624,
+        "sortino_ratio": -0.461911,
+        "max_drawdown_pct": 85.498503,
+        "calmar": -0.144939
+      },
+      "n_fills": 504,
+      "n_reversals": 0,
+      "total_costs_paid": 1175.4482,
+      "final_equity": 2070.1208,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "GOOGL",
+      "parameters": {
+        "fast": 12,
+        "slow": 26,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.03
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -84.141163,
+        "cagr_pct": -14.331179,
+        "sharpe_ratio": -0.416061,
+        "sortino_ratio": -0.615656,
+        "max_drawdown_pct": 86.526396,
+        "calmar": -0.165628
+      },
+      "n_fills": 684,
+      "n_reversals": 14,
+      "total_costs_paid": 1487.85,
+      "final_equity": 1585.8837,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "GOOGL",
+      "parameters": {
+        "fast": 12,
+        "slow": 26,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.05
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -87.077989,
+        "cagr_pct": -15.792315,
+        "sharpe_ratio": -0.460477,
+        "sortino_ratio": -0.667613,
+        "max_drawdown_pct": 89.67027,
+        "calmar": -0.176115
+      },
+      "n_fills": 566,
+      "n_reversals": 0,
+      "total_costs_paid": 1208.5022,
+      "final_equity": 1292.2011,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "GOOGL",
+      "parameters": {
+        "fast": 12,
+        "slow": 26,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.08
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -79.911449,
+        "cagr_pct": -12.612828,
+        "sharpe_ratio": -0.329866,
+        "sortino_ratio": -0.481844,
+        "max_drawdown_pct": 85.426559,
+        "calmar": -0.147645
+      },
+      "n_fills": 510,
+      "n_reversals": 0,
+      "total_costs_paid": 1193.2708,
+      "final_equity": 2008.8551,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "GOOGL",
+      "parameters": {
+        "fast": 12,
+        "slow": 26,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.03
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -83.450465,
+        "cagr_pct": -14.023848,
+        "sharpe_ratio": -0.445534,
+        "sortino_ratio": -0.708634,
+        "max_drawdown_pct": 87.48186,
+        "calmar": -0.160306
+      },
+      "n_fills": 1130,
+      "n_reversals": 27,
+      "total_costs_paid": 2365.5203,
+      "final_equity": 1654.9535,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "GOOGL",
+      "parameters": {
+        "fast": 12,
+        "slow": 26,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.05
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -86.513887,
+        "cagr_pct": -15.489535,
+        "sharpe_ratio": -0.464933,
+        "sortino_ratio": -0.705439,
+        "max_drawdown_pct": 89.507744,
+        "calmar": -0.173052
+      },
+      "n_fills": 746,
+      "n_reversals": 4,
+      "total_costs_paid": 1496.3885,
+      "final_equity": 1348.6113,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "GOOGL",
+      "parameters": {
+        "fast": 12,
+        "slow": 26,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.08
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -81.341247,
+        "cagr_pct": -13.153136,
+        "sharpe_ratio": -0.357635,
+        "sortino_ratio": -0.527195,
+        "max_drawdown_pct": 87.321016,
+        "calmar": -0.15063
+      },
+      "n_fills": 558,
+      "n_reversals": 0,
+      "total_costs_paid": 1246.9717,
+      "final_equity": 1865.8753,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "GOOGL",
+      "parameters": {
+        "fast": 19,
+        "slow": 39,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "none",
+        "fraction": null
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -75.074208,
+        "cagr_pct": -11.01465,
+        "sharpe_ratio": -0.266125,
+        "sortino_ratio": -0.392692,
+        "max_drawdown_pct": 79.863935,
+        "calmar": -0.137918
+      },
+      "n_fills": 396,
+      "n_reversals": 0,
+      "total_costs_paid": 1145.3738,
+      "final_equity": 2492.5792,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "GOOGL",
+      "parameters": {
+        "fast": 19,
+        "slow": 39,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.03
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -76.090307,
+        "cagr_pct": -11.3252,
+        "sharpe_ratio": -0.307256,
+        "sortino_ratio": -0.466552,
+        "max_drawdown_pct": 82.399859,
+        "calmar": -0.137442
+      },
+      "n_fills": 564,
+      "n_reversals": 11,
+      "total_costs_paid": 1532.3069,
+      "final_equity": 2390.9693,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "GOOGL",
+      "parameters": {
+        "fast": 19,
+        "slow": 39,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.05
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -69.570026,
+        "cagr_pct": -9.510678,
+        "sharpe_ratio": -0.21491,
+        "sortino_ratio": -0.326197,
+        "max_drawdown_pct": 75.965741,
+        "calmar": -0.125197
+      },
+      "n_fills": 464,
+      "n_reversals": 2,
+      "total_costs_paid": 1365.1519,
+      "final_equity": 3042.9974,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "GOOGL",
+      "parameters": {
+        "fast": 19,
+        "slow": 39,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.08
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -73.749702,
+        "cagr_pct": -10.626806,
+        "sharpe_ratio": -0.25572,
+        "sortino_ratio": -0.384511,
+        "max_drawdown_pct": 78.558077,
+        "calmar": -0.135273
+      },
+      "n_fills": 404,
+      "n_reversals": 0,
+      "total_costs_paid": 1201.1755,
+      "final_equity": 2625.0298,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "GOOGL",
+      "parameters": {
+        "fast": 19,
+        "slow": 39,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.03
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -75.980926,
+        "cagr_pct": -11.291196,
+        "sharpe_ratio": -0.332768,
+        "sortino_ratio": -0.545606,
+        "max_drawdown_pct": 81.267501,
+        "calmar": -0.138939
+      },
+      "n_fills": 1060,
+      "n_reversals": 29,
+      "total_costs_paid": 2735.8141,
+      "final_equity": 2401.9074,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "GOOGL",
+      "parameters": {
+        "fast": 19,
+        "slow": 39,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.05
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -83.878915,
+        "cagr_pct": -14.213071,
+        "sharpe_ratio": -0.417722,
+        "sortino_ratio": -0.646764,
+        "max_drawdown_pct": 87.766741,
+        "calmar": -0.161941
+      },
+      "n_fills": 676,
+      "n_reversals": 5,
+      "total_costs_paid": 1706.6297,
+      "final_equity": 1612.1085,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "GOOGL",
+      "parameters": {
+        "fast": 19,
+        "slow": 39,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.08
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -74.478372,
+        "cagr_pct": -10.837897,
+        "sharpe_ratio": -0.265476,
+        "sortino_ratio": -0.401409,
+        "max_drawdown_pct": 80.564571,
+        "calmar": -0.134524
+      },
+      "n_fills": 472,
+      "n_reversals": 0,
+      "total_costs_paid": 1226.7142,
+      "final_equity": 2552.1628,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "META",
+      "parameters": {
+        "fast": 8,
+        "slow": 21,
+        "signal": 5
+      },
+      "stop": {
+        "mode": "none",
+        "fraction": null
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -94.87224,
+        "cagr_pct": -22.082694,
+        "sharpe_ratio": -0.490413,
+        "sortino_ratio": -0.605034,
+        "max_drawdown_pct": 97.232581,
+        "calmar": -0.227112
+      },
+      "n_fills": 704,
+      "n_reversals": 0,
+      "total_costs_paid": 1127.3973,
+      "final_equity": 512.776,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "META",
+      "parameters": {
+        "fast": 8,
+        "slow": 21,
+        "signal": 5
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.03
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -95.425361,
+        "cagr_pct": -22.826185,
+        "sharpe_ratio": -0.555159,
+        "sortino_ratio": -0.705266,
+        "max_drawdown_pct": 97.555459,
+        "calmar": -0.233982
+      },
+      "n_fills": 898,
+      "n_reversals": 36,
+      "total_costs_paid": 1184.8475,
+      "final_equity": 457.4639,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "META",
+      "parameters": {
+        "fast": 8,
+        "slow": 21,
+        "signal": 5
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.05
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -95.883616,
+        "cagr_pct": -23.507415,
+        "sharpe_ratio": -0.553311,
+        "sortino_ratio": -0.690409,
+        "max_drawdown_pct": 97.3245,
+        "calmar": -0.241536
+      },
+      "n_fills": 766,
+      "n_reversals": 8,
+      "total_costs_paid": 1136.7172,
+      "final_equity": 411.6384,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "META",
+      "parameters": {
+        "fast": 8,
+        "slow": 21,
+        "signal": 5
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.08
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -95.087062,
+        "cagr_pct": -22.362298,
+        "sharpe_ratio": -0.508999,
+        "sortino_ratio": -0.639433,
+        "max_drawdown_pct": 97.317874,
+        "calmar": -0.229786
+      },
+      "n_fills": 720,
+      "n_reversals": 1,
+      "total_costs_paid": 1117.3039,
+      "final_equity": 491.2938,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "META",
+      "parameters": {
+        "fast": 8,
+        "slow": 21,
+        "signal": 5
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.03
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -94.362781,
+        "cagr_pct": -21.460261,
+        "sharpe_ratio": -0.57543,
+        "sortino_ratio": -0.808249,
+        "max_drawdown_pct": 96.466777,
+        "calmar": -0.222463
+      },
+      "n_fills": 1366,
+      "n_reversals": 62,
+      "total_costs_paid": 1551.126,
+      "final_equity": 563.7219,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "META",
+      "parameters": {
+        "fast": 8,
+        "slow": 21,
+        "signal": 5
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.05
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -94.641479,
+        "cagr_pct": -21.794054,
+        "sharpe_ratio": -0.539233,
+        "sortino_ratio": -0.716203,
+        "max_drawdown_pct": 96.965474,
+        "calmar": -0.224761
+      },
+      "n_fills": 908,
+      "n_reversals": 13,
+      "total_costs_paid": 1307.6128,
+      "final_equity": 535.8521,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "META",
+      "parameters": {
+        "fast": 8,
+        "slow": 21,
+        "signal": 5
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.08
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -93.932603,
+        "cagr_pct": -20.9736,
+        "sharpe_ratio": -0.472174,
+        "sortino_ratio": -0.597545,
+        "max_drawdown_pct": 96.797229,
+        "calmar": -0.216676
+      },
+      "n_fills": 748,
+      "n_reversals": 1,
+      "total_costs_paid": 1217.7796,
+      "final_equity": 606.7397,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "META",
+      "parameters": {
+        "fast": 12,
+        "slow": 26,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "none",
+        "fraction": null
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -85.480786,
+        "cagr_pct": -14.963922,
+        "sharpe_ratio": -0.256846,
+        "sortino_ratio": -0.352435,
+        "max_drawdown_pct": 91.913641,
+        "calmar": -0.162804
+      },
+      "n_fills": 486,
+      "n_reversals": 0,
+      "total_costs_paid": 927.771,
+      "final_equity": 1451.9214,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "META",
+      "parameters": {
+        "fast": 12,
+        "slow": 26,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.03
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -85.554058,
+        "cagr_pct": -15.000053,
+        "sharpe_ratio": -0.280793,
+        "sortino_ratio": -0.392147,
+        "max_drawdown_pct": 90.303099,
+        "calmar": -0.166108
+      },
+      "n_fills": 724,
+      "n_reversals": 26,
+      "total_costs_paid": 1240.4613,
+      "final_equity": 1444.5942,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "META",
+      "parameters": {
+        "fast": 12,
+        "slow": 26,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.05
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -89.14517,
+        "cagr_pct": -17.016388,
+        "sharpe_ratio": -0.334093,
+        "sortino_ratio": -0.455456,
+        "max_drawdown_pct": 92.814355,
+        "calmar": -0.183338
+      },
+      "n_fills": 578,
+      "n_reversals": 5,
+      "total_costs_paid": 1036.9929,
+      "final_equity": 1085.483,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "META",
+      "parameters": {
+        "fast": 12,
+        "slow": 26,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.08
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -85.051387,
+        "cagr_pct": -14.755479,
+        "sharpe_ratio": -0.252175,
+        "sortino_ratio": -0.343813,
+        "max_drawdown_pct": 91.167833,
+        "calmar": -0.16185
+      },
+      "n_fills": 508,
+      "n_reversals": 0,
+      "total_costs_paid": 976.5037,
+      "final_equity": 1494.8613,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "META",
+      "parameters": {
+        "fast": 12,
+        "slow": 26,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.03
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -83.79683,
+        "cagr_pct": -14.176465,
+        "sharpe_ratio": -0.312025,
+        "sortino_ratio": -0.495512,
+        "max_drawdown_pct": 88.997723,
+        "calmar": -0.15929
+      },
+      "n_fills": 1300,
+      "n_reversals": 53,
+      "total_costs_paid": 2031.7868,
+      "final_equity": 1620.317,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "META",
+      "parameters": {
+        "fast": 12,
+        "slow": 26,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.05
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -87.97562,
+        "cagr_pct": -16.300037,
+        "sharpe_ratio": -0.340574,
+        "sortino_ratio": -0.506342,
+        "max_drawdown_pct": 92.585021,
+        "calmar": -0.176055
+      },
+      "n_fills": 826,
+      "n_reversals": 11,
+      "total_costs_paid": 1241.2532,
+      "final_equity": 1202.438,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "META",
+      "parameters": {
+        "fast": 12,
+        "slow": 26,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.08
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -86.262319,
+        "cagr_pct": -15.358232,
+        "sharpe_ratio": -0.277582,
+        "sortino_ratio": -0.37933,
+        "max_drawdown_pct": 90.528293,
+        "calmar": -0.169651
+      },
+      "n_fills": 592,
+      "n_reversals": 1,
+      "total_costs_paid": 1108.5897,
+      "final_equity": 1373.7681,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "META",
+      "parameters": {
+        "fast": 19,
+        "slow": 39,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "none",
+        "fraction": null
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -68.494722,
+        "cagr_pct": -9.24633,
+        "sharpe_ratio": -0.087558,
+        "sortino_ratio": -0.117374,
+        "max_drawdown_pct": 89.960501,
+        "calmar": -0.102782
+      },
+      "n_fills": 372,
+      "n_reversals": 0,
+      "total_costs_paid": 1057.055,
+      "final_equity": 3150.5278,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "META",
+      "parameters": {
+        "fast": 19,
+        "slow": 39,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.03
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -76.470092,
+        "cagr_pct": -11.444386,
+        "sharpe_ratio": -0.167822,
+        "sortino_ratio": -0.228147,
+        "max_drawdown_pct": 89.982952,
+        "calmar": -0.127184
+      },
+      "n_fills": 622,
+      "n_reversals": 26,
+      "total_costs_paid": 1508.9165,
+      "final_equity": 2352.9908,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "META",
+      "parameters": {
+        "fast": 19,
+        "slow": 39,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.05
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -78.914333,
+        "cagr_pct": -12.256503,
+        "sharpe_ratio": -0.184444,
+        "sortino_ratio": -0.245453,
+        "max_drawdown_pct": 90.463738,
+        "calmar": -0.135485
+      },
+      "n_fills": 486,
+      "n_reversals": 7,
+      "total_costs_paid": 1227.3496,
+      "final_equity": 2108.5667,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "META",
+      "parameters": {
+        "fast": 19,
+        "slow": 39,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.08
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -72.737205,
+        "cagr_pct": -10.342234,
+        "sharpe_ratio": -0.123014,
+        "sortino_ratio": -0.164883,
+        "max_drawdown_pct": 91.040459,
+        "calmar": -0.1136
+      },
+      "n_fills": 404,
+      "n_reversals": 0,
+      "total_costs_paid": 1083.2591,
+      "final_equity": 2726.2795,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "META",
+      "parameters": {
+        "fast": 19,
+        "slow": 39,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.03
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -67.150193,
+        "cagr_pct": -8.927186,
+        "sharpe_ratio": -0.128724,
+        "sortino_ratio": -0.197402,
+        "max_drawdown_pct": 86.114647,
+        "calmar": -0.103666
+      },
+      "n_fills": 1240,
+      "n_reversals": 49,
+      "total_costs_paid": 2759.6463,
+      "final_equity": 3284.9807,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "META",
+      "parameters": {
+        "fast": 19,
+        "slow": 39,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.05
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -72.812174,
+        "cagr_pct": -10.36297,
+        "sharpe_ratio": -0.14291,
+        "sortino_ratio": -0.208763,
+        "max_drawdown_pct": 87.861341,
+        "calmar": -0.117947
+      },
+      "n_fills": 782,
+      "n_reversals": 13,
+      "total_costs_paid": 1681.3064,
+      "final_equity": 2718.7826,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "META",
+      "parameters": {
+        "fast": 19,
+        "slow": 39,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.08
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -74.556007,
+        "cagr_pct": -10.860712,
+        "sharpe_ratio": -0.137141,
+        "sortino_ratio": -0.182402,
+        "max_drawdown_pct": 90.01388,
+        "calmar": -0.120656
+      },
+      "n_fills": 508,
+      "n_reversals": 1,
+      "total_costs_paid": 1312.3682,
+      "final_equity": 2544.3993,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "MSFT",
+      "parameters": {
+        "fast": 8,
+        "slow": 21,
+        "signal": 5
+      },
+      "stop": {
+        "mode": "none",
+        "fraction": null
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -87.273549,
+        "cagr_pct": -15.900113,
+        "sharpe_ratio": -0.528994,
+        "sortino_ratio": -0.715911,
+        "max_drawdown_pct": 90.690826,
+        "calmar": -0.175322
+      },
+      "n_fills": 748,
+      "n_reversals": 0,
+      "total_costs_paid": 1599.1438,
+      "final_equity": 1272.6451,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "MSFT",
+      "parameters": {
+        "fast": 8,
+        "slow": 21,
+        "signal": 5
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.03
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -82.696923,
+        "cagr_pct": -13.701676,
+        "sharpe_ratio": -0.445851,
+        "sortino_ratio": -0.621234,
+        "max_drawdown_pct": 88.105681,
+        "calmar": -0.155514
+      },
+      "n_fills": 834,
+      "n_reversals": 21,
+      "total_costs_paid": 1869.6551,
+      "final_equity": 1730.3077,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "MSFT",
+      "parameters": {
+        "fast": 8,
+        "slow": 21,
+        "signal": 5
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.05
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -88.672669,
+        "cagr_pct": -16.718849,
+        "sharpe_ratio": -0.57407,
+        "sortino_ratio": -0.786509,
+        "max_drawdown_pct": 91.563476,
+        "calmar": -0.182593
+      },
+      "n_fills": 762,
+      "n_reversals": 1,
+      "total_costs_paid": 1605.9403,
+      "final_equity": 1132.7331,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "MSFT",
+      "parameters": {
+        "fast": 8,
+        "slow": 21,
+        "signal": 5
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.08
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -87.294434,
+        "cagr_pct": -15.911714,
+        "sharpe_ratio": -0.532656,
+        "sortino_ratio": -0.724996,
+        "max_drawdown_pct": 90.928533,
+        "calmar": -0.174991
+      },
+      "n_fills": 748,
+      "n_reversals": 0,
+      "total_costs_paid": 1604.1777,
+      "final_equity": 1270.5566,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "MSFT",
+      "parameters": {
+        "fast": 8,
+        "slow": 21,
+        "signal": 5
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.03
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -88.026265,
+        "cagr_pct": -16.329707,
+        "sharpe_ratio": -0.601618,
+        "sortino_ratio": -0.895779,
+        "max_drawdown_pct": 90.639282,
+        "calmar": -0.180161
+      },
+      "n_fills": 1136,
+      "n_reversals": 30,
+      "total_costs_paid": 2505.4481,
+      "final_equity": 1197.3735,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "MSFT",
+      "parameters": {
+        "fast": 8,
+        "slow": 21,
+        "signal": 5
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.05
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -91.425156,
+        "cagr_pct": -18.643735,
+        "sharpe_ratio": -0.684439,
+        "sortino_ratio": -0.978437,
+        "max_drawdown_pct": 93.444023,
+        "calmar": -0.199518
+      },
+      "n_fills": 854,
+      "n_reversals": 5,
+      "total_costs_paid": 1674.6127,
+      "final_equity": 857.4844,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "MSFT",
+      "parameters": {
+        "fast": 8,
+        "slow": 21,
+        "signal": 5
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.08
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -89.380641,
+        "cagr_pct": -17.169123,
+        "sharpe_ratio": -0.595565,
+        "sortino_ratio": -0.810932,
+        "max_drawdown_pct": 92.526053,
+        "calmar": -0.18556
+      },
+      "n_fills": 768,
+      "n_reversals": 0,
+      "total_costs_paid": 1564.6659,
+      "final_equity": 1061.9359,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "MSFT",
+      "parameters": {
+        "fast": 12,
+        "slow": 26,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "none",
+        "fraction": null
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -89.367752,
+        "cagr_pct": -17.160684,
+        "sharpe_ratio": -0.579656,
+        "sortino_ratio": -0.810819,
+        "max_drawdown_pct": 94.336621,
+        "calmar": -0.181909
+      },
+      "n_fills": 496,
+      "n_reversals": 0,
+      "total_costs_paid": 1075.1634,
+      "final_equity": 1063.2248,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "MSFT",
+      "parameters": {
+        "fast": 12,
+        "slow": 26,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.03
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -90.471648,
+        "cagr_pct": -17.919972,
+        "sharpe_ratio": -0.639941,
+        "sortino_ratio": -0.9228,
+        "max_drawdown_pct": 94.109852,
+        "calmar": -0.190415
+      },
+      "n_fills": 664,
+      "n_reversals": 12,
+      "total_costs_paid": 1303.9499,
+      "final_equity": 952.8352,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "MSFT",
+      "parameters": {
+        "fast": 12,
+        "slow": 26,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.05
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -89.7305,
+        "cagr_pct": -17.401884,
+        "sharpe_ratio": -0.600158,
+        "sortino_ratio": -0.848622,
+        "max_drawdown_pct": 94.582193,
+        "calmar": -0.183987
+      },
+      "n_fills": 542,
+      "n_reversals": 1,
+      "total_costs_paid": 1138.1835,
+      "final_equity": 1026.95,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "MSFT",
+      "parameters": {
+        "fast": 12,
+        "slow": 26,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.08
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -89.352776,
+        "cagr_pct": -17.150888,
+        "sharpe_ratio": -0.580548,
+        "sortino_ratio": -0.811179,
+        "max_drawdown_pct": 94.24559,
+        "calmar": -0.181981
+      },
+      "n_fills": 504,
+      "n_reversals": 0,
+      "total_costs_paid": 1094.5685,
+      "final_equity": 1064.7224,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "MSFT",
+      "parameters": {
+        "fast": 12,
+        "slow": 26,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.03
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -91.451264,
+        "cagr_pct": -18.664572,
+        "sharpe_ratio": -0.719179,
+        "sortino_ratio": -1.12817,
+        "max_drawdown_pct": 94.47482,
+        "calmar": -0.197561
+      },
+      "n_fills": 1064,
+      "n_reversals": 24,
+      "total_costs_paid": 2322.8273,
+      "final_equity": 854.8736,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "MSFT",
+      "parameters": {
+        "fast": 12,
+        "slow": 26,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.05
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -91.763673,
+        "cagr_pct": -18.918529,
+        "sharpe_ratio": -0.699425,
+        "sortino_ratio": -1.03205,
+        "max_drawdown_pct": 95.391933,
+        "calmar": -0.198324
+      },
+      "n_fills": 700,
+      "n_reversals": 5,
+      "total_costs_paid": 1317.0925,
+      "final_equity": 823.6327,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "MSFT",
+      "parameters": {
+        "fast": 12,
+        "slow": 26,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.08
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -90.462436,
+        "cagr_pct": -17.913309,
+        "sharpe_ratio": -0.634727,
+        "sortino_ratio": -0.890354,
+        "max_drawdown_pct": 94.75484,
+        "calmar": -0.189049
+      },
+      "n_fills": 542,
+      "n_reversals": 0,
+      "total_costs_paid": 1134.6468,
+      "final_equity": 953.7564,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "MSFT",
+      "parameters": {
+        "fast": 19,
+        "slow": 39,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "none",
+        "fraction": null
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -91.308833,
+        "cagr_pct": -18.5516,
+        "sharpe_ratio": -0.649173,
+        "sortino_ratio": -0.906228,
+        "max_drawdown_pct": 95.447182,
+        "calmar": -0.194365
+      },
+      "n_fills": 430,
+      "n_reversals": 0,
+      "total_costs_paid": 883.9334,
+      "final_equity": 869.1167,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "MSFT",
+      "parameters": {
+        "fast": 19,
+        "slow": 39,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.03
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -90.871679,
+        "cagr_pct": -18.215155,
+        "sharpe_ratio": -0.660024,
+        "sortino_ratio": -0.954691,
+        "max_drawdown_pct": 95.020973,
+        "calmar": -0.191696
+      },
+      "n_fills": 604,
+      "n_reversals": 12,
+      "total_costs_paid": 1214.7969,
+      "final_equity": 912.8321,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "MSFT",
+      "parameters": {
+        "fast": 19,
+        "slow": 39,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.05
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -91.611616,
+        "cagr_pct": -18.793839,
+        "sharpe_ratio": -0.673157,
+        "sortino_ratio": -0.954678,
+        "max_drawdown_pct": 95.572255,
+        "calmar": -0.196645
+      },
+      "n_fills": 496,
+      "n_reversals": 1,
+      "total_costs_paid": 989.0734,
+      "final_equity": 838.8384,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "MSFT",
+      "parameters": {
+        "fast": 19,
+        "slow": 39,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.08
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -91.597136,
+        "cagr_pct": -18.782074,
+        "sharpe_ratio": -0.660202,
+        "sortino_ratio": -0.92038,
+        "max_drawdown_pct": 95.598208,
+        "calmar": -0.196469
+      },
+      "n_fills": 436,
+      "n_reversals": 0,
+      "total_costs_paid": 876.576,
+      "final_equity": 840.2864,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "MSFT",
+      "parameters": {
+        "fast": 19,
+        "slow": 39,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.03
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -92.779292,
+        "cagr_pct": -19.80991,
+        "sharpe_ratio": -0.785516,
+        "sortino_ratio": -1.233691,
+        "max_drawdown_pct": 95.486677,
+        "calmar": -0.207463
+      },
+      "n_fills": 1028,
+      "n_reversals": 23,
+      "total_costs_paid": 1994.7181,
+      "final_equity": 722.0708,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "MSFT",
+      "parameters": {
+        "fast": 19,
+        "slow": 39,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.05
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -93.468868,
+        "cagr_pct": -20.483175,
+        "sharpe_ratio": -0.782775,
+        "sortino_ratio": -1.144011,
+        "max_drawdown_pct": 96.284417,
+        "calmar": -0.212736
+      },
+      "n_fills": 670,
+      "n_reversals": 5,
+      "total_costs_paid": 1208.3897,
+      "final_equity": 653.1132,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "MSFT",
+      "parameters": {
+        "fast": 19,
+        "slow": 39,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.08
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -92.885094,
+        "cagr_pct": -19.909278,
+        "sharpe_ratio": -0.729347,
+        "sortino_ratio": -1.014471,
+        "max_drawdown_pct": 96.273191,
+        "calmar": -0.2068
+      },
+      "n_fills": 482,
+      "n_reversals": 0,
+      "total_costs_paid": 924.5453,
+      "final_equity": 711.4906,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "NVDA",
+      "parameters": {
+        "fast": 8,
+        "slow": 21,
+        "signal": 5
+      },
+      "stop": {
+        "mode": "none",
+        "fraction": null
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -76.196922,
+        "cagr_pct": -11.358482,
+        "sharpe_ratio": -0.029786,
+        "sortino_ratio": -0.04081,
+        "max_drawdown_pct": 85.063972,
+        "calmar": -0.133529
+      },
+      "n_fills": 680,
+      "n_reversals": 1,
+      "total_costs_paid": 2278.2837,
+      "final_equity": 2380.3078,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "NVDA",
+      "parameters": {
+        "fast": 8,
+        "slow": 21,
+        "signal": 5
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.03
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -53.822133,
+        "cagr_pct": -6.28428,
+        "sharpe_ratio": 0.065307,
+        "sortino_ratio": 0.096701,
+        "max_drawdown_pct": 80.532992,
+        "calmar": -0.078034
+      },
+      "n_fills": 982,
+      "n_reversals": 82,
+      "total_costs_paid": 4164.8249,
+      "final_equity": 4617.7867,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "NVDA",
+      "parameters": {
+        "fast": 8,
+        "slow": 21,
+        "signal": 5
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.05
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -41.260499,
+        "cagr_pct": -4.370884,
+        "sharpe_ratio": 0.120088,
+        "sortino_ratio": 0.175613,
+        "max_drawdown_pct": 77.011599,
+        "calmar": -0.056756
+      },
+      "n_fills": 792,
+      "n_reversals": 16,
+      "total_costs_paid": 3839.3025,
+      "final_equity": 5873.9501,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "NVDA",
+      "parameters": {
+        "fast": 8,
+        "slow": 21,
+        "signal": 5
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.08
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -65.422384,
+        "cagr_pct": -8.53419,
+        "sharpe_ratio": 0.025424,
+        "sortino_ratio": 0.036785,
+        "max_drawdown_pct": 81.931718,
+        "calmar": -0.104162
+      },
+      "n_fills": 714,
+      "n_reversals": 3,
+      "total_costs_paid": 3128.2256,
+      "final_equity": 3457.7616,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "NVDA",
+      "parameters": {
+        "fast": 8,
+        "slow": 21,
+        "signal": 5
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.03
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": 44.982728,
+        "cagr_pct": 3.16932,
+        "sharpe_ratio": 0.278237,
+        "sortino_ratio": 0.469217,
+        "max_drawdown_pct": 65.82794,
+        "calmar": 0.048146
+      },
+      "n_fills": 1714,
+      "n_reversals": 142,
+      "total_costs_paid": 14368.7415,
+      "final_equity": 14498.2728,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "NVDA",
+      "parameters": {
+        "fast": 8,
+        "slow": 21,
+        "signal": 5
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.05
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -46.459184,
+        "cagr_pct": -5.112383,
+        "sharpe_ratio": 0.087139,
+        "sortino_ratio": 0.132697,
+        "max_drawdown_pct": 73.880929,
+        "calmar": -0.069198
+      },
+      "n_fills": 1098,
+      "n_reversals": 30,
+      "total_costs_paid": 5199.0867,
+      "final_equity": 5354.0816,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "NVDA",
+      "parameters": {
+        "fast": 8,
+        "slow": 21,
+        "signal": 5
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.08
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -57.607276,
+        "cagr_pct": -6.955122,
+        "sharpe_ratio": 0.058276,
+        "sortino_ratio": 0.085864,
+        "max_drawdown_pct": 77.1902,
+        "calmar": -0.090104
+      },
+      "n_fills": 814,
+      "n_reversals": 6,
+      "total_costs_paid": 3734.3084,
+      "final_equity": 4239.2724,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "NVDA",
+      "parameters": {
+        "fast": 12,
+        "slow": 26,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "none",
+        "fraction": null
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -95.05172,
+        "cagr_pct": -22.315539,
+        "sharpe_ratio": -0.304372,
+        "sortino_ratio": -0.412475,
+        "max_drawdown_pct": 95.760002,
+        "calmar": -0.233036
+      },
+      "n_fills": 494,
+      "n_reversals": 0,
+      "total_costs_paid": 591.5213,
+      "final_equity": 494.828,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "NVDA",
+      "parameters": {
+        "fast": 12,
+        "slow": 26,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.03
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -87.543786,
+        "cagr_pct": -16.051599,
+        "sharpe_ratio": -0.195123,
+        "sortino_ratio": -0.295393,
+        "max_drawdown_pct": 90.316503,
+        "calmar": -0.177726
+      },
+      "n_fills": 884,
+      "n_reversals": 74,
+      "total_costs_paid": 1568.3468,
+      "final_equity": 1245.6214,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "NVDA",
+      "parameters": {
+        "fast": 12,
+        "slow": 26,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.05
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -85.510456,
+        "cagr_pct": -14.978532,
+        "sharpe_ratio": -0.152866,
+        "sortino_ratio": -0.223599,
+        "max_drawdown_pct": 89.274824,
+        "calmar": -0.16778
+      },
+      "n_fills": 666,
+      "n_reversals": 13,
+      "total_costs_paid": 1137.6584,
+      "final_equity": 1448.9544,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "NVDA",
+      "parameters": {
+        "fast": 12,
+        "slow": 26,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.08
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -87.683707,
+        "cagr_pct": -16.131221,
+        "sharpe_ratio": -0.172558,
+        "sortino_ratio": -0.251741,
+        "max_drawdown_pct": 91.219152,
+        "calmar": -0.17684
+      },
+      "n_fills": 550,
+      "n_reversals": 1,
+      "total_costs_paid": 864.1724,
+      "final_equity": 1231.6293,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "NVDA",
+      "parameters": {
+        "fast": 12,
+        "slow": 26,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.03
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -77.821178,
+        "cagr_pct": -11.883177,
+        "sharpe_ratio": -0.1138,
+        "sortino_ratio": -0.193125,
+        "max_drawdown_pct": 78.431318,
+        "calmar": -0.151511
+      },
+      "n_fills": 1702,
+      "n_reversals": 147,
+      "total_costs_paid": 4275.2564,
+      "final_equity": 2217.8822,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "NVDA",
+      "parameters": {
+        "fast": 12,
+        "slow": 26,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.05
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -80.094019,
+        "cagr_pct": -12.67982,
+        "sharpe_ratio": -0.114139,
+        "sortino_ratio": -0.174114,
+        "max_drawdown_pct": 89.733863,
+        "calmar": -0.141305
+      },
+      "n_fills": 1066,
+      "n_reversals": 29,
+      "total_costs_paid": 1835.9063,
+      "final_equity": 1990.5981,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "NVDA",
+      "parameters": {
+        "fast": 12,
+        "slow": 26,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.08
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -86.487469,
+        "cagr_pct": -15.475642,
+        "sharpe_ratio": -0.161643,
+        "sortino_ratio": -0.239918,
+        "max_drawdown_pct": 89.802938,
+        "calmar": -0.172329
+      },
+      "n_fills": 732,
+      "n_reversals": 5,
+      "total_costs_paid": 1215.8854,
+      "final_equity": 1351.2531,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "NVDA",
+      "parameters": {
+        "fast": 19,
+        "slow": 39,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "none",
+        "fraction": null
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -88.944516,
+        "cagr_pct": -16.888612,
+        "sharpe_ratio": -0.166031,
+        "sortino_ratio": -0.22898,
+        "max_drawdown_pct": 94.159132,
+        "calmar": -0.179362
+      },
+      "n_fills": 400,
+      "n_reversals": 0,
+      "total_costs_paid": 947.6453,
+      "final_equity": 1105.5484,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "NVDA",
+      "parameters": {
+        "fast": 19,
+        "slow": 39,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.03
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -61.376695,
+        "cagr_pct": -7.680094,
+        "sharpe_ratio": 0.020046,
+        "sortino_ratio": 0.031682,
+        "max_drawdown_pct": 83.007162,
+        "calmar": -0.092523
+      },
+      "n_fills": 770,
+      "n_reversals": 75,
+      "total_costs_paid": 3363.5048,
+      "final_equity": 3862.3305,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "NVDA",
+      "parameters": {
+        "fast": 19,
+        "slow": 39,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.05
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -60.24358,
+        "cagr_pct": -7.455586,
+        "sharpe_ratio": 0.035431,
+        "sortino_ratio": 0.054004,
+        "max_drawdown_pct": 81.745282,
+        "calmar": -0.091205
+      },
+      "n_fills": 576,
+      "n_reversals": 14,
+      "total_costs_paid": 2301.7488,
+      "final_equity": 3975.642,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "NVDA",
+      "parameters": {
+        "fast": 19,
+        "slow": 39,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.08
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -78.484108,
+        "cagr_pct": -12.107506,
+        "sharpe_ratio": -0.073065,
+        "sortino_ratio": -0.108751,
+        "max_drawdown_pct": 89.501493,
+        "calmar": -0.135277
+      },
+      "n_fills": 476,
+      "n_reversals": 1,
+      "total_costs_paid": 1472.7944,
+      "final_equity": 2151.5892,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "NVDA",
+      "parameters": {
+        "fast": 19,
+        "slow": 39,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.03
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -29.469131,
+        "cagr_pct": -2.890022,
+        "sharpe_ratio": 0.12495,
+        "sortino_ratio": 0.221393,
+        "max_drawdown_pct": 74.793538,
+        "calmar": -0.03864
+      },
+      "n_fills": 1656,
+      "n_reversals": 149,
+      "total_costs_paid": 11006.7227,
+      "final_equity": 7053.0869,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "NVDA",
+      "parameters": {
+        "fast": 19,
+        "slow": 39,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.05
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -60.356586,
+        "cagr_pct": -7.477711,
+        "sharpe_ratio": 0.025326,
+        "sortino_ratio": 0.040145,
+        "max_drawdown_pct": 79.049197,
+        "calmar": -0.094596
+      },
+      "n_fills": 1018,
+      "n_reversals": 30,
+      "total_costs_paid": 3873.2595,
+      "final_equity": 3964.3414,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "NVDA",
+      "parameters": {
+        "fast": 19,
+        "slow": 39,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.08
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": -76.251228,
+        "cagr_pct": -11.375488,
+        "sharpe_ratio": -0.051955,
+        "sortino_ratio": -0.079874,
+        "max_drawdown_pct": 90.540583,
+        "calmar": -0.12564
+      },
+      "n_fills": 682,
+      "n_reversals": 5,
+      "total_costs_paid": 2503.5387,
+      "final_equity": 2374.8772,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "TSLA",
+      "parameters": {
+        "fast": 8,
+        "slow": 21,
+        "signal": 5
+      },
+      "stop": {
+        "mode": "none",
+        "fraction": null
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": 63.551855,
+        "cagr_pct": 4.219038,
+        "sharpe_ratio": 0.347377,
+        "sortino_ratio": 0.496831,
+        "max_drawdown_pct": 83.492686,
+        "calmar": 0.050532
+      },
+      "n_fills": 704,
+      "n_reversals": 1,
+      "total_costs_paid": 7054.3409,
+      "final_equity": 16355.1855,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "TSLA",
+      "parameters": {
+        "fast": 8,
+        "slow": 21,
+        "signal": 5
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.03
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": 400.475546,
+        "cagr_pct": 14.484887,
+        "sharpe_ratio": 0.519279,
+        "sortino_ratio": 0.834644,
+        "max_drawdown_pct": 78.611873,
+        "calmar": 0.184258
+      },
+      "n_fills": 1080,
+      "n_reversals": 122,
+      "total_costs_paid": 25366.2648,
+      "final_equity": 50047.5546,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "TSLA",
+      "parameters": {
+        "fast": 8,
+        "slow": 21,
+        "signal": 5
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.05
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": 94.849563,
+        "cagr_pct": 5.763241,
+        "sharpe_ratio": 0.363948,
+        "sortino_ratio": 0.554491,
+        "max_drawdown_pct": 79.463417,
+        "calmar": 0.072527
+      },
+      "n_fills": 868,
+      "n_reversals": 34,
+      "total_costs_paid": 9533.8665,
+      "final_equity": 19484.9563,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "TSLA",
+      "parameters": {
+        "fast": 8,
+        "slow": 21,
+        "signal": 5
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.08
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": 134.602725,
+        "cagr_pct": 7.425647,
+        "sharpe_ratio": 0.397912,
+        "sortino_ratio": 0.596691,
+        "max_drawdown_pct": 80.352532,
+        "calmar": 0.092413
+      },
+      "n_fills": 752,
+      "n_reversals": 12,
+      "total_costs_paid": 9402.7234,
+      "final_equity": 23460.2725,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "TSLA",
+      "parameters": {
+        "fast": 8,
+        "slow": 21,
+        "signal": 5
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.03
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": 2814.580688,
+        "cagr_pct": 32.746901,
+        "sharpe_ratio": 0.832066,
+        "sortino_ratio": 1.680389,
+        "max_drawdown_pct": 72.27211,
+        "calmar": 0.453106
+      },
+      "n_fills": 1924,
+      "n_reversals": 222,
+      "total_costs_paid": 163836.2939,
+      "final_equity": 291458.0688,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "TSLA",
+      "parameters": {
+        "fast": 8,
+        "slow": 21,
+        "signal": 5
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.05
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": 416.437799,
+        "cagr_pct": 14.787214,
+        "sharpe_ratio": 0.523312,
+        "sortino_ratio": 0.889954,
+        "max_drawdown_pct": 76.883986,
+        "calmar": 0.192332
+      },
+      "n_fills": 1274,
+      "n_reversals": 56,
+      "total_costs_paid": 27508.6465,
+      "final_equity": 51643.7799,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "TSLA",
+      "parameters": {
+        "fast": 8,
+        "slow": 21,
+        "signal": 5
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.08
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": 724.500017,
+        "cagr_pct": 19.387818,
+        "sharpe_ratio": 0.599216,
+        "sortino_ratio": 0.964846,
+        "max_drawdown_pct": 78.131476,
+        "calmar": 0.248144
+      },
+      "n_fills": 896,
+      "n_reversals": 14,
+      "total_costs_paid": 31936.6641,
+      "final_equity": 82450.0017,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "TSLA",
+      "parameters": {
+        "fast": 12,
+        "slow": 26,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "none",
+        "fraction": null
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": 756.432383,
+        "cagr_pct": 19.769495,
+        "sharpe_ratio": 0.604154,
+        "sortino_ratio": 0.909153,
+        "max_drawdown_pct": 80.152757,
+        "calmar": 0.246648
+      },
+      "n_fills": 464,
+      "n_reversals": 0,
+      "total_costs_paid": 11793.6732,
+      "final_equity": 85643.2383,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "TSLA",
+      "parameters": {
+        "fast": 12,
+        "slow": 26,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.03
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": 851.177357,
+        "cagr_pct": 20.829775,
+        "sharpe_ratio": 0.626559,
+        "sortino_ratio": 1.027131,
+        "max_drawdown_pct": 70.891935,
+        "calmar": 0.293824
+      },
+      "n_fills": 884,
+      "n_reversals": 116,
+      "total_costs_paid": 18220.1365,
+      "final_equity": 95117.7357,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "TSLA",
+      "parameters": {
+        "fast": 12,
+        "slow": 26,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.05
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": 779.4406,
+        "cagr_pct": 20.036506,
+        "sharpe_ratio": 0.612177,
+        "sortino_ratio": 0.965724,
+        "max_drawdown_pct": 70.037983,
+        "calmar": 0.286081
+      },
+      "n_fills": 672,
+      "n_reversals": 28,
+      "total_costs_paid": 16019.2446,
+      "final_equity": 87944.06,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "TSLA",
+      "parameters": {
+        "fast": 12,
+        "slow": 26,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.08
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": 553.525135,
+        "cagr_pct": 17.079816,
+        "sharpe_ratio": 0.562396,
+        "sortino_ratio": 0.876833,
+        "max_drawdown_pct": 79.375119,
+        "calmar": 0.215178
+      },
+      "n_fills": 536,
+      "n_reversals": 4,
+      "total_costs_paid": 10201.6998,
+      "final_equity": 65352.5135,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "TSLA",
+      "parameters": {
+        "fast": 12,
+        "slow": 26,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.03
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": 15282.301258,
+        "cagr_pct": 52.654563,
+        "sharpe_ratio": 1.126442,
+        "sortino_ratio": 2.462827,
+        "max_drawdown_pct": 59.258789,
+        "calmar": 0.888553
+      },
+      "n_fills": 1864,
+      "n_reversals": 232,
+      "total_costs_paid": 446918.3928,
+      "final_equity": 1538230.1258,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "TSLA",
+      "parameters": {
+        "fast": 12,
+        "slow": 26,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.05
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": 1435.766634,
+        "cagr_pct": 25.791507,
+        "sharpe_ratio": 0.703774,
+        "sortino_ratio": 1.276583,
+        "max_drawdown_pct": 75.244904,
+        "calmar": 0.342767
+      },
+      "n_fills": 1234,
+      "n_reversals": 58,
+      "total_costs_paid": 41869.7823,
+      "final_equity": 153576.6634,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "TSLA",
+      "parameters": {
+        "fast": 12,
+        "slow": 26,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.08
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": 2899.738792,
+        "cagr_pct": 33.068423,
+        "sharpe_ratio": 0.812754,
+        "sortino_ratio": 1.389638,
+        "max_drawdown_pct": 68.383322,
+        "calmar": 0.483574
+      },
+      "n_fills": 776,
+      "n_reversals": 5,
+      "total_costs_paid": 50883.7827,
+      "final_equity": 299973.8792,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "TSLA",
+      "parameters": {
+        "fast": 19,
+        "slow": 39,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "none",
+        "fraction": null
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": 883.030134,
+        "cagr_pct": 21.164561,
+        "sharpe_ratio": 0.625846,
+        "sortino_ratio": 0.906362,
+        "max_drawdown_pct": 76.213749,
+        "calmar": 0.2777
+      },
+      "n_fills": 316,
+      "n_reversals": 0,
+      "total_costs_paid": 6920.1105,
+      "final_equity": 98303.0134,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "TSLA",
+      "parameters": {
+        "fast": 19,
+        "slow": 39,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.03
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": 1829.088629,
+        "cagr_pct": 28.224077,
+        "sharpe_ratio": 0.747015,
+        "sortino_ratio": 1.173941,
+        "max_drawdown_pct": 73.953296,
+        "calmar": 0.381647
+      },
+      "n_fills": 674,
+      "n_reversals": 80,
+      "total_costs_paid": 21034.5753,
+      "final_equity": 192908.8629,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "TSLA",
+      "parameters": {
+        "fast": 19,
+        "slow": 39,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.05
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": 1540.583646,
+        "cagr_pct": 26.491069,
+        "sharpe_ratio": 0.71675,
+        "sortino_ratio": 1.098611,
+        "max_drawdown_pct": 77.961927,
+        "calmar": 0.339795
+      },
+      "n_fills": 492,
+      "n_reversals": 17,
+      "total_costs_paid": 14887.2618,
+      "final_equity": 164058.3646,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "TSLA",
+      "parameters": {
+        "fast": 19,
+        "slow": 39,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "fixed",
+        "fraction": 0.08
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": 1091.292852,
+        "cagr_pct": 23.136146,
+        "sharpe_ratio": 0.661228,
+        "sortino_ratio": 0.98637,
+        "max_drawdown_pct": 74.679763,
+        "calmar": 0.309805
+      },
+      "n_fills": 398,
+      "n_reversals": 4,
+      "total_costs_paid": 10879.0585,
+      "final_equity": 119129.2852,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "TSLA",
+      "parameters": {
+        "fast": 19,
+        "slow": 39,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.03
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": 17209.159572,
+        "cagr_pct": 54.175435,
+        "sharpe_ratio": 1.152109,
+        "sortino_ratio": 2.415203,
+        "max_drawdown_pct": 59.906611,
+        "calmar": 0.904331
+      },
+      "n_fills": 1766,
+      "n_reversals": 208,
+      "total_costs_paid": 419875.4125,
+      "final_equity": 1730915.9572,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "TSLA",
+      "parameters": {
+        "fast": 19,
+        "slow": 39,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.05
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": 889.374958,
+        "cagr_pct": 21.230059,
+        "sharpe_ratio": 0.631785,
+        "sortino_ratio": 1.111469,
+        "max_drawdown_pct": 77.935154,
+        "calmar": 0.272407
+      },
+      "n_fills": 1148,
+      "n_reversals": 58,
+      "total_costs_paid": 23405.1246,
+      "final_equity": 98937.4958,
+      "insolvent": false
+    },
+    {
+      "schema_version": "week1_macd_v2",
+      "asset": "TSLA",
+      "parameters": {
+        "fast": 19,
+        "slow": 39,
+        "signal": 9
+      },
+      "stop": {
+        "mode": "trailing",
+        "fraction": 0.08
+      },
+      "execution": {
+        "timing": "next_open",
+        "commission_bps": 5.0,
+        "slippage_bps": 0.0,
+        "short_borrow_cost_included": false
+      },
+      "effective_dates": {
+        "start": "2015-01-02",
+        "end": "2026-12-08"
+      },
+      "metrics": {
+        "total_return_pct": 3367.756017,
+        "cagr_pct": 34.698909,
+        "sharpe_ratio": 0.837906,
+        "sortino_ratio": 1.383591,
+        "max_drawdown_pct": 73.497433,
+        "calmar": 0.47211
+      },
+      "n_fills": 670,
+      "n_reversals": 6,
+      "total_costs_paid": 38747.7849,
+      "final_equity": 346775.6017,
+      "insolvent": false
+    }
+  ],
+  "note": "Short selling modeled WITHOUT borrow/financing cost (optimistic). Results are causal: signal at close T fills at open T+1."
+}

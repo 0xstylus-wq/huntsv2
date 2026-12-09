@@ -1,9 +1,14 @@
 {
   "metadata": {
-    "generated_at": "2026-12-09T18:38:18.003068",
+    "generated_at": "2026-12-09T20:48:51.843327",
     "phase": "Phase 2 - QuantTrading Classics",
     "data_period": "2016-2025 (SPY daily)",
-    "n_strategies_tested": 5
+    "n_strategies_tested": 5,
+    "execution_model": "causal: signal at close t earns return from t+1; 5.0 bps per side on turnover",
+    "limitations": [
+      "Short selling modeled WITHOUT borrow cost or financing (OPTIMISTIC).",
+      "Close-to-close approximation of next-open execution."
+    ]
   },
   "buy_and_hold_benchmark": {
     "total_return_pct": 294.6578028170217,
@@ -14,50 +19,50 @@
   "strategies_results": [
     {
       "strategy_name": "Pairs Trading (Simplified)",
-      "total_return_pct": -99.92621969909959,
-      "max_drawdown_pct": 99.92648914845847,
-      "sharpe_ratio": -5.301232341093505,
+      "total_return_pct": -43.07263983797432,
+      "max_drawdown_pct": 53.6334245940868,
+      "sharpe_ratio": -0.332877,
       "n_trades": 603,
-      "return_dd_ratio": -0.9999973035242089
+      "return_dd_ratio": -0.8030932233762894
     },
     {
       "strategy_name": "London Breakout (Daily Simplified)",
-      "total_return_pct": 191449206.19054946,
-      "max_drawdown_pct": 0.0,
-      "sharpe_ratio": 10.41680397861153,
+      "total_return_pct": -81.62047448217163,
+      "max_drawdown_pct": 82.22585524370548,
+      "sharpe_ratio": -1.111227,
       "n_trades": 1555,
-      "return_dd_ratio": 0
+      "return_dd_ratio": -0.9926375863195391
     },
     {
       "strategy_name": "Bollinger Bands Mean Reversion (20, 2.0)",
-      "total_return_pct": -94.2375769978338,
-      "max_drawdown_pct": 94.2375769978338,
-      "sharpe_ratio": -3.2408388194752766,
+      "total_return_pct": 36.32449489135941,
+      "max_drawdown_pct": 12.062398311101976,
+      "sharpe_ratio": 0.466373,
       "n_trades": 280,
-      "return_dd_ratio": -1.0
+      "return_dd_ratio": 3.011382475898438
     },
     {
       "strategy_name": "MACD Crossover (12, 26, 9)",
-      "total_return_pct": 1803.6351317414913,
-      "max_drawdown_pct": 11.405767493273435,
-      "sharpe_ratio": 1.7379605766761081,
-      "n_trades": 216,
-      "return_dd_ratio": 158.1336050208973
+      "total_return_pct": -20.495723384866913,
+      "max_drawdown_pct": 42.928728950280295,
+      "sharpe_ratio": -0.036373,
+      "n_trades": 217,
+      "return_dd_ratio": -0.47743606405409517
     },
     {
       "strategy_name": "RSI Divergence (Simplified, RSI=14)",
-      "total_return_pct": -93.01835149639079,
-      "max_drawdown_pct": 93.09261970868326,
-      "sharpe_ratio": -3.0926378905266714,
+      "total_return_pct": 15.685110471129882,
+      "max_drawdown_pct": 17.04415103685342,
+      "sharpe_ratio": 0.201167,
       "n_trades": 340,
-      "return_dd_ratio": -0.9992022115982462
+      "return_dd_ratio": 0.9202635224960763
     }
   ],
   "summary_statistics": {
-    "average_return": 38290144.5287066,
-    "median_return": -93.01835149639079,
-    "best_return": 191449206.19054946,
-    "worst_return": -99.92621969909959,
+    "average_return": -18.635846468504713,
+    "median_return": -20.495723384866913,
+    "best_return": 36.32449489135941,
+    "worst_return": -81.62047448217163,
     "profitable_count": 2,
     "total_count": 5
   }

@@ -1,21 +1,25 @@
 {
   "metadata": {
-    "generated_at": "2026-12-09T18:39:45.398923",
+    "generated_at": "2026-12-09T20:48:57.609091",
     "phase": "Phase 3 - Advanced Features",
     "components_implemented": [
-      "Market Regime Detection (K-means clustering)",
+      "Market Regime Detection (causal expanding-window thresholds)",
       "PCR Sentiment Integration",
-      "ML-Based Dynamic Strategy Selection",
+      "ML-Based Dynamic Strategy Selection (causal returns)",
       "Sentiment-Filtered Ensemble",
       "RL-Based Position Sizing"
+    ],
+    "limitations": [
+      "Short selling modeled WITHOUT borrow cost or financing (OPTIMISTIC).",
+      "Regime selector performance is an in-sample diagnostic; production selection must use walk-forward on prior history."
     ]
   },
   "market_regimes": {
     "n_clusters": 3,
     "distribution": {
-      "0": 138,
-      "1": 142,
-      "2": 2235
+      "0": 114,
+      "1": 171,
+      "2": 2230
     }
   },
   "sentiment_analysis": {
@@ -25,44 +29,46 @@
   },
   "regime_strategy_performance": {
     "0": {
-      "best_strategy": "breakout",
+      "best_strategy": "trend_following",
       "returns_by_strategy": {
-        "trend_following": 0.27181320508855444,
-        "mean_reversion": -0.24474065366348918,
-        "breakout": 0.7184645095158919
+        "trend_following": 0.1415692789601366,
+        "mean_reversion": -0.18749877349656452,
+        "breakout": 0.025770215597565205
       }
     },
     "1": {
-      "best_strategy": "breakout",
+      "best_strategy": "mean_reversion",
       "returns_by_strategy": {
-        "trend_following": 0.3916536441447287,
-        "mean_reversion": -0.251459709030065,
-        "breakout": 0.9352755501801273
+        "trend_following": 0.0022215532528875315,
+        "mean_reversion": 0.06946401848509343,
+        "breakout": -0.04603606649862224
       }
     },
     "2": {
-      "best_strategy": "breakout",
+      "best_strategy": "trend_following",
       "returns_by_strategy": {
-        "trend_following": 39.20896803912805,
-        "mean_reversion": -0.9978894259714414,
-        "breakout": 575664.7875329726
+        "trend_following": 0.21883972079977188,
+        "mean_reversion": -0.4552219394091125,
+        "breakout": -0.8121754940276176
       }
     }
   },
   "advanced_strategies_evaluation": [
     {
       "strategy_name": "Sentiment-Filtered Ensemble",
-      "total_return_pct": -34.61780344023521,
-      "max_drawdown_pct": 35.10782763390561,
-      "sharpe_ratio": -0.9166530626488392,
-      "return_dd_ratio": -0.9860423094592968
+      "total_return_pct": -4.87125392376202,
+      "max_drawdown_pct": 10.17119536837523,
+      "sharpe_ratio": -0.101863,
+      "sharpe": -0.101863,
+      "return_dd_ratio": -0.4789263943260747
     },
     {
       "strategy_name": "RL-Based Position Sizing",
-      "total_return_pct": -58.15452276557211,
-      "max_drawdown_pct": 58.77710072046774,
-      "sharpe_ratio": -0.9201483873639753,
-      "return_dd_ratio": -0.9894078144844795
+      "total_return_pct": -11.02385599852197,
+      "max_drawdown_pct": 19.546438307606973,
+      "sharpe_ratio": -0.101863,
+      "sharpe": -0.101863,
+      "return_dd_ratio": -0.5639828507391942
     }
   ]
 }

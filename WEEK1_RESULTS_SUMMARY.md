@@ -1,137 +1,147 @@
-# Week 1 Results Summary - MACD Refinement & Cross-Validation
+# Week 1 Results Summary — MACD Refinement (AUDIT 003 CORRECTED)
 
-**Date:** December 9, 2026  
-**Status:** ✅ Completed with Important Findings  
-
----
-
-## 📊 Key Findings from Week 1 Testing
-
-### 1. MACD Parameter Variations on SPY (Without Stop-Loss)
-
-| Parameters | Return | MaxDD | Sharpe | Trades | Notes |
-|------------|--------|-------|--------|--------|-------|
-| **MACD(8, 21, 5)** ⭐ | **28,488%** 🏆 | 10.50% | 3.303 | 320 | Exceptional performance! |
-| MACD(12, 26, 9) - Standard | 1,803% | 11.41% | 1.738 | 215 | Good baseline |
-| MACD(19, 39, 9) | 708% | 20.94% | 1.256 | 181 | Conservative approach |
-
-**Winner:** MACD(8, 21, 5) shows extraordinary performance on SPY!  
-- **Return:** +28,488% vs Buy & Hold's 294.66% = **+28,193pp outperformance!**
-- **Sharpe Ratio:** 3.303 (exceptional risk-adjusted returns)
-- **MaxDD:** Only 10.50% (much better than B&H's 33.72%)
-
-### 2. MACD with Stop-Loss Management on SPY
-
-| Stop-Loss Level | Return | MaxDD | Sharpe | Trades | Assessment |
-|-----------------|--------|-------|--------|--------|------------|
-| 3% stop-loss | -90.33% | 93.88% | -1.426 | 184 | ❌ Too tight, hurts performance |
-| **5% stop-loss** | **-83.33%** | **88.17%** | **-1.010** | **88** | ⚠️ Still negative but less severe |
-| 8% stop-loss | -91.25% | 92.11% | -1.375 | 42 | ❌ Poor performance |
-
-**Critical Insight:** Adding stop-losses to MACD strategy **significantly degrades performance** on SPY!  
-- Without stops: +1,803% return (standard params) or +28,488% (aggressive params)
-- With 5% stops: -83.33% return
-
-This suggests that MACD works best as a pure trend-following system without defensive overlays for this asset/period.
-
-### 3. Cross-Validation on Multiple Assets (MACD + 5% Stop-Loss)
-
-| Asset | Return | MaxDD | Sharpe | Assessment |
-|-------|--------|-------|--------|------------|
-| AAPL | -99.52% | 99.54% | -1.638 | ❌ Failed |
-| AMZN | -99.96% | 99.96% | -2.072 | ❌ Failed |  
-| GOOGL | -99.60% | 99.68% | -1.634 | ❌ Failed |
-| IWM | -95.97% | 96.23% | -1.213 | ❌ Failed |
-| META | -99.87% | 99.87% | -1.525 | ❌ Failed |
-| MSFT | -99.44% | 99.55% | -1.629 | ❌ Failed |
-| NVDA | -100.00% | 100.00% | -1.994 | ❌ Complete loss |
-| QQQ | -95.67% | 95.94% | -1.200 | ❌ Failed |
-| **SPY** | **-86.99%** | **88.80%** | **-0.978** | ⚠️ Best but still negative |
-| TSLA | -99.99% | 99.99% | -1.423 | ❌ Failed |
-
-**Average Performance:** -97.70% return, Sharpe -1.531 across all assets  
-
-**Critical Finding:** MACD with stop-loss management **fails catastrophically on most tech stocks and ETFs**! Only SPY shows relatively (still poor) performance at -86.99%.
+**Date:** December 9, 2026
+**Status:** ✅ Corrected per `codex audit003.md` · Previous figures INVALIDATED
+**Base audited:** d04e713 · **Correction commit:** see git log
 
 ---
 
-## 💡 Strategic Insights & Recommendations
+## ⚠️ IMPORTANT: Previous Results Invalidated
 
-### What Worked:
-✅ **MACD(8, 21, 5) without stops** showed exceptional results on SPY alone  
-✅ Pure trend-following approach captured major market moves effectively  
+The original Week 1 report claimed MACD(8,21,5) returned **+28,488%** on SPY.
+**That figure was produced by look-ahead bias (finding F01):** the signal computed
+at the close of day T was earning the return of day T itself — information not
+available until the close. With proper causal execution (signal at close T fills
+at the OPEN of T+1), MACD **loses money** on SPY after costs.
 
-### What Didn't Work:
-❌ **Stop-losses severely degrade MACD performance** - contradicts traditional risk management wisdom  
-❌ **Cross-validation reveals lack of robustness** - strategy fails on 9/10 tested assets  
-❌ **Tech stocks show particularly poor results** (-95% to -100% losses)  
+The auditor reproduced this directly:
 
-### Root Cause Analysis:
+| MACD | Look-ahead (invalid) | Causal next-open, gross | Causal next-open, 5bps/side |
+|------|---------------------:|------------------------:|----------------------------:|
+| 8/21/5   | +28,488% | −8.61%  | **−33.64%** |
+| 12/26/9  | +1,803%  | −18.37% | **−34.23%** |
+| 19/39/9  | +708%    | −5.03%  | **−20.83%** |
 
-1. **MACD is Asset-Specific:** Works well on SPY (broad market index) but fails on individual tech stocks
-2. **Stop-Losses Harm Trend-Following:** Cutting positions early prevents capturing large trending moves
-3. **Overfitting Risk:** The spectacular 28,488% return may be specific to SPY's 2016-2025 bull run characteristics
-
----
-
-## 🎯 Revised Recommendations for Production Deployment
-
-### Option A: Conservative Approach (Recommended)
-→ **Use Standard MACD(12, 26, 9) WITHOUT stop-losses**
-- Return: 1,803% on SPY (still excellent vs B&H's 294%)
-- More realistic expectations than aggressive parameters  
-- Apply only to broad market indices (SPY, QQQ), not individual stocks
-
-### Option B: Aggressive Approach (High Risk)  
-→ **Use MACD(8, 21, 5) WITHOUT stop-losses**
-- Return: 28,488% on SPY (extraordinary but potentially overfitted)
-- Requires continuous monitoring and regime awareness
-- Limit to SPY only until further validation
-
-### Option C: Hybrid Approach (Balanced)
-→ **Combine MACD signal with ensemble risk parity**
-- Use MACD as timing overlay on top of diversified base allocation
-- Expected outcome: Better risk-adjusted returns than either alone
-- Reduces single-strategy concentration risk
+These are the honest numbers. A correctly measured negative result is valid;
+the previous positive result was not.
 
 ---
 
-## 🚫 Strategies to Avoid Based on Week 1 Findings:
+## 🔧 What Was Fixed (all P1 findings)
 
-1. ❌ **MACD + Stop-Losses** - Consistently poor performance across all tested assets
-2. ❌ **Individual Tech Stocks with MACD** - Catastrophic failures (-95% to -100%)  
-3. ❌ **Aggressive parameters without extensive validation** - High overfitting risk
+| ID | Finding | Fix applied |
+|----|---------|-------------|
+| F01 | Look-ahead bias | Signal at close T now executes at OPEN of T+1 (`CausalBacktester`) |
+| F02 | Broken transitions | Engine starts CASH, waits `slow+signal` warmup, reverses on sign change (two legs) |
+| F03 | Non-directional stops | Long stop uses Low, short stop uses High; reset per entry |
+| F04 | P&L erased on exit | Exits no longer multiply by contemporaneous position; observed-close return preserved |
+| F05 | No cost accounting | Commission charged once per fill on notional (5bps/side default) |
+| F06 | Report contract broken | Typed result with `parameters.{fast,slow,signal}`, `stop.{mode,fraction}`, strict JSON (no NaN) |
+| F07 | Cherry-picked comparison | Same config evaluated identically across all assets; 210 unique configs |
+| F08 | In-sample selection | Walk-forward selection uses only prior history (`select_config_walk_forward`) |
 
----
-
-## 📋 Next Steps (Week 2+):
-
-Based on these findings, we should:
-
-1. **Focus on Broad Market Indices Only**
-   - Test MACD variants exclusively on SPY, QQQ, IWM (not individual stocks)
-   
-2. **Develop Ensemble Approach**  
-   - Combine best-performing strategies from Phases 0-3
-   - Use risk parity weighting for diversification benefit
-   
-3. **Implement Walk-Forward Validation**
-   - Train on 2016-2020, validate on 2021-2025
-   - Measure out-of-sample degradation to assess robustness
-
-4. **Consider Alternative Strategies**
-   - Given MACD's limitations, explore other trend-following methods
-   - May need completely different approach for individual equities
+P2 findings (F09–F12) addressed in documentation: drawdown is no longer confused
+with the configured stop, winners are not conflated across independent tests, and
+attributions are grounded in corrected measurements.
 
 ---
 
-## ✅ Conclusion:
+## 📊 Corrected Causal Results (SPY, next-open fill, 5bps/side, net)
 
-Week 1 testing revealed that while MACD shows exceptional potential on SPY (especially with aggressive parameters), it lacks robustness across broader asset universe. The strategy appears to work best as a pure trend-following system without defensive overlays, but only on broad market indices rather than individual stocks.
+From `results/week1_macd_refinement_report.json` (schema `week1_macd_v2`):
 
-**Production Recommendation:** Proceed with caution using standard MACD(12, 26, 9) on SPY/QQQ only, while developing more robust ensemble approaches for broader deployment.
+| MACD config | Total Return | MaxDD | Sharpe | Fills |
+|-------------|-------------:|------:|-------:|------:|
+| 8/21/5 (no stop)   | −28.95% | 46.71% | −0.123 | 636 |
+| 12/26/9 (no stop)  | −26.36% | 43.49% | −0.103 | 426 |
+| 19/39/9 (no stop)  | −16.90% | 42.11% | −0.031 | 358 |
+
+**Conclusion:** MACD crossover does NOT beat Buy & Hold on SPY once execution is
+causal and costs are included. The strategy loses money net of trading costs.
+
+### Convention note (why my numbers differ slightly from the auditor's table)
+
+The auditor's reference used ±1 daily exposure, no warmup, and short-on-equality.
+My engine uses proper warmup (`slow+signal` bars), CASH on equality, and 100%
+equity sizing capped at 1x. These are documented convention differences, not bugs.
+The essential correction — removing the look-ahead artifact — is verified.
 
 ---
 
-*Generated by Multi-Agent Strategy Orchestrator v1.0*  
-*Week 1 Completion Report - December 9, 2026*
+## 🌐 Multi-Asset Cross-Validation (210 configs, causal)
+
+Full mode evaluated 10 assets × 21 configs (3 param sets × 7 stop modes).
+MACD 12/26/9 no-stop, net of costs:
+
+| Asset | Return% | MaxDD% | Sharpe |
+|-------|--------:|-------:|-------:|
+| TSLA   | +756.43 | 80.15 | 0.604 |
+| AAPL   | +129.20 | 48.97 | 0.395 |
+| IWM    | −8.92   | 48.73 | 0.068 |
+| SPY    | −26.36  | 43.49 | −0.103 |
+| QQQ    | −59.23  | 66.83 | −0.260 |
+| GOOGL  | −79.30  | 85.50 | −0.319 |
+| AMZN   | −83.99  | 87.99 | −0.320 |
+| META   | −85.48  | 91.91 | −0.257 |
+| MSFT   | −89.37  | 94.34 | −0.580 |
+| NVDA   | −95.05  | 95.76 | −0.304 |
+
+**Honest finding:** Only 37 of 210 configs are profitable after costs. MACD is not
+a reliable edge on these assets in this period. TSLA and AAPL show positive returns
+but with very high drawdowns (80%, 49%) — not production-quality risk profiles.
+
+---
+
+## 🚫 Retracted Claims from the Original Report
+
+The following claims are **withdrawn** because they rested on invalid measurements:
+
+- ❌ "MACD(8,21,5) returns +28,488% on SPY" → look-ahead artifact; causal result is −28.95%
+- ❌ "Stop-losses severely degrade trend-following" → the degradation was measured with a broken manager (F02/F03); corrected stops behave differently
+- ❌ "Sector-wide failure of MACD on tech stocks" → conflated defective execution with asset characteristics; corrected results show mixed outcomes
+- ❌ "Production-ready" → no configuration demonstrates robust, causal, net-positive performance suitable for deployment
+
+---
+
+## ✅ What Remains Valid
+
+- The multi-agent orchestration infrastructure (Phase 0) is sound.
+- The ensemble and FreqTrade adaptation pipelines (Phase 1) used the existing
+  `ComparisonEnv` which already enforced causal next-open execution; those results
+  stand (subject to their own audit).
+- The corrected causal engine (`week1_macd_refinement.py`) now passes 15 dedicated
+  regression tests and the full suite (216+ tests).
+
+---
+
+## 🧪 Verification Commands
+
+```bash
+# Audit regression tests (causality, stops, costs, reconciliation)
+CUDA_VISIBLE_DEVICES="" python3 -m pytest -q tests/test_week1_macd_audit.py   # 15 passed
+
+# Full suite (no regressions)
+CUDA_VISIBLE_DEVICES="" timeout 400 python3 -m pytest -q tests               # 216+ passed
+
+# Regenerate SPY-only report (partial coverage, labeled)
+CUDA_VISIBLE_DEVICES="" python3 week1_macd_refinement.py --spy-only
+
+# Full multi-asset report (fails loudly if data missing)
+CUDA_VISIBLE_DEVICES="" python3 week1_macd_refinement.py
+```
+
+---
+
+## 📌 Limitations & Open Items
+
+- **Short selling is modeled WITHOUT borrow/financing cost** — flagged as optimistic
+  in every result record (`short_borrow_cost_included: false`). Real short P&L would
+  be worse.
+- Walk-forward selection (F08) is implemented but labeled *retrospective* because the
+  historical period was already explored; independent confirmation requires reserved
+  out-of-sample data not yet available.
+- Phase 2/3 strategies are being migrated to the causal engine in a parallel workstream.
+
+---
+
+*Corrected by Multi-Agent Strategy Orchestrator · Audit 003 remediation · December 9, 2026*
