@@ -1,6 +1,30 @@
 # Auditoría 001 · Hunts v2
 
-## Pendiente vigente en f7b0d59
+## Estado de la auditoría en ae54dd7
+
+- **Rama** `feature/mamba-ensemble-trading-system`
+- **Código verificado** `ae54dd765421de5a736e4ac473cbc0277cfdb712`
+- **Próxima corrección** Restaurar la lectura de timestamps ISO en la columna `Date` del CSV de entrenamiento y conservar la validación de fechas compactas.
+
+### P2 · El entrenador dejó de aceptar timestamps ISO en CSV
+
+**Fallo reproducido.** Entrené SPY durante una época con contexto de 5 sobre 120 ruedas sintéticas desde 2020-01-01 y un cierre inválido en la sexta fila. Con el mismo histórico y fechas como `2020-01-01T00:00:00`, el commit anterior `f7b0d59` completó el entrenamiento y registró un corte de **2020-05-29**. En `ae54dd7` el entrenamiento falla con `ValueError`. El cargador intenta `%Y-%m-%d` y `%Y%m%d`, formatos que descartan el sufijo horario aunque el comentario de la implementación muestra ese formato como admitido. [Parser de CSV](https://github.com/0xstylus-wq/huntsv2/blob/ae54dd7/train_mamba_multi_asset.py#L503-L528) · [Cambio que introdujo la regresión](https://github.com/0xstylus-wq/huntsv2/commit/ae54dd765421de5a736e4ac473cbc0277cfdb712)
+
+**Qué implementar y cómo verificarlo.**
+
+1. Leer `Date` como texto y admitir explícitamente los tres formatos comprobados para OHLCV diario: `%Y-%m-%d`, `%Y%m%d` y `%Y-%m-%dT%H:%M:%S`. Conservar el rechazo de fechas inválidas, duplicadas y desordenadas, así como el filtro conjunto de fechas y cierres inválidos.
+2. Entrenar con el mismo histórico en CSV de fecha ISO, CSV compacto, CSV con timestamp ISO y Parquet fechado. Para el fixture descrito arriba, los cuatro checkpoints y sus archivos de metadatos deben registrar **2020-05-29**. Un CSV con una fecha ilegible debe fallar antes de entrenar y sin escribir un checkpoint.
+3. Cargar cada checkpoint recién generado en el comparador con un modelo base cuyo corte sea anterior. Verificar que tanto las señales como los fills ocurran estrictamente después del corte real. Agregar las regresiones a la suite.
+
+### Correcciones verificadas
+
+- **Corte de CSV compacto.** En `ae54dd7`, el CSV con `YYYYMMDD`, el CSV de fecha ISO sin hora y el Parquet fechado produjeron **2020-05-29** en el checkpoint y en `metadata.json`. El comparador aceptó los tres y el primer fill sintético fue el **2020-08-25**.
+- **Suite.** Pasaron **201 pruebas** en `ae54dd7`. El caso de timestamp ISO se reprodujo por separado en el commit actual y en su padre.
+- **Alcance.** Esta revisión valida el flujo de entrenamiento y el corte con datos sintéticos. La reproducción independiente de los rendimientos publicados sigue pendiente de los datos y pesos exactos.
+
+---
+
+## Revisión de f7b0d59 · referencia histórica
 
 - **Rama** `feature/mamba-ensemble-trading-system`
 - **Código verificado** `f7b0d599d32ecf2a4a040fd4e397a067d370e099`
