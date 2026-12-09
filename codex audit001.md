@@ -1,6 +1,34 @@
 # Auditoría 001 · Hunts v2
 
-## Pendientes vigentes en 85aad44
+## Pendiente vigente en bb9927d
+
+- **Rama** `feature/mamba-ensemble-trading-system`
+- **Código verificado** `bb9927d140143b798e99e7bfb85dec89fa192503`
+- **Próxima corrección** Validar las fechas de entrada al entrenamiento específico y guardar un único corte verificable en el checkpoint y en sus metadatos. La validación de ventanas cortas ya pasó las pruebas dirigidas.
+
+### P1 · Validar las fechas antes de entrenar y publicar el corte correcto
+
+**Qué comprobé.** Entrené el modelo específico de SPY con 120 ruedas sintéticas de lunes a viernes desde 2020-01-01, un `NaN` en el sexto cierre, contexto de 5 y una época. Para el camino Parquet, la lectura recibió un DataFrame con `DatetimeIndex` ordenado. El filtro conservó las fechas alineadas, el checkpoint guardó el corte **2020-05-29** y el comparador aceptó el archivo recién creado. El mismo conjunto guardado en CSV con columna `Date` produjo **1970-01-01**. El cargador lee el CSV con índice entero y `pd.Timestamp` interpreta esa posición como nanosegundos desde el inicio de 1970. Al invertir las filas del DataFrame fechado, el entrenador también generó un checkpoint con `disjoint_verified=True` y corte **2020-01-20**, aunque su primera fila de entrenamiento era del 2020-06-16. El `metadata.json` del modelo específico sigue omitiendo `temporal_split.cutoff_date`. Un corte incorrecto puede habilitar operaciones dentro del tramo usado para entrenar o elegir el modelo. [Lectura y filtrado](https://github.com/0xstylus-wq/huntsv2/blob/bb9927d/train_mamba_multi_asset.py#L489-L507) · [Checkpoint y metadatos](https://github.com/0xstylus-wq/huntsv2/blob/bb9927d/train_mamba_multi_asset.py#L609-L641)
+
+**Qué implementar.**
+
+1. Normalizar la entrada a un índice temporal antes de dividir o entrenar. Leer la columna `Date` de CSV y usar el `DatetimeIndex` de Parquet o una columna de fecha explícita. Rechazar fechas ausentes, inválidas, duplicadas o desordenadas con un error claro. Un índice entero sin fechas debe fallar en lugar de convertirse a fechas de 1970.
+2. Mantener el filtro conjunto de fechas y cierres inválidos. Calcular una sola vez `cutoff_date` a partir del índice filtrado y de `last_val_target`. Guardar ese valor en `temporal_split` tanto del checkpoint como de `metadata.json`.
+3. Cargar el checkpoint recién generado en el comparador sin editarlo a mano. Mantener la regla vigente que usa la fecha más tardía de los dos modelos y solo permite señales y fills posteriores al corte común.
+
+**Pruebas de cierre.**
+
+- Entrenar con el mismo histórico en CSV y Parquet, incluyendo un cierre inválido antes del corte. Ambos checkpoints y ambos archivos de metadatos deben declarar exactamente **2020-05-29** para el caso anterior.
+- Pasar un histórico en orden inverso, otro con fechas duplicadas y un archivo sin fecha ni índice temporal. Cada caso debe fallar antes de entrenar y sin generar un checkpoint con `disjoint_verified=True`.
+- Ejecutar el comparador con un checkpoint específico producido por el entrenamiento y un checkpoint base con fecha conocida. Verificar que las fechas de todas las señales y fills superan el mayor de los dos cortes.
+
+### P2 · Ventanas cortas cerradas
+
+Volví a ejecutar los casos anteriores. Un snapshot de 59 ruedas totales y ventanas con 60 o 61 ruedas posteriores al corte devuelven `ValueError` descriptivo. Con 62 ruedas posteriores al corte, la prueba con señal fija produce un fill. La suite dio **201 aprobadas** en `bb9927d`. La reproducción independiente de los rendimientos publicados sigue pendiente de los datos y pesos exactos. [Validación temprana](https://github.com/0xstylus-wq/huntsv2/blob/bb9927d/backtest_with_specific_models.py#L504-L543)
+
+---
+
+## Revisión de 85aad44 · referencia histórica
 
 - **Rama** `feature/mamba-ensemble-trading-system`
 - **Código verificado** `85aad4476f71385230e6eb3894116b9793684f91`
