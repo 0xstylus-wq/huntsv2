@@ -488,7 +488,39 @@ def train_model_for_asset(config: TrainingConfig) -> Dict:
     
     # 1. Cargar y preparar datos
     logger.info(f"📥 Cargando datos desde {config.data_path}")
-    df = pd.read_parquet(config.data_path) if config.data_path.endswith('.parquet') else pd.read_csv(config.data_path)
+    
+    # FIX (auditoría 001 v5, P1): normalizar la entrada a un índice temporal
+    # ANTES de dividir o entrenar. Evita que índices enteros se interpreten
+    # como nanosegundos desde epoch (fechas falsas de 1970).
+    if config.data_path.endswith('.parquet'):
+        df = pd.read_parquet(config.data_path)
+        if not isinstance(df.index, pd.DatetimeIndex):
+            raise ValueError(
+                f"El parquet {config.data_path} no tiene índice temporal (DatetimeIndex). "
+                "Se requiere un índice de fechas válido para el entrenamiento."
+            )
+    else:
+        df = pd.read_csv(config.data_path)
+        # FIX v5-P1: parsear la columna 'Date' como índice temporal explícitamente.
+        if 'Date' in df.columns:
+            df['Date'] = pd.to_datetime(df['Date'], errors='coerce')
+            if df['Date'].isna().any():
+                raise ValueError(f"CSV {config.data_path} tiene fechas inválidas en la columna 'Date'.")
+            df = df.set_index('Date')
+        elif isinstance(df.index, pd.RangeIndex):
+            raise ValueError(
+                f"CSV {config.data_path} no tiene columna 'Date' ni índice temporal. "
+                "No se puede entrenar sin fechas válidas."
+            )
+    
+    # FIX v5-P1: validar que las fechas estén ordenadas y sean únicas.
+    if not df.index.is_monotonic_increasing:
+        raise ValueError(
+            f"Las fechas en {config.data_path} no están ordenadas de forma creciente. "
+            "El entrenamiento requiere series temporales cronológicas."
+        )
+    if not df.index.is_unique:
+        raise ValueError(f"Fechas duplicadas en {config.data_path}.")
     
     if 'Close' not in df.columns:
         raise ValueError(f"No se encontró columna 'Close' en {config.ticker}")
@@ -637,7 +669,9 @@ def train_model_for_asset(config: TrainingConfig) -> Dict:
             'last_train_target_idx': int(last_train_target),
             'first_val_target_idx': int(first_val_target),
             'disjoint_verified': True,
-            'normalization_fitted_on_train_only': True
+            'normalization_fitted_on_train_only': True,
+            # FIX (auditoría 001 v5, P1): incluir cutoff_date también en metadata.json
+            'cutoff_date': str(pd.Timestamp(df.index[last_val_target]).date())
         },
         'training_results': training_results,
         'final_metrics': final_metrics,
