@@ -1,0 +1,22 @@
+{
+  "version": "8.0_with_shorts",
+  "initial_capital": 100000.0,
+  "final_capital": 11547.23521859801,
+  "total_return_pct": -88.45276478140198,
+  "sharpe_ratio": -0.5387015331849574,
+  "sortino_ratio": -0.39232974664404596,
+  "calmar_ratio": 0.980960295849467,
+  "max_drawdown_pct": -90.1695666538735,
+  "num_trades": 378,
+  "short_days": 205,
+  "short_pct": 17.083333333333332,
+  "avg_short_allocation_pct": 415.31894660545896,
+  "leverage_days": 17,
+  "leverage_pct": 1.4166666666666665,
+  "final_debt": 9.640476227110813e-12,
+  "total_interest_and_borrow_costs": 1664.0383267905775,
+  "buy_hold_return_pct": 76.75255193186369,
+  "outperformance_points": -165.2053167132657,
+  "backtest_period": "2022-02-28 00:00:00-05:00 to 2026-12-08 00:00:00-05:00",
+  "num_days": 1200
+}

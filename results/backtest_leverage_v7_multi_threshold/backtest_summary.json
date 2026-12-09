@@ -1,0 +1,51 @@
+{
+  "version": "7.0_multi_threshold_leverage_3x",
+  "thresholds_tested": [
+    1.0,
+    2.0,
+    3.0
+  ],
+  "best_threshold": 1.0,
+  "buy_hold_return_pct": 76.75255193186369,
+  "results_by_threshold": {
+    "1.0": {
+      "total_return_pct": 42.719167382621094,
+      "max_drawdown_pct": -12.56672054256384,
+      "sharpe_ratio": 0.6554961576314592,
+      "sortino_ratio": 0.9064654096028438,
+      "win_rate_pct": 74.68354430379746,
+      "profit_factor": 2.7502196645576045,
+      "leverage_days": 76,
+      "leverage_pct": 6.333333333333334,
+      "num_trades": 159,
+      "final_debt": 148.26974473752892,
+      "total_interest_paid": 1417.1050553664945
+    },
+    "2.0": {
+      "total_return_pct": 35.27392816282177,
+      "max_drawdown_pct": -11.639561992406048,
+      "sharpe_ratio": 0.5497667793496654,
+      "sortino_ratio": 0.7571837922637087,
+      "win_rate_pct": 84.0,
+      "profit_factor": 9.80454723759589,
+      "leverage_days": 46,
+      "leverage_pct": 3.833333333333333,
+      "num_trades": 100,
+      "final_debt": 140.5349482216123,
+      "total_interest_paid": 791.9071883589237
+    },
+    "3.0": {
+      "total_return_pct": 32.564359889905894,
+      "max_drawdown_pct": -11.639561992406039,
+      "sharpe_ratio": 0.5015215674544596,
+      "sortino_ratio": 0.6851888016181646,
+      "win_rate_pct": 76.47058823529412,
+      "profit_factor": 6.117682126264397,
+      "leverage_days": 30,
+      "leverage_pct": 2.5,
+      "num_trades": 68,
+      "final_debt": 117.11578668347877,
+      "total_interest_paid": 753.7072468609239
+    }
+  }
+}
