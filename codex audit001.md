@@ -1,13 +1,40 @@
 # Auditoría 001 · Hunts v2
 
-## Revisión posterior a las correcciones de b807698
+## Pendientes vigentes en 85aad44
+
+- **Rama** `feature/mamba-ensemble-trading-system`
+- **Código verificado** `85aad4476f71385230e6eb3894116b9793684f91`
+- **Para la próxima corrección** Resolver P1 y P2 a continuación. Agregar regresiones para ambos casos antes de volver a publicar resultados del backtest.
+
+### P1 · Guardar el corte por fecha en los checkpoints específicos
+
+**Fallo reproducido.** Entrené SPY con `train_model_for_asset()` sobre 120 ruedas sintéticas ordenadas, con contexto de 5 y una época. El `model.pth` recién generado contiene `temporal_split` con índices y `disjoint_verified=True`, pero carece de `cutoff_date`. Pasé ese archivo al comparador con un checkpoint base que sí tenía el corte. El comparador devolvió `ValueError: Checkpoint de SPY no tiene 'cutoff_date'`. La instrucción de reentrenar lleva al mismo error. Con ambos checkpoints ya fechados, comprobé que recortar 30 ruedas de historial conserva la fecha del primer fill y que se respeta el corte más tardío. [Guardado en el entrenador](https://github.com/0xstylus-wq/huntsv2/blob/85aad44/train_mamba_multi_asset.py#L594-L612) · [Lectura en el comparador](https://github.com/0xstylus-wq/huntsv2/blob/85aad44/backtest_with_specific_models.py#L476-L502) · [Comentario reproducible](https://github.com/0xstylus-wq/huntsv2/commit/85aad4476f71385230e6eb3894116b9793684f91#r214330946)
+
+**Corrección y criterio de cierre.** Conservar las fechas alineadas con los precios al filtrar filas inválidas. Derivar `cutoff_date` del último objetivo de validación y guardarla en el checkpoint y sus metadatos. La prueba debe entrenar un modelo específico, cargar directamente el archivo producido y verificar que el comparador lo acepta, elige el corte más tardío de los dos modelos y solo genera señales y fills posteriores. Incluir un caso con un precio inválido antes del corte para detectar desalineaciones de fechas.
+
+### P2 · Validar ventanas cortas antes de calcular métricas
+
+**Fallo reproducido.** La comprobación del mínimo se ejecuta después de construir las métricas. Con 60 ruedas posteriores al corte, el bucle queda vacío y `daily_values_df['date']` lanza `KeyError: 'date'`. Con 61 ruedas, el código sí devuelve el `ValueError` esperado. Con 62 ejecuta una orden en la prueba con aperturas válidas y señal fija. De forma independiente, con 59 ruedas totales y un corte en el índice 30, la rama que detecta una ventana vacía lanza `NameError` porque el mensaje referencia `last_seen_price_idx`, que ya no existe. [Rama de ventana vacía](https://github.com/0xstylus-wq/huntsv2/blob/85aad44/backtest_with_specific_models.py#L504-L514) · [Validación tardía](https://github.com/0xstylus-wq/huntsv2/blob/85aad44/backtest_with_specific_models.py#L747-L758) · [Comentario reproducible](https://github.com/0xstylus-wq/huntsv2/commit/85aad4476f71385230e6eb3894116b9793684f91#r214330954)
+
+**Corrección y criterio de cierre.** Resolver el corte y validar que haya contexto y una apertura ejecutable antes de simular. Usar `effective_cutoff_date` en el diagnóstico. Con la convención actual de calentamiento, verificar `ValueError` con un mensaje claro para 59 ruedas totales con corte en el índice 30 y para 60 o 61 ruedas posteriores al corte. Conservar el caso exitoso de 62 ruedas con precios válidos.
+
+### Correcciones confirmadas
+
+- Cambiar solo los precios de validación conserva la media y la desviación de la escala del modelo base.
+- Un tramo de calentamiento plano produce `ValueError` antes de generar entradas no finitas.
+- En mercado plano, v4 y buy & hold con la misma posición coinciden en retorno neto dentro de la tolerancia de redondeo.
+- `python -m pytest tests -q -rs` dio **201 aprobadas** en el código revisado. Las dos regresiones pendientes todavía deben incorporarse a la suite. El **9 de 20** del CSV permanece sin verificación independiente porque el clon limpio carece de los Parquet y checkpoints utilizados.
+
+---
+
+## Revisión de b807698 · referencia histórica
 
 - **Fecha** 9 de diciembre de 2026
 - **Rama** `feature/mamba-ensemble-trading-system`
 - **Código verificado** `b80769823cfe669e3e65ce527d6a0febcbd11105`
 - **Resultado** Dos de los siete hallazgos quedaron cerrados y cinco conservan pendientes. [Diff de correcciones](https://github.com/0xstylus-wq/huntsv2/commit/b80769823cfe669e3e65ce527d6a0febcbd11105)
 
-**Veredicto**. Mantener abierta la auditoría y tratar el 7 de 20 del CSV regenerado como un resultado provisional. Para medir el aporte de los modelos, la comparación requiere una ventana común fuera de muestra, ejecución causal y costos comparables. El seguimiento de abajo es el vigente. El commit `07dd694` retiró el seguimiento anterior del archivo remoto. Queda recuperado al final como referencia histórica. [Cambio en el informe](https://github.com/0xstylus-wq/huntsv2/commit/07dd694)
+**Veredicto**. Mantener abierta la auditoría y tratar el 7 de 20 del CSV regenerado como un resultado provisional. Para medir el aporte de los modelos, la comparación requiere una ventana común fuera de muestra, ejecución causal y costos comparables. El commit `07dd694` retiró el seguimiento anterior del archivo remoto. Queda recuperado al final como referencia histórica. [Cambio en el informe](https://github.com/0xstylus-wq/huntsv2/commit/07dd694)
 
 ### P1.1 · Verificar el corte de ambos modelos
 
