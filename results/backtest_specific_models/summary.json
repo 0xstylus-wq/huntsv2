@@ -4,30 +4,30 @@
     "model_type": "base",
     "strategy": "v4",
     "initial_capital": 100000,
-    "final_capital": 103176.91925291622,
-    "total_return_pct": 3.1769192529162242,
-    "sharpe_ratio": 0.46964210023237907,
-    "max_drawdown_pct": -5.786191278433806,
-    "num_trades": 7,
-    "total_costs": 84.55518251182545,
+    "final_capital": 103222.97569836558,
+    "total_return_pct": 3.222975698365582,
+    "sharpe_ratio": 0.4678469801563508,
+    "max_drawdown_pct": -6.003176137888087,
+    "num_trades": 3,
+    "total_costs": 40.184006056845476,
     "final_debt": 0.0,
-    "buy_hold_return_pct": 6.061877350156064,
-    "outperformance_points": -2.88495809723984
+    "buy_hold_return_pct": 6.0619038656320345,
+    "outperformance_points": -2.8389281672664524
   },
   {
     "ticker": "SPY",
     "model_type": "base",
     "strategy": "v7",
     "initial_capital": 100000,
-    "final_capital": 101328.33558707745,
-    "total_return_pct": 1.328335587077454,
-    "sharpe_ratio": 0.20227538276715443,
-    "max_drawdown_pct": -7.90245966841911,
-    "num_trades": 31,
-    "total_costs": 1574.0828450854212,
-    "final_debt": 198.03332131839178,
-    "buy_hold_return_pct": 6.061877350156064,
-    "outperformance_points": -4.73354176307861
+    "final_capital": 100501.21911221178,
+    "total_return_pct": 0.5012191122117802,
+    "sharpe_ratio": 0.10503836508987273,
+    "max_drawdown_pct": -6.345713379503783,
+    "num_trades": 25,
+    "total_costs": 1364.325975585428,
+    "final_debt": 196.88602051462402,
+    "buy_hold_return_pct": 6.0619038656320345,
+    "outperformance_points": -5.560684753420254
   },
   {
     "ticker": "SPY",
@@ -41,8 +41,8 @@
     "num_trades": 3,
     "total_costs": 40.184006056845476,
     "final_debt": 0.0,
-    "buy_hold_return_pct": 6.061877350156064,
-    "outperformance_points": -2.838901651790482
+    "buy_hold_return_pct": 6.0619038656320345,
+    "outperformance_points": -2.8389281672664524
   },
   {
     "ticker": "SPY",
@@ -56,38 +56,38 @@
     "num_trades": 25,
     "total_costs": 1364.325975585428,
     "final_debt": 196.88602051462402,
-    "buy_hold_return_pct": 6.061877350156064,
-    "outperformance_points": -5.560658237944284
+    "buy_hold_return_pct": 6.0619038656320345,
+    "outperformance_points": -5.560684753420254
   },
   {
     "ticker": "QQQ",
     "model_type": "base",
     "strategy": "v4",
     "initial_capital": 100000,
-    "final_capital": 103751.92999604455,
-    "total_return_pct": 3.751929996044549,
-    "sharpe_ratio": 0.3857705478318129,
-    "max_drawdown_pct": -10.130671645116225,
-    "num_trades": 9,
-    "total_costs": 111.57563401119194,
+    "final_capital": 103483.72428050215,
+    "total_return_pct": 3.4837242805021527,
+    "sharpe_ratio": 0.3580314232329622,
+    "max_drawdown_pct": -10.372056754961495,
+    "num_trades": 5,
+    "total_costs": 58.910490843806286,
     "final_debt": 0.0,
-    "buy_hold_return_pct": 4.763233636424413,
-    "outperformance_points": -1.011303640379864
+    "buy_hold_return_pct": 4.7632598272393745,
+    "outperformance_points": -1.2795355467372218
   },
   {
     "ticker": "QQQ",
     "model_type": "base",
     "strategy": "v7",
     "initial_capital": 100000,
-    "final_capital": 105988.3199618953,
-    "total_return_pct": 5.988319961895293,
-    "sharpe_ratio": 0.41185057663066155,
-    "max_drawdown_pct": -18.265005794394984,
-    "num_trades": 31,
-    "total_costs": 1627.311555434023,
-    "final_debt": 1.609775225174271,
-    "buy_hold_return_pct": 4.763233636424413,
-    "outperformance_points": 1.2250863254708797
+    "final_capital": 103675.45527684983,
+    "total_return_pct": 3.675455276849825,
+    "sharpe_ratio": 0.28846487591867964,
+    "max_drawdown_pct": -20.044651431696643,
+    "num_trades": 28,
+    "total_costs": 1524.6574417618046,
+    "final_debt": 0.0,
+    "buy_hold_return_pct": 4.7632598272393745,
+    "outperformance_points": -1.0878045503895493
   },
   {
     "ticker": "QQQ",
@@ -101,8 +101,8 @@
     "num_trades": 7,
     "total_costs": 79.8643333160482,
     "final_debt": 0.0,
-    "buy_hold_return_pct": 4.763233636424413,
-    "outperformance_points": -1.0712089589678384
+    "buy_hold_return_pct": 4.7632598272393745,
+    "outperformance_points": -1.0712351497827997
   },
   {
     "ticker": "QQQ",
@@ -116,38 +116,38 @@
     "num_trades": 28,
     "total_costs": 1512.2146868988505,
     "final_debt": 0.0,
-    "buy_hold_return_pct": 4.763233636424413,
-    "outperformance_points": 5.647049177779827
+    "buy_hold_return_pct": 4.7632598272393745,
+    "outperformance_points": 5.647022986964866
   },
   {
     "ticker": "NVDA",
     "model_type": "base",
     "strategy": "v4",
     "initial_capital": 100000,
-    "final_capital": 88714.00827564194,
-    "total_return_pct": -11.285991724358055,
-    "sharpe_ratio": -0.41406324010085194,
-    "max_drawdown_pct": -24.809969202229134,
-    "num_trades": 8,
-    "total_costs": 94.12027352352118,
+    "final_capital": 88144.56279895219,
+    "total_return_pct": -11.855437201047812,
+    "sharpe_ratio": -0.44036980267191017,
+    "max_drawdown_pct": -25.0758091059411,
+    "num_trades": 10,
+    "total_costs": 109.41106050444144,
     "final_debt": 0.0,
-    "buy_hold_return_pct": -30.665784871336854,
-    "outperformance_points": 19.3797931469788
+    "buy_hold_return_pct": -30.66576753777874,
+    "outperformance_points": 18.810330336730928
   },
   {
     "ticker": "NVDA",
     "model_type": "base",
     "strategy": "v7",
     "initial_capital": 100000,
-    "final_capital": 75276.56670982053,
-    "total_return_pct": -24.723433290179468,
-    "sharpe_ratio": -0.9520768312176735,
-    "max_drawdown_pct": -32.655626163276494,
-    "num_trades": 13,
-    "total_costs": 421.89773584356817,
+    "final_capital": 74426.8774057002,
+    "total_return_pct": -25.573122594299797,
+    "sharpe_ratio": -1.0050702110403626,
+    "max_drawdown_pct": -33.23013914704104,
+    "num_trades": 18,
+    "total_costs": 531.2667793177588,
     "final_debt": 0.0,
-    "buy_hold_return_pct": -30.665784871336854,
-    "outperformance_points": 5.942351581157386
+    "buy_hold_return_pct": -30.66576753777874,
+    "outperformance_points": 5.092644943478945
   },
   {
     "ticker": "NVDA",
@@ -161,8 +161,8 @@
     "num_trades": 30,
     "total_costs": 288.2408284461357,
     "final_debt": 0.0,
-    "buy_hold_return_pct": -30.665784871336854,
-    "outperformance_points": 16.683912590723537
+    "buy_hold_return_pct": -30.66576753777874,
+    "outperformance_points": 16.683895257165425
   },
   {
     "ticker": "NVDA",
@@ -176,38 +176,38 @@
     "num_trades": 37,
     "total_costs": 662.4633773471155,
     "final_debt": 0.0,
-    "buy_hold_return_pct": -30.665784871336854,
-    "outperformance_points": 2.525091175973209
+    "buy_hold_return_pct": -30.66576753777874,
+    "outperformance_points": 2.5250738424150967
   },
   {
     "ticker": "META",
     "model_type": "base",
     "strategy": "v4",
     "initial_capital": 100000,
-    "final_capital": 101239.94978666224,
-    "total_return_pct": 1.2399497866622404,
-    "sharpe_ratio": 0.1691253948330902,
-    "max_drawdown_pct": -15.617497084207113,
-    "num_trades": 21,
-    "total_costs": 193.96120348629478,
+    "final_capital": 101391.77373278103,
+    "total_return_pct": 1.3917737327810318,
+    "sharpe_ratio": 0.17560124908606806,
+    "max_drawdown_pct": -15.378633204665384,
+    "num_trades": 9,
+    "total_costs": 91.23191531432995,
     "final_debt": 0.0,
-    "buy_hold_return_pct": -0.08158284188553022,
-    "outperformance_points": 1.3215326285477706
+    "buy_hold_return_pct": -0.08155786227499462,
+    "outperformance_points": 1.4733315950560264
   },
   {
     "ticker": "META",
     "model_type": "base",
     "strategy": "v7",
     "initial_capital": 100000,
-    "final_capital": 101239.94978666224,
-    "total_return_pct": 1.2399497866622404,
-    "sharpe_ratio": 0.1691253948330902,
-    "max_drawdown_pct": -15.617497084207113,
-    "num_trades": 21,
-    "total_costs": 193.96120348629478,
+    "final_capital": 101391.77373278103,
+    "total_return_pct": 1.3917737327810318,
+    "sharpe_ratio": 0.17560124908606806,
+    "max_drawdown_pct": -15.378633204665384,
+    "num_trades": 9,
+    "total_costs": 91.23191531432995,
     "final_debt": 0.0,
-    "buy_hold_return_pct": -0.08158284188553022,
-    "outperformance_points": 1.3215326285477706
+    "buy_hold_return_pct": -0.08155786227499462,
+    "outperformance_points": 1.4733315950560264
   },
   {
     "ticker": "META",
@@ -221,8 +221,8 @@
     "num_trades": 13,
     "total_costs": 116.65641024404327,
     "final_debt": 0.0,
-    "buy_hold_return_pct": -0.08158284188553022,
-    "outperformance_points": 1.530052444055072
+    "buy_hold_return_pct": -0.08155786227499462,
+    "outperformance_points": 1.5300274644445364
   },
   {
     "ticker": "META",
@@ -236,38 +236,38 @@
     "num_trades": 13,
     "total_costs": 116.65641024404327,
     "final_debt": 0.0,
-    "buy_hold_return_pct": -0.08158284188553022,
-    "outperformance_points": 1.530052444055072
+    "buy_hold_return_pct": -0.08155786227499462,
+    "outperformance_points": 1.5300274644445364
   },
   {
     "ticker": "AAPL",
     "model_type": "base",
     "strategy": "v4",
     "initial_capital": 100000,
-    "final_capital": 114144.00887052092,
-    "total_return_pct": 14.144008870520919,
-    "sharpe_ratio": 1.1273768071611106,
+    "final_capital": 114256.97468942413,
+    "total_return_pct": 14.256974689424126,
+    "sharpe_ratio": 1.146157783269592,
     "max_drawdown_pct": -6.646789835442098,
-    "num_trades": 7,
-    "total_costs": 72.83570250491644,
+    "num_trades": 11,
+    "total_costs": 118.49347032119032,
     "final_debt": 0.0,
-    "buy_hold_return_pct": 30.390598608047846,
-    "outperformance_points": -16.246589737526925
+    "buy_hold_return_pct": 30.390631205705642,
+    "outperformance_points": -16.133656516281516
   },
   {
     "ticker": "AAPL",
     "model_type": "base",
     "strategy": "v7",
     "initial_capital": 100000,
-    "final_capital": 87633.12377536498,
-    "total_return_pct": -12.366876224635023,
-    "sharpe_ratio": -0.46370431793435835,
-    "max_drawdown_pct": -26.733750117481982,
-    "num_trades": 35,
-    "total_costs": 1428.7288676744033,
-    "final_debt": 826.3245942261857,
-    "buy_hold_return_pct": 30.390598608047846,
-    "outperformance_points": -42.75747483268287
+    "final_capital": 89835.6132739027,
+    "total_return_pct": -10.164386726097305,
+    "sharpe_ratio": -0.35401956734067014,
+    "max_drawdown_pct": -24.892344276727886,
+    "num_trades": 41,
+    "total_costs": 1573.1720892765418,
+    "final_debt": 847.0926686113722,
+    "buy_hold_return_pct": 30.390631205705642,
+    "outperformance_points": -40.55501793180295
   },
   {
     "ticker": "AAPL",
@@ -281,8 +281,8 @@
     "num_trades": 15,
     "total_costs": 148.03953827712402,
     "final_debt": 0.0,
-    "buy_hold_return_pct": 30.390598608047846,
-    "outperformance_points": -19.706823042389836
+    "buy_hold_return_pct": 30.390631205705642,
+    "outperformance_points": -19.70685564004763
   },
   {
     "ticker": "AAPL",
@@ -296,7 +296,7 @@
     "num_trades": 42,
     "total_costs": 1393.4290442785082,
     "final_debt": 0.0,
-    "buy_hold_return_pct": 30.390598608047846,
-    "outperformance_points": -36.38911889552659
+    "buy_hold_return_pct": 30.390631205705642,
+    "outperformance_points": -36.38915149318439
   }
 ]

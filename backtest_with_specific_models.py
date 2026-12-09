@@ -467,27 +467,43 @@ def run_backtest_comparison(ticker, data_path, capital_inicial=100000):
         print(f"✗ Error cargando modelos: {e}")
         return None
 
-    # FIX (auditoría 001 v3, P1.1): corte por FECHA CALENDARIO usando la MAYOR
-    # fecha entre base y específico. Los índices de un snapshot recortado pueden
-    # apuntar a otras fechas; el corte efectivo es calendario, no posicional.
+    # FIX (auditoría 001 v3, P1.1 + comentario Codex 636ebd7): corte por FECHA
+    # CALENDARIO usando la MAYOR fecha entre base y específico. Los índices de un
+    # snapshot recortado pueden apuntar a otras fechas; el corte efectivo es
+    # calendario, no posicional. cutoff_date se guarda en ambos checkpoints.
     context_length = 60
 
-    def cutoff_price_index(cutoff):
-        """Último índice de precio visto por train/val según el checkpoint."""
-        if not cutoff or not cutoff.get('disjoint_verified'):
-            raise ValueError(f"Checkpoint sin corte verificable: {cutoff}")
-        # val_samples_end = nº de muestras de validación acumuladas; los inputs
-        # de test empiezan tras esas muestras → índice de precios visto hasta ahí.
-        return int(cutoff['val_samples_end']) + context_length - 1
+    def cutoff_date_from(checkpoint_cutoff, ticker_name):
+        """Fecha efectiva del último dato visto por train/val (obligatoria)."""
+        if not checkpoint_cutoff or not checkpoint_cutoff.get('disjoint_verified'):
+            raise ValueError(f"Checkpoint de {ticker_name} sin corte verificable: {checkpoint_cutoff}")
+        cutoff_date = checkpoint_cutoff.get('cutoff_date')
+        if not cutoff_date:
+            raise ValueError(
+                f"Checkpoint de {ticker_name} no tiene 'cutoff_date'. "
+                "Re-entrenar con el pipeline que guarda la fecha efectiva."
+            )
+        return pd.Timestamp(cutoff_date)
 
-    spec_idx = cutoff_price_index(spec_cutoff)
-    base_idx = cutoff_price_index(base_cutoff)   # ahora el base TAMBIÉN lo trae
+    spec_cutoff_date = cutoff_date_from(spec_cutoff, ticker)
+    base_cutoff_date = cutoff_date_from(base_cutoff, 'base')
 
-    # FIX v3-P1.1: prevalece el corte MÁS TARDÍO de los dos modelos (común a ambos).
-    last_seen_price_idx = max(spec_idx, base_idx)
+    # FIX Codex: prevalece la MAYOR fecha de corte (común a ambos modelos).
+    effective_cutoff_date = max(spec_cutoff_date, base_cutoff_date)
 
-    # La ventana de evaluación empieza después del último dato visto + calentamiento
-    eval_start = max(last_seen_price_idx + 1, context_length)
+    # La ventana de evaluación empieza en la primera rueda POSTERIOR al corte.
+    # El historial anterior puede servir de contexto (calentamiento), pero ninguna
+    # señal ni fill evaluado puede caer antes del corte.
+    eval_mask = test_df_full.index > effective_cutoff_date
+    if not eval_mask.any():
+        raise ValueError(
+            f"No hay ruedas posteriores al corte efectivo {effective_cutoff_date.date()}; "
+            f"el snapshot termina en {test_df_full.index[-1].date()}."
+        )
+
+    # Índice de inicio: primera rueda post-corte, con calentamiento mínimo garantizado
+    first_post_cutoff_idx = int(np.argmax(np.asarray(eval_mask)))
+    eval_start = max(first_post_cutoff_idx, context_length)
 
     if eval_start >= len(test_df_full):
         print(f"✗ Error: la ventana de evaluación queda vacía "
@@ -499,8 +515,9 @@ def run_backtest_comparison(ticker, data_path, capital_inicial=100000):
 
     print(f"Período de evaluación: {test_df.index[0]} to {test_df.index[-1]}")
     print(f"Días evaluables (post-corte del modelo): {len(prices)}")
-    print(f"Corte aplicado: último dato visto por el modelo en idx {last_seen_price_idx} "
-          f"(de {len(test_df_full)} totales)")
+    print(f"Corte aplicado por FECHA: {effective_cutoff_date.date()} "
+          f"(base={base_cutoff_date.date()}, específico={spec_cutoff_date.date()}; "
+          f"prevalece el más tardío)")
     
     results = {}
     
@@ -719,13 +736,27 @@ def run_backtest_comparison(ticker, data_path, capital_inicial=100000):
             drawdown = (daily_values_df['portfolio_value'] - cumulative_max) / cumulative_max
             max_drawdown = drawdown.min() * 100
             
-            # Buy & Hold comparison — FIX (auditoría 001 v3, P2.2):
+            # Buy & Hold comparison — FIX (auditoría 001 v3, P2.2 + Codex 636ebd7 [P2]):
             # alineado EXACTAMENTE con la estrategia:
             # - entra en la primera APERTURA en que la estrategia podría ejecutar una
             #   orden: señal al cierre de i=start_idx → fill posible en Open[start_idx+1]
             # - MISMA convención de salida: marca a mercado al último cierre (sin venta),
             #   igual que valor_final de la estrategia. Solo se cobra el costo de entrada.
+            # - FIX Codex [P3]: misma fórmula de comisión que la estrategia:
+            #   principal = capital/(1+cost_rate), no capital*(1-cost_rate)
             first_executable_open = start_idx + 1
+
+            # FIX Codex [P2]: validar que exista apertura ejecutable ANTES de acceder.
+            # Con exactamente 61 ruedas post-corte (índices 0-60 locales), el índice 61
+            # está fuera de rango → IndexError. Exigir al menos start_idx+2 ruedas.
+            min_required = start_idx + 2  # necesita índices hasta start_idx+1 inclusive
+            if len(test_df) < min_required:
+                raise ValueError(
+                    f"Ventana insuficiente: se necesitan al menos {min_required} ruedas "
+                    f"post-corte para que exista una apertura ejecutable (hay {len(test_df)}). "
+                    f"Faltan {min_required - len(test_df)} rueda(s)."
+                )
+
             if has_open and np.isfinite(test_df['Open'].values[first_executable_open]):
                 bh_entry_price = float(test_df['Open'].values[first_executable_open])
             else:
@@ -737,8 +768,19 @@ def run_backtest_comparison(ticker, data_path, capital_inicial=100000):
             # FIX v3-P2.2: marca a mercado (misma convención que valor_final de la estrategia)
             bh_exit_price = float(prices[-1])
 
-            # Solo costo de ENTRADA (la estrategia tampoco liquida al final)
-            retorno_bh = ((bh_exit_price * (1 - cost_rate)) / bh_entry_price - 1) * 100
+            # FIX Codex [P3]: MISMA fórmula de comisión que la estrategia.
+            # La estrategia compra principal = capital/(1+cost_rate) y paga el costo
+            # sobre ese principal. El benchmark debe usar idéntica convención:
+            # retorno = (exit / (entry * (1 + cost_rate)) - 1) ... no: 
+            # la estrategia invierte affordable=capital/(1+r), paga cost=affordable*r,
+            # patrimonio final = capital - affordable*(1+r) + acciones*exit
+            #             = exit/entry * affordable... normalizando por capital:
+            # ret_est = (affordable/entry)*exit/capital - ... 
+            # Fórmula equivalente con posición completa: 
+            # ret = (exit * affordable) / (capital) - 1 donde affordable=capital/(1+r)
+            #     → ret = exit/(entry*(1+r)) - 1 si entry=precio y se invierte todo.
+            # Para igualar exactamente: usar principal/(1+cost) en el denominador.
+            retorno_bh = ((bh_exit_price / (bh_entry_price * (1 + cost_rate))) - 1) * 100
             
             key = f"{model_name}_{strategy_name}"
             results[key] = {

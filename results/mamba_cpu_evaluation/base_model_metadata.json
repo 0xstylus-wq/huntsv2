@@ -1,7 +1,7 @@
 {
   "ticker": "SPY",
   "purpose": "base model (comparador backtest_with_specific_models)",
-  "trained_at": "2026-12-09 11:41:23.683329",
+  "trained_at": "2026-12-09 12:02:02.487503",
   "config": {
     "ticker": "SPY",
     "data_path": "data/daily/spy_daily.parquet",
@@ -25,8 +25,8 @@
     "disjoint_verified": true
   },
   "final_metrics": {
-    "mae": 5.633661314498546,
-    "directional_accuracy": 49.83388704318937
+    "mae": 5.129859290645764,
+    "directional_accuracy": 50.83056478405316
   },
-  "best_val_loss": 0.0015303118852898479
+  "best_val_loss": 0.0038107638247311115
 }

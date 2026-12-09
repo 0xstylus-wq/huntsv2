@@ -109,15 +109,13 @@ def main():
     print(f"Corte efectivo: último objetivo de val en idx {last_val_target} "
           f"(fecha {df.index[last_val_target].date()})")
 
-    # ── Normalización congelada SOLO en train (FIX auditoría P1 v1) ──
-    fit_end_idx = train_samples_end + ctx - 1  # último precio visto por muestras de train+val inputs... 
-    # Conservador: la escala se ajusta solo con precios hasta el fin del input de val.
-    # (Los objetivos de val son precios ya vistos como inputs de test; usarlos en la escala
-    #  no filtra información de TEST porque test empieza después de first_test_target.)
-    fit_prices = prices_all[:val_samples_end + ctx - 1] if val_samples_end + ctx <= n else prices_all[:fit_end_idx]
+    # ── Normalización congelada SOLO en ENTRENAMIENTO (FIX Codex 636ebd7 [P2]) ──
+    # La escala se ajusta EXCLUSIVAMENTE con los precios de entrenamiento.
+    # Incluir validación permitía que datos de val modificaran la escala (fuga).
+    fit_prices = prices_all[:train_target_end]
     mean = float(np.mean(fit_prices))
     std = float(np.std(fit_prices))
-    print(f"Normalización congelada: mean={mean:.4f}, std={std:.4f} "
+    print(f"Normalización congelada (solo train): mean={mean:.4f}, std={std:.4f} "
           f"(precios hasta idx {len(fit_prices) - 1})")
 
     normalized = (prices_all - mean) / std

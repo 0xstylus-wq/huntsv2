@@ -309,6 +309,16 @@ def run_backtest_asset(ticker, data_path, strategy='v4', capital_inicial=100000)
     scale_end = min(60, len(prices))  # datos de calentamiento disponibles antes de operar
     asset_mean = float(np.mean(prices[:scale_end]))
     asset_std = float(np.std(prices[:scale_end]))
+
+    # FIX (comentario Codex 636ebd7 [P2]): un tramo de calentamiento plano produce
+    # std=0 y predict_price_mamba dividiría por cero → NaN. Rechazar el tramo con
+    # un error claro en vez de simular con entradas no finitas.
+    if asset_std <= 0 or not np.isfinite(asset_std):
+        raise ValueError(
+            f"Escala de calentamiento inválida para {ticker}: std={asset_std}. "
+            "Un tramo plano (varianza cero) produce NaN al normalizar. "
+            "Se requiere historial previo con variación positiva."
+        )
     
     print(f"Normalización: mean=${asset_mean:.2f}, std=${asset_std:.2f}")
     
