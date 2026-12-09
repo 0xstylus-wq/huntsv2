@@ -1,6 +1,28 @@
 # Auditoría 001 · Hunts v2
 
-## Pendiente vigente en bb9927d
+## Pendiente vigente en f7b0d59
+
+- **Rama** `feature/mamba-ensemble-trading-system`
+- **Código verificado** `f7b0d599d32ecf2a4a040fd4e397a067d370e099`
+- **Estado** La carga de CSV con fechas ISO y Parquet ordenado ya guarda el corte correcto en el checkpoint y en `metadata.json`. El entrenador también rechaza los casos probados de fechas invertidas, duplicadas, inválidas y ausentes. Queda abierto el caso de fechas CSV en formato compacto.
+
+### P1 · Evitar cortes de 1970 al entrenar con fechas CSV compactas
+
+**Causa.** Al leer un CSV, Pandas puede inferir la columna `Date` como entera cuando contiene valores como `20200101`. La llamada posterior a `pd.to_datetime()` interpreta esos valores como nanosegundos desde el origen Unix. El índice resultante puede ser creciente y único, así que pasa ambas validaciones y el entrenador guarda un corte incorrecto. [Lectura de fechas](https://github.com/0xstylus-wq/huntsv2/blob/f7b0d59/train_mamba_multi_asset.py#L503-L523)
+
+**Reproducción.** Entrenar SPY durante una época con contexto de 5 sobre 120 ruedas sintéticas de lunes a viernes desde 2020-01-01, cierres entre 90 y 120 y un `NaN` en el sexto cierre. Con `Date=2020-01-01` en CSV o con un `DatetimeIndex` en Parquet, el filtro de precios inválidos deja un corte correcto de **2020-05-29**. Con el mismo histórico en CSV y fechas `YYYYMMDD`, el checkpoint y `metadata.json` registran **1970-01-01**. En una corrida con ese checkpoint, un modelo base cuyo corte era 2019-10-29 y señales fijas, el comparador permitió el primer fill específico el **2020-01-23**, antes del corte verdadero.
+
+**Qué implementar.**
+
+1. Leer `Date` como texto, sin inferencia numérica. Parsear los formatos admitidos de forma explícita. Si se admite `YYYYMMDD`, usar el formato `%Y%m%d`. Si queda fuera del contrato, rechazarlo con un error que indique el formato esperado. No convertir números sin una unidad definida en fechas.
+2. Conservar la validación de fechas reales, crecientes y únicas antes de entrenar. Preservar el filtro alineado de cierres inválidos y la misma fecha de corte en el checkpoint y en `metadata.json`.
+3. Incorporar una regresión con el CSV compacto. Debe guardar **2020-05-29** en ambos artefactos o rechazarlo antes del entrenamiento y sin escribir un checkpoint. Si se admite, pasar el checkpoint recién generado al comparador con un modelo base de corte anterior y comprobar que cada señal y fill ocurra después del corte verdadero. Conservar los casos válidos de ISO y Parquet y los rechazos de fechas invertidas, duplicadas y ausentes.
+
+**Verificación en f7b0d59.** Pasaron **201 pruebas** de la suite. Las reproducciones dirigidas verificaron el mismo corte para CSV ISO y Parquet real, además del fallo con CSV compacto. Los datos y pesos exactos de los rendimientos publicados siguen fuera del clon limpio.
+
+---
+
+## Revisión de bb9927d · referencia histórica
 
 - **Rama** `feature/mamba-ensemble-trading-system`
 - **Código verificado** `bb9927d140143b798e99e7bfb85dec89fa192503`
