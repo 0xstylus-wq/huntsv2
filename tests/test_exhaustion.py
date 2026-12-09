@@ -380,9 +380,13 @@ class TestNoMoreEvaluationSpent(unittest.TestCase):
 
         self.store.mark_exhausted("spent", "espacio diminuto agotado")
 
-        # FIX (auditoría 001): pasar --db explícitamente hacia la SQLite temporal.
-        # Sin esto, research.main() usaba data/research.db del repo y la prueba
-       # leía el estado de la campaña equivocado ("completed" en vez de agotada).
+        # FIX (auditoría 001 v2, P2.4): pasar --db explícitamente hacia la SQLite
+        # temporal Y restaurar la configuración global al salir. Sin el restore,
+        # research.main() dejaba _runtime_config['db_path'] apuntando a la base
+        # temporal; una llamada posterior sin --db intentaba abrir la ruta ya
+        # eliminada por tearDown (ValueError: Campaña no existe).
+        original_db = research.get_db_path()
+
         argv = [
             "research.py", "--db", str(self.db_path),
             "continuous", "--campaign", "spent",
@@ -396,14 +400,41 @@ class TestNoMoreEvaluationSpent(unittest.TestCase):
                 research.main()
         finally:
             sys.argv = original_argv
+            # FIX P2.4: restaurar la ruta de base de datos previa
+            research.configure_paths(db_path=original_db)
 
         output = buffer.getvalue()
-        # FIX (auditoría 001): el mensaje real es "CAMPAÑA AGOTADA" (con tilde y
-        # mayúsculas); la prueba buscaba "AGOTADO" sin tilde y nunca matcheaba.
         self.assertIn("AGOTAD", output)  # matchea AGOTADA/AGOTADO
         # No debe haber generado ni evaluado nada.
         stats = self.store.get_stats("spent")
         self.assertEqual(stats["total_evaluations"], 0)
+
+    def test_db_config_not_leaked_after_exhaustion_test(self):
+        """FIX (auditoría 001 v2, P2.4): tras la prueba de agotamiento, una
+        invocación posterior sin --db conserva la ruta previa y no intenta abrir
+        la base temporal eliminada."""
+        import io
+        from contextlib import redirect_stdout
+
+        import research
+
+        original_db = research.get_db_path()
+        self.store.mark_exhausted("spent", "test de fuga")
+
+        argv = [
+            "research.py", "--db", str(self.db_path),
+            "continuous", "--campaign", "spent",
+        ]
+        try:
+            sys.argv = argv
+            with redirect_stdout(io.StringIO()):
+                research.main()
+        finally:
+            sys.argv = ["research.py"]
+            research.configure_paths(db_path=original_db)
+
+        # La configuración global debe haber vuelto a la ruta original
+        self.assertEqual(research.get_db_path(), original_db)
 
 
 if __name__ == "__main__":

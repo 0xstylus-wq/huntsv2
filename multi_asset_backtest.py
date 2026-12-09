@@ -319,35 +319,117 @@ def run_backtest_asset(ticker, data_path, strategy='v4', capital_inicial=100000)
     
     start_idx = 60
     
+    # FIX (auditoría 001 v2, P1.3): ejecución causal.
+    # La señal se genera con el cierre de la rueda i, pero la orden se ejecuta
+    # en la APERTURA de la rueda i+1. Cambiar solo Close[i] no puede alterar
+    # ningún fill ya ejecutado en la apertura de i.
+    has_open = 'Open' in test_df.columns
+    
+    pending_order = None  # orden generada con el cierre de ayer, se ejecuta hoy en apertura
+    
     for i in range(start_idx, len(prices)):
         current_price = prices[i]
         current_date = test_df.index[i]
         
-        historical_prices = prices[:i]
+        # Precio de ejecución: apertura de la rueda actual (FIX causal)
+        if has_open and np.isfinite(test_df['Open'].values[i]):
+            execution_price = float(test_df['Open'].values[i])
+        else:
+            raise ValueError(
+                f"Falta apertura válida en la rueda {current_date} "
+                f"(índice {i}) para ejecutar la orden pendiente."
+            )
         
-        # Generar señal base (igual para v4 y v7)
-        signal_data = generate_signal_v4(historical_prices, i)  # Base signal
+        # 1) Ejecutar la orden pendiente (generada con el cierre de i-1)
+        if pending_order is not None:
+            target_allocation, confidence = pending_order
+            pending_order = None
+            
+            portfolio_value = capital_actual + acciones * execution_price - deuda
+            current_allocation = (acciones * execution_price) / portfolio_value if portfolio_value > 0 else 0
+            
+            rebalance_threshold = 0.05 + (1 - confidence) * 0.05
+            
+            if abs(target_allocation - current_allocation) > rebalance_threshold:
+                
+                if target_allocation > current_allocation and portfolio_value > 0:
+                    dollars_to_invest = portfolio_value * (target_allocation - current_allocation)
+                    
+                    if dollars_to_invest > 0:
+                        available_capital = min(dollars_to_invest, capital_actual)
+                        borrowed_amount = max(0.0, dollars_to_invest - available_capital)
+                        
+                        # FIX P1.2 (consistencia): v4 no puede endeudar
+                        if strategy != 'v7' and borrowed_amount > 0:
+                            dollars_to_invest = min(dollars_to_invest, capital_actual)
+                            available_capital = dollars_to_invest
+                            borrowed_amount = 0.0
+                        
+                        if borrowed_amount > 0 and strategy == 'v7':
+                            deuda += borrowed_amount
+                        
+                        new_shares = dollars_to_invest / execution_price
+                        
+                        total_cost = (acciones * precio_entrada_promedio) + dollars_to_invest
+                        acciones += new_shares
+                        if acciones > 0:
+                            precio_entrada_promedio = total_cost / acciones
+                        
+                        capital_actual -= available_capital
+                        
+                        trades.append({
+                            'date': current_date,
+                            'action': 'BUY',
+                            'price': execution_price,
+                            'shares': new_shares,
+                            'value': dollars_to_invest,
+                            'leverage_used': borrowed_amount > 0 if strategy == 'v7' else False
+                        })
+                
+                elif target_allocation < current_allocation and acciones > 0:
+                    shares_to_sell = min(acciones, acciones * (current_allocation - target_allocation) / max(current_allocation, 1e-9))
+                    
+                    if shares_to_sell > 0:
+                        proceeds = shares_to_sell * execution_price
+                        
+                        acciones -= shares_to_sell
+                        capital_actual += proceeds
+                        
+                        # Pagar deuda si es necesario (v7)
+                        if strategy == 'v7' and deuda > 0:
+                            payment = min(proceeds * 0.5, deuda)
+                            deuda -= payment
+                            capital_actual -= payment
+                        
+                        trades.append({
+                            'date': current_date,
+                            'action': 'SELL',
+                            'price': execution_price,
+                            'shares': shares_to_sell,
+                            'value': proceeds
+                        })
+        
+        # 2) Generar la señal para MAÑANA con datos hasta el cierre de HOY (i)
+        historical_prices = prices[:i + 1]  # incluye cierre de hoy: legítimo, se ejecutará mañana
+        
+        signal_data = generate_signal_v4(historical_prices, i)
         
         target_allocation = signal_data['allocation']
         confidence = signal_data['confidence']
         
-        # APLICAR LEVERAGE SOLO PARA v7.0
+        # APLICAR LEVERAGE SOLO PARA v7.0 (decide con cierre de hoy, ejecuta mañana)
         if strategy == 'v7':
-            # Calcular P&L no realizado para decidir leverage
             if acciones > 0 and precio_entrada_promedio > 0:
                 unrealized_pnl_pct = (current_price - precio_entrada_promedio) / precio_entrada_promedio
                 
-                # Leverage 3x SOLO si: ganancia > 1%, exposición < 70%, volatilidad < 30%
                 tech = calculate_indicators(historical_prices)
                 
                 if (unrealized_pnl_pct > 0.01 and 
                     target_allocation < 0.70 and 
                     tech['volatility'] < 0.30):
                     
-                    # Aplicar leverage 3x a la asignación objetivo
                     effective_allocation = min(target_allocation * 3, 2.0)  # Max 200%
                     
-                    # Log del evento de leverage
                     if target_allocation != effective_allocation:
                         leverage_events.append({
                             'date': current_date,
@@ -360,74 +442,17 @@ def run_backtest_asset(ticker, data_path, strategy='v4', capital_inicial=100000)
             else:
                 effective_allocation = target_allocation
         else:
-            # v4.0: sin leverage
             effective_allocation = target_allocation
         
-        portfolio_value = capital_actual + (acciones * current_price) - deuda
-        current_allocation = (acciones * current_price) / portfolio_value if portfolio_value > 0 else 0
+        pending_order = (effective_allocation, confidence)
         
-        rebalance_threshold = 0.05 + (1 - confidence) * 0.05
-        
-        if abs(effective_allocation - current_allocation) > rebalance_threshold:
-            
-            if effective_allocation > current_allocation:
-                dollars_to_invest = portfolio_value * (effective_allocation - current_allocation)
-                
-                if dollars_to_invest > 0:
-                    # Para v7 con leverage, puede haber deuda
-                    available_capital = min(dollars_to_invest, capital_actual)
-                    borrowed_amount = max(0, dollars_to_invest - available_capital)
-                    
-                    if borrowed_amount > 0 and strategy == 'v7':
-                        deuda += borrowed_amount
-                    
-                    new_shares = dollars_to_invest / current_price
-                    
-                    total_cost = (acciones * precio_entrada_promedio) + dollars_to_invest
-                    acciones += new_shares
-                    if acciones > 0:
-                        precio_entrada_promedio = total_cost / acciones
-                    
-                    capital_actual -= available_capital
-                    
-                    trades.append({
-                        'date': current_date,
-                        'action': 'BUY',
-                        'price': current_price,
-                        'shares': new_shares,
-                        'value': dollars_to_invest,
-                        'leverage_used': borrowed_amount > 0 if strategy == 'v7' else False
-                    })
-            
-            else:
-                shares_to_sell = acciones * (current_allocation - effective_allocation) / current_allocation
-                
-                if shares_to_sell > 0 and shares_to_sell <= acciones:
-                    proceeds = shares_to_sell * current_price
-                    
-                    acciones -= shares_to_sell
-                    capital_actual += proceeds
-                    
-                    # Pagar deuda si es necesario (v7)
-                    if strategy == 'v7' and deuda > 0:
-                        payment = min(proceeds * 0.5, deuda)
-                        deuda -= payment
-                        capital_actual -= payment
-                    
-                    trades.append({
-                        'date': current_date,
-                        'action': 'SELL',
-                        'price': current_price,
-                        'shares': shares_to_sell,
-                        'value': proceeds
-                    })
-        
-        # Cobrar intereses sobre deuda (v7)
+        # 3) Cobrar intereses sobre deuda (v7) ANTES del mark-to-market
         if strategy == 'v7' and deuda > 0:
             interes_diario = deuda * (0.06 / 252)  # 6% anual
             deuda += interes_diario
         
-        portfolio_value = capital_actual + (acciones * current_price) - deuda
+        # 4) Marcar a mercado con el cierre de hoy
+        portfolio_value = capital_actual + acciones * current_price - deuda
         daily_values.append({
             'date': current_date,
             'portfolio_value': portfolio_value,

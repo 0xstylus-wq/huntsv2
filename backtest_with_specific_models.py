@@ -57,15 +57,61 @@ class MambaTimeSeriesModel(nn.Module):
         output = self.output_proj(state[:, -1, :])
         return output
 
+def load_specific_model(ticker):
+    """Cargar modelo específico del activo.
+
+    FIX (auditoría 001 v2, P1.1): también devuelve el corte temporal del
+    checkpoint para que el comparador pueda operar SOLO sobre ruedas posteriores
+    al último dato visto por train/val del modelo.
+    """
+    model_dir = Path(f"models/mamba_multi_asset/{ticker.lower()}")
+    model_path = model_dir / 'model.pth'
+
+    if not model_path.exists():
+        raise FileNotFoundError(f"Modelo específico no encontrado para {ticker}")
+
+    checkpoint = torch.load(model_path, map_location='cpu', weights_only=False)
+
+    config = checkpoint['config']
+    model = MambaTimeSeriesModel(
+        hidden_size=config['hidden_size'],
+        num_layers=config['num_layers'],
+        dropout=config.get('dropout', 0.2)
+    )
+
+    model.load_state_dict(checkpoint['model_state_dict'])
+    model.eval()
+
+    normalization = checkpoint['normalization']
+    mean = float(normalization['mean'])
+    std = float(normalization['std'])
+
+    # FIX P1.1: extraer el corte temporal del checkpoint (obligatorio)
+    temporal_split = checkpoint.get('temporal_split')
+    if not temporal_split or not temporal_split.get('disjoint_verified'):
+        raise ValueError(
+            f"Checkpoint de {ticker} no tiene corte temporal verificable "
+            f"(temporal_split={temporal_split}). Re-entrenar con el pipeline corregido."
+        )
+
+    return model, mean, std, temporal_split
+
+
 def load_base_model():
-    """Cargar modelo base entrenado solo con SPY (arquitectura original)"""
+    """Cargar modelo base entrenado solo con SPY (arquitectura original).
+
+    FIX (auditoría 001 v2, P1.1): el checkpoint base NO guarda corte temporal
+    (evaluate_mamba_correct.py no lo preservó). Devolvemos None como cuarto
+    valor; el comparador aplicará la regla conservadora: ventana de evaluación
+    común posterior al corte del modelo específico para TODOS los modelos del par.
+    """
     model_path = Path("results/mamba_cpu_evaluation/mamba_model.pth")
-    
+
     if not model_path.exists():
         raise FileNotFoundError(f"Modelo base no encontrado: {model_path}")
-    
+
     checkpoint = torch.load(model_path, map_location='cpu', weights_only=False)
-    
+
     # El modelo base usa arquitectura SimpleMambaTimeSeries original
     class SimpleMambaTimeSeries(nn.Module):
         def __init__(self, input_size=1, hidden_size=128, num_layers=3):
@@ -76,7 +122,7 @@ def load_base_model():
             self.conv1d = nn.Conv1d(in_channels=hidden_size, out_channels=hidden_size, 
                                     kernel_size=4, padding='same')
             self.gate = nn.Sequential(nn.Linear(hidden_size, hidden_size), nn.Sigmoid())
-            
+
         def forward(self, x):
             h = self.input_proj(x)
             h_conv = self.conv1d(h.transpose(1, 2)).transpose(1, 2)
@@ -85,41 +131,16 @@ def load_base_model():
             state = self.state_transition(h) * gate_values
             output = self.output_proj(state)
             return output[:, -1, :]
-    
+
     model = SimpleMambaTimeSeries()
     model.load_state_dict(checkpoint['model_state_dict'])
     model.eval()
-    
+
     mean = float(checkpoint['mean'])
     std = float(checkpoint['std'])
-    
-    return model, mean, std
 
-def load_specific_model(ticker):
-    """Cargar modelo específico del activo"""
-    model_dir = Path(f"models/mamba_multi_asset/{ticker.lower()}")
-    model_path = model_dir / 'model.pth'
-    
-    if not model_path.exists():
-        raise FileNotFoundError(f"Modelo específico no encontrado para {ticker}")
-    
-    checkpoint = torch.load(model_path, map_location='cpu', weights_only=False)
-    
-    config = checkpoint['config']
-    model = MambaTimeSeriesModel(
-        hidden_size=config['hidden_size'],
-        num_layers=config['num_layers'],
-        dropout=config.get('dropout', 0.2)
-    )
-    
-    model.load_state_dict(checkpoint['model_state_dict'])
-    model.eval()
-    
-    normalization = checkpoint['normalization']
-    mean = float(normalization['mean'])
-    std = float(normalization['std'])
-    
-    return model, mean, std
+    # FIX P1.1: el base no tiene corte verificable → None
+    return model, mean, std, None
 
 # ============================================================================
 # 2. FUNCIONES DE PREDICCIÓN Y SEÑALES
@@ -345,6 +366,55 @@ def generate_signal_v7(prices, model, mean, std):
 # 3. FUNCIÓN DE BACKTESTING COMPARATIVO
 # ============================================================================
 
+def load_data_with_dates(data_path):
+    """FIX (auditoría 001 v2, P2.3): cargar datos parseando fechas correctamente.
+
+    - CSV: parsear la columna 'Date' como índice temporal (antes quedaba un
+      RangeIndex entero y index[i].date() fallaba con AttributeError).
+    - Parquet: usar el índice tal cual (ya es temporal en nuestros archivos).
+    - Validar fechas ordenadas/únicas y precios finitos ANTES de operar.
+    """
+    if data_path.endswith('.parquet'):
+        df = pd.read_parquet(data_path)
+        if not isinstance(df.index, pd.DatetimeIndex):
+            # Intentar promover el índice a temporal si tiene formato fecha
+            try:
+                df.index = pd.to_datetime(df.index)
+            except (ValueError, TypeError):
+                raise ValueError(f"Índice del parquet {data_path} no es temporal ni convertible")
+    else:
+        df = pd.read_csv(data_path)
+        # FIX P2.3: parsear 'Date' como índice temporal
+        if 'Date' in df.columns:
+            df['Date'] = pd.to_datetime(df['Date'])
+            df = df.set_index('Date')
+        elif isinstance(df.index, pd.RangeIndex):
+            raise ValueError(
+                f"CSV {data_path} no tiene columna 'Date' ni índice temporal; "
+                "no se puede simular con fechas válidas."
+            )
+    
+    # Validaciones comunes (mismas reglas para CSV y Parquet)
+    if not isinstance(df.index, pd.DatetimeIndex):
+        raise ValueError(f"Índice no temporal en {data_path}")
+    if not df.index.is_unique:
+        raise ValueError(f"Fechas duplicadas en {data_path}")
+    if not df.index.is_monotonic_increasing:
+        raise ValueError(f"Fechas desordenadas en {data_path}")
+    
+    required = {'Close'}
+    missing_cols = required - set(df.columns)
+    if missing_cols:
+        raise ValueError(f"Faltan columnas {missing_cols} en {data_path}")
+    
+    # Precios de ejecución finitos (Open opcional pero si existe debe ser usable)
+    close_vals = pd.to_numeric(df['Close'], errors='coerce')
+    if not np.isfinite(close_vals.values).all():
+        raise ValueError(f"Valores de Close no finitos en {data_path}")
+    
+    return df
+
+
 def run_backtest_comparison(ticker, data_path, capital_inicial=100000):
     """Ejecuta backtesting comparando modelo base vs específico"""
     
@@ -352,30 +422,61 @@ def run_backtest_comparison(ticker, data_path, capital_inicial=100000):
     print(f"Backtesting Comparativo: {ticker}")
     print(f"{'='*80}")
     
-    # Cargar datos
-    df = pd.read_parquet(data_path) if data_path.endswith('.parquet') else pd.read_csv(data_path)
+    # Cargar datos (FIX P2.3: fechas parseadas y validadas antes de operar)
+    df = load_data_with_dates(data_path)
     
     if 'Close' not in df.columns:
         print(f"✗ Error: No 'Close' column in {ticker}")
         return None
     
-    test_df = df.tail(1260).copy()
-    prices = test_df['Close'].values
+    # FIX (auditoría 001 v2, P1.1): aplicar el corte temporal del checkpoint.
+    # El modelo específico declara hasta qué índice vio datos en train/val.
+    # La ventana de evaluación debe empezar DESPUÉS de ese corte (+contexto).
+    test_df_full = df.copy()
     
-    print(f"Período: {test_df.index[0]} to {test_df.index[-1]}")
-    print(f"Días: {len(prices)}")
-    
-    # Cargar ambos modelos
+    # Cargar ambos modelos (FIX P1.1: ahora devuelven también el corte)
     try:
-        base_model, base_mean, base_std = load_base_model()
-        specific_model, spec_mean, spec_std = load_specific_model(ticker)
-        
+        base_model, base_mean, base_std, base_cutoff = load_base_model()
+        specific_model, spec_mean, spec_std, spec_cutoff = load_specific_model(ticker)
+
         print(f"✓ Modelo base cargado (SPY)")
         print(f"✓ Modelo específico {ticker} cargado")
-        
+
     except FileNotFoundError as e:
         print(f"✗ Error cargando modelos: {e}")
         return None
+
+    # FIX P1.1: ventana común posterior al último dato visto por CUALQUIER modelo.
+    # El base no tiene corte verificable → regla conservadora: usar el corte del
+    # específico (más estricto que asumir nada del base).
+    context_length = 60
+
+    if spec_cutoff is not None:
+        # last_train_target_idx / first_val_target_idx son índices sobre PRECIOS.
+        # El último dato usado por train/val es el primer objetivo de test - 1... 
+        # en realidad el val usa objetivos hasta (val_samples_end - 1) + ctx.
+        # Conservador: todo precio con índice < first_test_input_start fue visto.
+        # first_val_target_idx = primer objetivo de val; los inputs de test empiezan
+        # después de val_samples_end muestras → índice de precios = val_samples_end + ctx.
+        last_seen_price_idx = int(spec_cutoff['val_samples_end']) + context_length - 1
+    else:
+        raise ValueError("No se pudo determinar el corte temporal (no debería llegar aquí)")
+
+    # La ventana de evaluación empieza después del último dato visto + calentamiento
+    eval_start = max(last_seen_price_idx + 1, context_length)
+
+    if eval_start >= len(test_df_full):
+        print(f"✗ Error: la ventana de evaluación queda vacía "
+              f"(corte en idx {last_seen_price_idx}, datos hasta idx {len(test_df_full)-1})")
+        return None
+
+    test_df = test_df_full.iloc[eval_start:].copy()
+    prices = test_df['Close'].values.astype(float)
+
+    print(f"Período de evaluación: {test_df.index[0]} to {test_df.index[-1]}")
+    print(f"Días evaluables (post-corte del modelo): {len(prices)}")
+    print(f"Corte aplicado: último dato visto por el modelo en idx {last_seen_price_idx} "
+          f"(de {len(test_df_full)} totales)")
     
     results = {}
     
@@ -424,39 +525,61 @@ def run_backtest_comparison(ticker, data_path, capital_inicial=100000):
                 if pending_order is not None:
                     target_allocation, confidence, leverage_mult = pending_order
                     pending_order = None
-                    
+
+                    # FIX (auditoría 001 v2, P2.3): exigir apertura de ejecución válida.
+                    # Si falta la apertura, es un error accionable; no simular al cierre anterior.
+                    if not has_open or not np.isfinite(test_df['Open'].values[i]):
+                        raise ValueError(
+                            f"Falta apertura válida en la rueda {current_date} "
+                            f"(índice {i}) para ejecutar la orden pendiente."
+                        )
+
                     portfolio_value = capital_actual + acciones * execution_price - deuda
                     current_allocation = (acciones * execution_price) / portfolio_value if portfolio_value > 0 else 0
-                    
+
                     rebalance_threshold = 0.05 + (1 - confidence) * 0.05
-                    
+
                     if abs(target_allocation - current_allocation) > rebalance_threshold:
-                        
+
                         if target_allocation > current_allocation and portfolio_value > 0:
                             # COMPRA
+                            # FIX (auditoría 001 v2, P1.2): financiar principal Y costos
+                            # con la caja disponible primero; endeudar solo el faltante permitido.
                             dollars_to_invest = portfolio_value * (target_allocation - current_allocation)
-                            
+
                             if dollars_to_invest > 0:
                                 cost = dollars_to_invest * cost_rate
-                                available_capital = min(dollars_to_invest, capital_actual)
-                                borrowed_amount = max(0.0, dollars_to_invest + cost - available_capital)
-                                
+                                total_needed = dollars_to_invest + cost
+
+                                available_capital = min(total_needed, capital_actual)
+                                borrowed_amount = max(0.0, total_needed - available_capital)
+
+                                # FIX P1.2: en v4 NO se puede endeudar: limitar la compra
+                                # a lo que permite pagar principal+costos con la caja (sin deuda).
+                                if strategy_name != 'v7' and borrowed_amount > 0:
+                                    affordable = capital_actual / (1 + cost_rate)
+                                    dollars_to_invest = min(dollars_to_invest, affordable)
+                                    total_needed = dollars_to_invest * (1 + cost_rate)
+                                    available_capital = min(total_needed, capital_actual)
+                                    borrowed_amount = 0.0
+
                                 if borrowed_amount > 0 and strategy_name == 'v7':
                                     deuda += borrowed_amount
-                                
-                                new_shares = (dollars_to_invest) / execution_price
-                                
-                                total_cost = acciones * precio_entrada_promedio + dollars_to_invest
+
+                                new_shares = dollars_to_invest / execution_price
+
+                                total_cost_basis = acciones * precio_entrada_promedio + dollars_to_invest
                                 acciones += new_shares
                                 if acciones > 0:
-                                    precio_entrada_promedio = total_cost / acciones
-                                
+                                    precio_entrada_promedio = total_cost_basis / acciones
+
+                                # FIX P1.2: descontar de la caja principal+costo efectivamente pagados
                                 capital_actual -= available_capital
                                 total_costs += cost
-                                
-                                trades.append({   # FIX P2: fill registrado
-                                    'signal_date': str(test_df.index[i - 1].date()),
-                                    'execution_date': str(current_date.date()),
+
+                                trades.append({   # fill registrado (señal, ejecución, precio, shares, costos, deuda)
+                                    'signal_date': str(pd.Timestamp(test_df.index[i - 1]).date()),
+                                    'execution_date': str(pd.Timestamp(current_date).date()),
                                     'action': 'BUY',
                                     'price': execution_price,
                                     'shares': new_shares,
@@ -465,28 +588,28 @@ def run_backtest_comparison(ticker, data_path, capital_inicial=100000):
                                     'borrowed': borrowed_amount,
                                     'debt_after': deuda
                                 })
-                        
+
                         elif target_allocation < current_allocation and acciones > 0:
                             # VENTA
                             shares_to_sell = min(acciones, acciones * (current_allocation - target_allocation) / max(current_allocation, 1e-9))
-                            
+
                             if shares_to_sell > 0:
                                 proceeds = shares_to_sell * execution_price
                                 cost = proceeds * cost_rate
-                                
+
                                 acciones -= shares_to_sell
-                                capital_actual += proceeds - cost
+                                capital_actual += proceeds - cost   # FIX P1.2: el costo sale de la caja
                                 total_costs += cost
-                                
+
                                 # Pagar deuda con parte de los proceeds
                                 if strategy_name == 'v7' and deuda > 0:
                                     payment = min((proceeds - cost) * 0.5, deuda)
                                     deuda -= payment
                                     capital_actual -= payment
-                                
+
                                 trades.append({
-                                    'signal_date': str(test_df.index[i - 1].date()),
-                                    'execution_date': str(current_date.date()),
+                                    'signal_date': str(pd.Timestamp(test_df.index[i - 1]).date()),
+                                    'execution_date': str(pd.Timestamp(current_date).date()),
                                     'action': 'SELL',
                                     'price': execution_price,
                                     'shares': shares_to_sell,
@@ -561,10 +684,21 @@ def run_backtest_comparison(ticker, data_path, capital_inicial=100000):
             drawdown = (daily_values_df['portfolio_value'] - cumulative_max) / cumulative_max
             max_drawdown = drawdown.min() * 100
             
-            # Buy & Hold comparison (con mismos costos: compra al inicio, vende al final)
-            precio_inicial_bh = prices[start_idx]
-            precio_final_bh = prices[-1]
-            retorno_bh = ((precio_final_bh - precio_inicial_bh) / precio_inicial_bh) * 100
+            # Buy & Hold comparison — FIX (auditoría 001 v2, P2.2):
+            # alineado con el tramo y los costos del comparador:
+            # - entra en la primera APERTURA elegible del tramo común (mismo punto
+            #   que la primera ejecución posible de la estrategia)
+            # - cobra los mismos 5bps de entrada y salida (compra + venta al final)
+            if has_open and np.isfinite(test_df['Open'].values[start_idx]):
+                bh_entry_price = float(test_df['Open'].values[start_idx])
+            else:
+                bh_entry_price = float(prices[start_idx - 1])  # cierre anterior como fallback explícito
+            
+            bh_exit_price = float(prices[-1])  # marca a mercado al cierre final (misma convención que la estrategia)
+            
+            # Costos simétricos: compra al entrar + venta al salir, mismos 5bps por lado
+            bh_cost_rate_total = 2 * cost_rate
+            retorno_bh = ((bh_exit_price * (1 - cost_rate)) / (bh_entry_price * (1 + cost_rate)) - 1) * 100
             
             key = f"{model_name}_{strategy_name}"
             results[key] = {
@@ -585,6 +719,9 @@ def run_backtest_comparison(ticker, data_path, capital_inicial=100000):
             
             print(f"   ✓ Retorno: {retorno_total:.2f}% | Sharpe: {sharpe_ratio:.2f} | "
                   f"Max DD: {max_drawdown:.2f}% | Trades: {len(trades)} | Costos: ${total_costs:,.0f}")
+            
+            # FIX P1.2/P2.1: adjuntar los fills al resultado para exportarlos
+            results[key]['_fills'] = trades
     
     return results
 
@@ -631,6 +768,7 @@ def main():
     print(f"\nActivos a probar: {len(assets_to_test)}")
     
     all_results = []
+    all_fills = []  # FIX P1.2/P2.1: detalle de fills para reconciliación desde el informe
     failed_assets = []
     
     for asset in assets_to_test:
@@ -640,6 +778,10 @@ def main():
         try:
             results = run_backtest_comparison(ticker, path)
             if results:
+                # Separar fills del resto para exportarlos aparte
+                for key, res in results.items():
+                    fills = res.pop('_fills', [])
+                    all_fills.extend(fills)
                 all_results.extend(results.values())
             else:
                 failed_assets.append(ticker)
@@ -647,9 +789,25 @@ def main():
             print(f"\n❌ Error en {ticker}: {e}")
             failed_assets.append(ticker)
     
-    # FIX P1 #4: si falló todo, salir con error
-    if not all_results:
-        print("\n❌ ERROR: ninguna comparación se ejecutó correctamente.")
+    # FIX (auditoría 001 v2, P2.1): exigir las 4 combinaciones por ticker antes
+    # de actualizar los informes. Ante cualquier faltante: código != 0, identificar
+    # fallos y CONSERVAR los archivos anteriores (no sobrescribir).
+    expected_per_ticker = 4  # base_v4, base_v7, specific_v4, specific_v7
+    incomplete = []
+    for asset in assets_to_test:
+        ticker = asset['ticker']
+        n_results = sum(1 for r in all_results if r['ticker'] == ticker)
+        if n_results < expected_per_ticker:
+            incomplete.append(f"{ticker}: {n_results}/{expected_per_ticker} combinaciones")
+
+    if not all_results or incomplete:
+        print("\n❌ ERROR: corrida incompleta. NO se actualizaron los informes.")
+        if not all_results:
+            print("   Ninguna comparación se ejecutó correctamente.")
+        for inc in incomplete:
+            print(f"   - {inc}")
+        if failed_assets:
+            print(f"   Activos fallidos: {', '.join(failed_assets)}")
         sys.exit(1)
 
 # ============================================================================
@@ -694,7 +852,7 @@ def main():
                     print(f"  {strategy}: base={base_ret:>7.2f}% | specific={spec_ret:>7.2f}% | "
                           f"diff={diff:>+7.2f} pts → gana {winner}")
         
-        # Guardar resultados
+        # Guardar resultados (FIX auditoría 001 v2 P1.2/P2.1: incluir detalle de fills)
         output_dir = Path("results/backtest_specific_models")
         output_dir.mkdir(parents=True, exist_ok=True)
         
@@ -702,6 +860,12 @@ def main():
         
         with open(output_dir / "summary.json", 'w') as f:
             json.dump(all_results, f, indent=2)
+        
+        # FIX P1.2/P2.1: exponer el detalle de fills y movimientos de deuda por corrida
+        # para poder reconciliar caja, posición, deuda, costos e intereses desde el informe.
+        if all_fills:
+            fills_df = pd.DataFrame(all_fills)
+            fills_df.to_csv(output_dir / "fills_detail.csv", index=False)
         
         print(f"\n✓ Resultados guardados en {output_dir}/")
         
