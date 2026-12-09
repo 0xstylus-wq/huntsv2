@@ -1,5 +1,114 @@
 # Auditoría 001 · Hunts v2
 
+## Revisión posterior a las correcciones de b807698
+
+- **Fecha** 9 de diciembre de 2026
+- **Rama** `feature/mamba-ensemble-trading-system`
+- **Código verificado** `b80769823cfe669e3e65ce527d6a0febcbd11105`
+- **Resultado** Dos de los siete hallazgos quedaron cerrados y cinco conservan pendientes. [Diff de correcciones](https://github.com/0xstylus-wq/huntsv2/commit/b80769823cfe669e3e65ce527d6a0febcbd11105)
+
+**Veredicto**. Mantener abierta la auditoría y tratar el 7 de 20 del CSV regenerado como un resultado provisional. Para medir el aporte de los modelos, la comparación requiere una ventana común fuera de muestra, ejecución causal y costos comparables. El seguimiento de abajo es el vigente. El commit `07dd694` retiró el seguimiento anterior del archivo remoto. Queda recuperado al final como referencia histórica. [Cambio en el informe](https://github.com/0xstylus-wq/huntsv2/commit/07dd694)
+
+### P1.1 · Verificar el corte de ambos modelos
+
+El comparador sigue aceptando el checkpoint base con corte desconocido. `load_base_model()` devuelve `None` y la fecha de inicio se deduce únicamente del índice de validación del modelo específico, con un contexto fijo de 60. En una serie sintética de 123 ruedas, el comparador admitió el corte desconocido y ejecutó la operación. Un índice del snapshot de entrenamiento también puede apuntar a otra fecha en un archivo recortado o filtrado. [Carga del modelo base](https://github.com/0xstylus-wq/huntsv2/blob/b807698/backtest_with_specific_models.py#L100-L143) · [Cálculo de la ventana](https://github.com/0xstylus-wq/huntsv2/blob/b807698/backtest_with_specific_models.py#L437-L474)
+
+**Criterio de cierre**. Guardar en cada checkpoint la fecha efectiva del último dato usado para entrenar o seleccionar el modelo. Usar la mayor de las dos fechas para cortar por fecha en el snapshot de evaluación. El historial previo puede servir de contexto. Las señales y los fills evaluados deben ser posteriores al corte común. Probar que un checkpoint sin fecha verificable se rechaza, que el corte más tardío prevalece y que recortar el prefijo del snapshot conserva el mismo corte calendario.
+
+### P1.2 · Reconciliar costos y operaciones por corrida
+
+La compra v4 ya reduce el patrimonio. En una serie de 123 ruedas con apertura y cierre de USD 100, capital inicial de USD 100.000, asignación del 100% y costo de 5 puntos básicos, el débito efectivo de costo fue **USD 49,9750**. El reporte y el fill indican **USD 50** porque el código calcula el costo antes de reducir el monto de compra a lo que permite la caja. El CSV de fills mezcla las cuatro combinaciones por activo sin columnas de ticker, modelo o estrategia. [Cálculo de compra](https://github.com/0xstylus-wq/huntsv2/blob/b807698/backtest_with_specific_models.py#L544-L589) · [Consolidación de operaciones](https://github.com/0xstylus-wq/huntsv2/blob/b807698/backtest_with_specific_models.py#L774-L785) · [CSV publicado](https://github.com/0xstylus-wq/huntsv2/blob/b807698/results/backtest_specific_models/fills_detail.csv)
+
+**Criterio de cierre**. Calcular el costo sobre el importe finalmente ejecutado y usar ese costo en caja, fills y resumen. Identificar cada operación por ticker, modelo y estrategia. Registrar o exponer los movimientos de deuda e intereses necesarios para reconciliar cada curva. Probar que, en mercado plano y sin deuda, la caída del patrimonio coincide con la suma de costos registrados dentro de la tolerancia de redondeo. Probar también una compra v7 con caja suficiente y otra con deuda.
+
+### P1.3 · Eliminar la fuga de escala en el motor anterior
+
+El cambio a órdenes pendientes corrige la ejecución de una orden causada por el cierre de esa misma rueda. En la prueba de 62 ruedas con aperturas a USD 100 y señal fija de 50%, cambiar el último cierre de USD 100 a USD 102 conserva una operación. Sin embargo, `multi_asset_backtest.py` calcula media y dispersión sobre toda la ventana antes del primer día. En esa misma prueba, la media pasó de 100 a 100,0323 y la dispersión de 0 a 0,2519. Con el modelo real eso puede modificar señales anteriores al dato alterado. [Escala del motor](https://github.com/0xstylus-wq/huntsv2/blob/b807698/multi_asset_backtest.py#L295-L308) · [Ejecución en apertura](https://github.com/0xstylus-wq/huntsv2/blob/b807698/multi_asset_backtest.py#L320-L348)
+
+**Criterio de cierre**. Congelar la escala con datos anteriores a la evaluación o actualizarla de forma estrictamente causal. Cambiar un cierre futuro debe conservar los parámetros de escala usados hasta ese momento, las entradas del modelo, las señales anteriores y los fills ya ejecutados. La regresión debe observar las entradas del modelo o usar una predicción sensible a la escala. Mantener también la prueba con señal fija que aísla la ejecución.
+
+### P2.2 · Usar la misma ventana ejecutable y convención de salida en buy & hold
+
+La estrategia genera su primera orden al cierre del índice 60 y puede ejecutarla desde la apertura del 61. El benchmark compra en la apertura del 60. Además, el benchmark descuenta un costo de venta final mientras la estrategia valora la posición al último cierre. En la prueba plana de P1.2, v4 devolvió aproximadamente **−0,0500%** y buy & hold **−0,1000%**. El diferencial de esa prueba surge de comparar una compra marcada a mercado con una compra y venta que pagan dos comisiones. [Primera orden](https://github.com/0xstylus-wq/huntsv2/blob/b807698/backtest_with_specific_models.py#L511-L535) · [Valor final y benchmark](https://github.com/0xstylus-wq/huntsv2/blob/b807698/backtest_with_specific_models.py#L663-L701)
+
+**Criterio de cierre**. Comprar en la primera apertura en la que una estrategia podría ejecutar una orden. Aplicar a ambas curvas la misma convención de salida y los costos correspondientes. Probar dos casos. En uno hay un salto entre las aperturas 60 y 61. En el otro, precios planos y la misma posición en ambas curvas producen el mismo retorno neto.
+
+### P2.3 · Rechazar índices de Parquet que no representan fechas
+
+El CSV con `Date` funciona y una apertura faltante para una orden pendiente produce un error. En Parquet, `pd.to_datetime(df.index)` acepta un índice entero sin fechas y produce marcas como `1970-01-01 00:00:00.000000001`. Reproduje la conversión entregando al cargador un DataFrame de Parquet con índice entero. Las fechas fabricadas pasan las verificaciones de orden y unicidad. [Cargador de fechas](https://github.com/0xstylus-wq/huntsv2/blob/b807698/backtest_with_specific_models.py#L369-L415)
+
+**Criterio de cierre**. Exigir índice temporal o una columna de fecha reconocida y parseada explícitamente. Rechazar índices numéricos que carezcan de un esquema temporal explícito, fechas inválidas y precios de ejecución ausentes o no positivos. Probar el rechazo del índice entero y la equivalencia de fechas y fills entre CSV y Parquet válidos.
+
+### Cierres confirmados y reproducción
+
+- **P2.1 · Corrida incompleta.** Simulé cinco activos solicitados con uno exitoso y cuatro fallidos. El CLI devolvió código `1` y conservó byte por byte el CSV, el JSON y el CSV de fills anteriores.
+- **P2.4 · SQLite de la prueba de agotamiento.** Ejecuté la prueba y una segunda llamada a `research.main()` sin `--db` en el mismo proceso. La segunda llamada conservó la ruta original.
+- **Suite.** `python -m pytest tests -q -rs` en `b807698` dio **201 aprobadas**. Los cinco casos anteriores necesitan regresiones específicas.
+- **Reproducción de rendimientos.** El clon limpio carece de los cinco Parquet y los seis checkpoints requeridos, y el comparador termina con código `1`. Para validar el resultado de los cinco activos, conservar los insumos y sus hashes, los cortes de ambos modelos, las fechas de evaluación y la configuración de costos. Ejecutar las regresiones anteriores antes de regenerar la tabla publicada.
+
+---
+
+## Seguimiento previo a b807698 · referencia histórica
+
+- **Rama** `feature/mamba-ensemble-trading-system`
+- **Punta remota revisada** `b29975db741089d1397ca7801361060863e79d64`
+- **Commit probado** `6e69c61a71e6a508d416fe08fb5a0e8b8d7d1117`. El diff hasta `b29975d` modifica únicamente este informe. El código, las pruebas, los datos y los resultados son idénticos entre ambos commits. [Diff de la actualización remota](https://github.com/0xstylus-wq/huntsv2/compare/6e69c61...b29975d)
+
+**Veredicto**. Siguen abiertos los siete hallazgos de abajo. El informe de `b29975d` declaró el cierre con base en correcciones parciales y en la suite existente. Los arreglos verificados se conservan, pero sus pruebas dejan pendientes los casos que se detallan acá. Para continuar en otra máquina, partir de `b29975d` o de un descendiente, aplicar las regresiones de cada hallazgo y correrlas antes de regenerar los resultados publicados. [Informe remoto previo](https://github.com/0xstylus-wq/huntsv2/blob/b29975d/codex%20audit001.md)
+
+### P1.1 · Aplicar los cortes de los checkpoints al backtest
+
+`run_backtest_comparison()` toma las últimas 1.260 ruedas y aplica 60 ruedas de calentamiento. Los cargadores descartan la información temporal de los checkpoints. Si se evalúa sobre el mismo snapshot de 3.001 ruedas que declaran los metadatos de SPY, la primera rueda habilitada para un fill tiene índice 1.802 y el primer objetivo de test tiene índice 2.700, ambos con base cero. Hay **898 ruedas de entrenamiento o validación habilitadas para operar**. El productor del checkpoint base tampoco guarda fechas de corte. [Ventana y carga](https://github.com/0xstylus-wq/huntsv2/blob/6e69c61/backtest_with_specific_models.py#L355-L375) · [Metadatos de SPY](https://github.com/0xstylus-wq/huntsv2/blob/6e69c61/models/mamba_multi_asset/spy/metadata.json#L22-L36) · [Guardado del modelo base](https://github.com/0xstylus-wq/huntsv2/blob/6e69c61/evaluate_mamba_correct.py#L247-L253)
+
+**Criterio de cierre**. Registrar fechas efectivas de entrenamiento y validación en ambos checkpoints y usar una ventana común posterior al último dato usado para ajustar o seleccionar cualquiera de los dos modelos. Permitir histórico previo para el contexto. Validar fechas ordenadas y únicas. Rechazar con un error accionable los checkpoints sin corte verificable y las ventanas solapadas o vacías. Probar ambos rechazos y comprobar que v4 y v7 comparan los mismos días para cada par de modelos.
+
+### P1.2 · Descontar los costos de compra del patrimonio
+
+El comparador suma el costo al informe y descuenta solo el principal de la caja. En v4, con 62 ruedas planas a USD 100, capital inicial de USD 100.000, asignación del 100%, confianza de 1 y costo de 5 puntos básicos, registró una compra y USD 50 de costo. El patrimonio final siguió en USD 100.000. En v7, la misma rama calcula el préstamo incluyendo la comisión aunque haya caja suficiente para cubrirla. [Contabilidad de la compra](https://github.com/0xstylus-wq/huntsv2/blob/6e69c61/backtest_with_specific_models.py#L435-L466)
+
+**Criterio de cierre**. Financiar primero principal y costos con la caja disponible. Para v4, limitar el importe de compra a lo que permita pagar ambos sin deuda. Para v7, financiar con deuda solo el faltante permitido. En la prueba plana, el patrimonio debe caer exactamente por el costo efectivamente cobrado, con la precisión de redondeo elegida. Verificar v7 con caja suficiente y con endeudamiento legítimo. Reconciliar caja, posición, deuda, costos e intereses con el patrimonio final. Para poder comprobar esa reconciliación desde el informe de una corrida, exponer el detalle de los fills y los movimientos de deuda. Hoy se guardan internamente en `trades` y se exporta solo su conteo. [Fills en memoria](https://github.com/0xstylus-wq/huntsv2/blob/b29975d/backtest_with_specific_models.py#L457-L467) · [Campos del informe](https://github.com/0xstylus-wq/huntsv2/blob/b29975d/backtest_with_specific_models.py#L569-L584)
+
+### P1.3 · Separar señal y ejecución en el motor multi-activo anterior
+
+`multi_asset_backtest.py` usa el cierre actual para activar leverage y ejecutar el rebalanceo a ese mismo cierre. También ajusta la escala con toda la ventana de evaluación. Con 62 ruedas, aperturas a USD 100, señal fija de 50% de asignación, confianza de 1 y volatilidad de 10%, cambiar solo el último cierre de USD 100 a USD 102 elevó el número de operaciones de una a dos. La segunda compra se ejecutó en la rueda cuyo cierre recién activó la condición. `ad10674` ya descuenta la deuda del capital final. [Escala y activación de leverage](https://github.com/0xstylus-wq/huntsv2/blob/6e69c61/multi_asset_backtest.py#L295-L348) · [Precio de compra](https://github.com/0xstylus-wq/huntsv2/blob/6e69c61/multi_asset_backtest.py#L371-L396) · [Retorno neto](https://github.com/0xstylus-wq/huntsv2/blob/6e69c61/multi_asset_backtest.py#L425-L452)
+
+**Criterio de cierre**. Ejecutar en la apertura siguiente las órdenes que dependen del cierre y ajustar la escala con historial disponible antes de evaluar. Cambiar solo `Close[i]` debe conservar el precio y las acciones de todo fill ya ejecutado en la apertura de `i`. El cambio puede afectar el patrimonio marcado al cierre y las órdenes posteriores. Conservar la reconciliación de patrimonio neto que agregó `ad10674`.
+
+### P2.1 · Fallar ante una corrida incompleta y preservar el informe anterior
+
+El CLI ya devuelve `1` si faltan archivos o si todos los activos fallan. Si uno funciona, guarda resultados y devuelve éxito aunque hayan fallado los otros cuatro. Con un ticker exitoso y cuatro fallidos, produjo cuatro filas y pudo reemplazar los dos informes oficiales. [Control de errores y escritura](https://github.com/0xstylus-wq/huntsv2/blob/6e69c61/backtest_with_specific_models.py#L633-L717)
+
+**Criterio de cierre**. Para la lista solicitada, exigir las cuatro combinaciones por ticker antes de actualizar el CSV y el JSON. Ante cualquier faltante, devolver un código distinto de cero, identificar los fallos y conservar ambos archivos anteriores. En una prueba con cinco activos pedidos y un fallo, comprobar el código de salida y que los hashes de ambos informes se mantienen.
+
+### P2.2 · Alinear buy & hold con el tramo y los costos del comparador
+
+El benchmark entra en `Close[60]`, mientras que la estrategia puede ejecutar su primera orden en `Open[61]`. El retorno del benchmark usa una división de precios que omite comisiones pese a que el informe dice «con costos». [Cálculo del benchmark](https://github.com/0xstylus-wq/huntsv2/blob/6e69c61/backtest_with_specific_models.py#L410-L422) · [Retorno publicado](https://github.com/0xstylus-wq/huntsv2/blob/6e69c61/backtest_with_specific_models.py#L564-L583)
+
+**Criterio de cierre**. Usar la primera apertura elegible del tramo común y las mismas reglas de costos y de cierre de ventana para la estrategia y la referencia. Si se liquida al final, cobrar la venta en ambas. Si se marca a mercado, aplicar esa convención a ambas. Probar una serie con diferencia entre el cierre de calentamiento y la apertura de evaluación, más una serie plana con costos de entrada.
+
+### P2.3 · Leer las fechas del CSV antes de simular
+
+`pd.read_csv()` conserva un índice entero y el primer fill llama a `.date()` sobre ese índice. Reproduje `AttributeError: 'int' object has no attribute 'date'` con un CSV válido de 62 filas y columnas `Date,Open,Close`, usando cargadores de modelos y señales de prueba. [Carga CSV](https://github.com/0xstylus-wq/huntsv2/blob/6e69c61/backtest_with_specific_models.py#L355-L363) · [Fecha del fill](https://github.com/0xstylus-wq/huntsv2/blob/6e69c61/backtest_with_specific_models.py#L457-L466)
+
+**Criterio de cierre**. Parsear `Date` como índice temporal, validar fechas y precios de ejecución antes de operar y usar las mismas reglas para CSV y Parquet. Con los mismos datos en ambos formatos, los fills deben coincidir en fecha, precio y cantidad. Si falta una apertura de ejecución, devolver un error claro en vez de simular un fill al cierre anterior.
+
+### P2.4 · Aislar la configuración SQLite de la prueba de agotamiento
+
+`6e69c61` hace que `test_continuous_mode_exits_without_spending` pase la base temporal por `--db`. La prueba restaura `sys.argv`, pero `research.main()` deja la ruta en la configuración global. Reproduje que la prueba pasa y una segunda llamada a `research.main()` sin `--db` intenta abrir la ruta temporal ya eliminada. [Prueba](https://github.com/0xstylus-wq/huntsv2/blob/6e69c61/tests/test_exhaustion.py#L374-L406) · [Selección de ruta](https://github.com/0xstylus-wq/huntsv2/blob/6e69c61/research.py#L1083-L1101)
+
+**Criterio de cierre**. Restaurar la configuración al salir de la prueba o ejecutar el CLI en un subproceso. La prueba debe comprobar que la campaña agotada sigue con cero evaluaciones y que una invocación posterior sin `--db` conserva la ruta previa.
+
+### Correcciones verificadas y reproducción final
+
+- Los objetivos de entrenamiento y validación se separan en el entrenador específico. En un entrenamiento sintético con la misma semilla, modificar solo precios de test conservó la escala y los pesos. Conservar esa propiedad al aplicar los cortes en el comparador.
+- El comparador nuevo ejecuta al día siguiente cuando hay un `Open` válido, registra el conteo de fills y compara el modelo base y el específico por la misma regla. El motor anterior ya calcula el capital final neto de deuda. Estas correcciones pueden verificarse sin volver a entrenar los cinco modelos.
+- `python -m pytest tests -q -rs` dio **200 aprobadas** con red disponible en `6e69c61`. En la corrida sin acceso a la red hubo **198 aprobadas y 2 omitidas** por las descargas de Yahoo Finance. Incorporar las regresiones indicadas arriba y volver a correr la suite.
+- El CSV versionado contiene 20 combinaciones. Solo NVDA con modelo específico y v7 supera el benchmark del archivo, **438,07% frente a 435,68%**. La diferencia de **2,39 puntos porcentuales** describe ese artefacto. Hasta corregir los cortes y los costos, queda pendiente comprobar si la diferencia se mantiene fuera de muestra con un benchmark comparable. [CSV publicado](https://github.com/0xstylus-wq/huntsv2/blob/b29975d/results/backtest_specific_models/comparison_results.csv)
+- `python backtest_with_specific_models.py` salió con código `1` en el clon limpio. Faltaban los cinco `data/daily/*_daily.parquet`, el checkpoint base `results/mamba_cpu_evaluation/mamba_model.pth` y los cinco `models/mamba_multi_asset/<ticker>/model.pth`. Para reproducir rendimientos, usar los insumos exactos con rutas configurables y guardar en un manifiesto los hashes SHA-256, las fechas de corte y evaluación, la versión del código, la semilla y los costos. Si esos insumos siguen faltando, registrar la limitación y verificar el motor con datos sintéticos antes de publicar resultados nuevos.
+
+<details>
+<summary>Auditoría original sobre e2f8ae7 · referencia histórica</summary>
+
 - **Fecha** 9 de diciembre de 2026
 - **Rama auditada** `feature/mamba-ensemble-trading-system`
 - **Commit auditado** `e2f8ae7088439363203f4bcb2d066fab1fb79d5c`
@@ -58,3 +167,5 @@ El comparador nuevo descuenta deuda correctamente. `multi_asset_backtest.py` sig
 - `python backtest_with_specific_models.py` en un clon limpio reproduce la salida exitosa sin resultados nuevos.
 - La prueba sintética tiene 62 ruedas, `Open=100`, `Close=100` excepto el último cierre de 100 o 102, objetivos de 50%, confianza de 1 y volatilidad de 10%. Se ejecutó la función `run_backtest_comparison` original con los cargadores y señales sustituidos para aislar el motor.
 - En la próxima corrida de SPY, exigir que alterar observaciones futuras conserve las decisiones anteriores, que toda posición se pueda reconstruir desde sus fills y que el capital final coincida con el último patrimonio neto. Comparar Mamba base, Mamba específico, una referencia fija y buy & hold sobre un tramo externo común. El snapshot de Alpaca permite realizar ese experimento nuevo con una fuente identificable.
+
+</details>
