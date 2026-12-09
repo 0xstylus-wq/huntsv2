@@ -1,0 +1,68 @@
+{
+  "metadata": {
+    "generated_at": "2026-12-09T18:39:45.398923",
+    "phase": "Phase 3 - Advanced Features",
+    "components_implemented": [
+      "Market Regime Detection (K-means clustering)",
+      "PCR Sentiment Integration",
+      "ML-Based Dynamic Strategy Selection",
+      "Sentiment-Filtered Ensemble",
+      "RL-Based Position Sizing"
+    ]
+  },
+  "market_regimes": {
+    "n_clusters": 3,
+    "distribution": {
+      "0": 138,
+      "1": 142,
+      "2": 2235
+    }
+  },
+  "sentiment_analysis": {
+    "mean_pcr": 0.8680314874070826,
+    "min_pcr": 0.17647058823425607,
+    "max_pcr": 3.9999999999
+  },
+  "regime_strategy_performance": {
+    "0": {
+      "best_strategy": "breakout",
+      "returns_by_strategy": {
+        "trend_following": 0.27181320508855444,
+        "mean_reversion": -0.24474065366348918,
+        "breakout": 0.7184645095158919
+      }
+    },
+    "1": {
+      "best_strategy": "breakout",
+      "returns_by_strategy": {
+        "trend_following": 0.3916536441447287,
+        "mean_reversion": -0.251459709030065,
+        "breakout": 0.9352755501801273
+      }
+    },
+    "2": {
+      "best_strategy": "breakout",
+      "returns_by_strategy": {
+        "trend_following": 39.20896803912805,
+        "mean_reversion": -0.9978894259714414,
+        "breakout": 575664.7875329726
+      }
+    }
+  },
+  "advanced_strategies_evaluation": [
+    {
+      "strategy_name": "Sentiment-Filtered Ensemble",
+      "total_return_pct": -34.61780344023521,
+      "max_drawdown_pct": 35.10782763390561,
+      "sharpe_ratio": -0.9166530626488392,
+      "return_dd_ratio": -0.9860423094592968
+    },
+    {
+      "strategy_name": "RL-Based Position Sizing",
+      "total_return_pct": -58.15452276557211,
+      "max_drawdown_pct": 58.77710072046774,
+      "sharpe_ratio": -0.9201483873639753,
+      "return_dd_ratio": -0.9894078144844795
+    }
+  ]
+}
