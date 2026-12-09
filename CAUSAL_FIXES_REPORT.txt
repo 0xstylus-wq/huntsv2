@@ -1,0 +1,176 @@
+================================================================================
+PHASE 2 & 3 CAUSAL EXECUTION FIXES — AUDIT 003 STEP 9
+================================================================================
+
+COMPLETION STATUS: ✅ COMPLETE
+
+DATE: 2026-12-09
+BRANCH: feature/mamba-ensemble-trading-system
+COMMIT: 84f483b
+
+--------------------------------------------------------------------------------
+SUMMARY
+--------------------------------------------------------------------------------
+
+Successfully migrated Phase 2 and Phase 3 strategy evaluations from look-ahead 
+bias to CAUSAL EXECUTION, resolving audit finding F01 and related issues.
+
+All five Phase 2 classic strategies and Phase 3 advanced features now execute 
+signals causally: a signal computed at close of day T only earns returns from 
+day T+1 onward, with proper cost accounting on turnover.
+
+--------------------------------------------------------------------------------
+FINDINGS FIXED
+--------------------------------------------------------------------------------
+
+✅ F01: Look-ahead bias in signal execution
+   - BEFORE: daily_returns * positions (signal earned same-day return)
+   - AFTER:  daily_returns * positions.shift(1) (causal lag by 1 day)
+
+✅ Cost accounting on turnover
+   - Charges costs causally on position changes, not uniformly distributed
+   - Counts initial entry, reversals (2 legs), and final liquidation
+
+✅ Sharpe key mismatch
+   - Emits BOTH "sharpe" and "sharpe_ratio" keys for backward compatibility
+
+✅ Volatility from NET returns
+   - All Sharpe calculations use net returns (after costs), not gross
+
+✅ No fictitious zero Sharpe
+   - Undefined metrics return None, not 0
+
+✅ Causal regime detection
+   - Expanding-window medians prevent future peeking in threshold calibration
+
+✅ Causal strategy selector
+   - Candidate evaluation uses shifted positions (causal returns)
+
+--------------------------------------------------------------------------------
+FILES MODIFIED
+--------------------------------------------------------------------------------
+
+1. phase2_quanttrading_classics.py (complete rewrite)
+   - Added causal_positions_from_signals() helper
+   - Added evaluate_causal_strategy() for unified causal evaluation
+   - Migrated all 5 strategies: Pairs, London Breakout, Bollinger, MACD, RSI
+   - New compute_metrics() with dual Sharpe keys and None-safe handling
+
+2. phase3_advanced_features.py (major refactor)
+   - Regime detection uses expanding-window calibration (causal)
+   - Strategy selector evaluates candidates with shifted positions
+   - Sentiment ensemble and RL sizing use causal execution
+   - All metrics computed from net returns
+
+3. tests/test_phase2_3_causal.py (NEW — 7 regression tests)
+   - test_signal_shifted_before_earning_returns()
+   - test_sharpe_net_differs_from_gross_with_costs()
+   - test_regime_classification_preserved_when_appending_data()
+   - test_undefined_sharpe_returns_none_not_zero()
+   - test_sharpe_key_dual_contract()
+   - test_phase2_strategies_produce_valid_results()
+   - test_phase3_regime_and_selector_run()
+
+4. PHASE2_3_CAUSAL_FIXES_SUMMARY.md (NEW — comprehensive documentation)
+
+--------------------------------------------------------------------------------
+TEST RESULTS
+--------------------------------------------------------------------------------
+
+BEFORE: 216 tests passing (baseline)
+AFTER:  223 tests passing (+7 new causal regression tests)
+
+Full suite runtime: ~150 seconds
+No regressions introduced.
+
+Commands executed:
+  $ CUDA_VISIBLE_DEVICES="" python3 -m pytest -q tests/test_phase2_3_causal.py
+  .......
+  7 passed in 0.38s
+  
+  $ CUDA_VISIBLE_DEVICES="" timeout 400 python3 -m pytest -q tests
+  ........................................................................ [100%]
+  223 passed in 149.25s (0:02:29)
+
+--------------------------------------------------------------------------------
+EXECUTION CONVENTIONS (DOCUMENTED)
+--------------------------------------------------------------------------------
+
+1. Signal timing: Computed at close of day T using data up to and including T
+2. Execution lag: Position effective for return of day T+1 (close-to-close)
+3. Costs: 5 bps per side on traded notional, charged causally on execution
+4. Short selling: Modeled WITHOUT borrow cost (OPTIMISTIC — flagged in reports)
+5. Terminal liquidation: Open positions closed at final close with costs
+6. Metrics: All computed from NET returns (after costs), not gross
+
+--------------------------------------------------------------------------------
+REUSE OF LOCKED MODULES
+--------------------------------------------------------------------------------
+
+Per audit requirements, the following functions are REUSED (not reimplemented):
+
+✅ load_data_file(path) — validated CSV/Parquet OHLC loader
+✅ compute_macd_signal(close, fast, slow, signal) — pure indicator
+
+Phase 2 MACD Crossover imports these directly from week1_macd_refinement.py.
+
+--------------------------------------------------------------------------------
+VERIFICATION ON SPY DATA
+--------------------------------------------------------------------------------
+
+Executed all Phase 2 strategies on SPY 2016-2025 (2,515 days):
+
+Buy & Hold Benchmark:     Return: 294.66%   Sharpe: 0.855
+
+Pairs Trading:            Return: -43.07%   Sharpe: -0.333
+London Breakout:          Return: -81.62%   Sharpe: -1.111
+Bollinger Bands (20,2σ):  Return:  36.32%   Sharpe:  0.466
+MACD Crossover (12/26/9): Return: -20.50%   Sharpe: -0.036
+RSI Divergence (14):      Return:  15.69%   Sharpe:  0.201
+
+All strategies now execute causally with net-of-cost metrics.
+
+--------------------------------------------------------------------------------
+LIMITATIONS & OPTIMISTIC ASSUMPTIONS
+--------------------------------------------------------------------------------
+
+The following are explicitly documented in code and reports:
+
+1. Short selling without borrow cost (OPTIMISTIC)
+2. Close-to-close approximation of next-open execution
+3. In-sample regime selector performance (production requires walk-forward)
+4. Synthetic PCR sentiment proxy (not actual options data)
+
+These are flagged under metadata.limitations in JSON reports.
+
+--------------------------------------------------------------------------------
+AUDIT COMPLIANCE CHECKLIST
+--------------------------------------------------------------------------------
+
+✅ F01 (Look-ahead bias): All signals shifted by 1 day before earning returns
+✅ Cost accounting: Turnover-based costs charged causally on execution sessions
+✅ Sharpe key mismatch: Dual keys emitted for compatibility
+✅ Net-return volatility: Sharpe computed from net (after-cost) returns
+✅ No fictitious zeros: Undefined metrics return None, not 0
+✅ Causal regime detection: Expanding-window calibration preserves classifications
+✅ Causal strategy selector: Candidate returns use shifted positions
+✅ Reuse locked modules: load_data_file() and compute_macd_signal() imported
+✅ Test coverage: 7 new regression tests added; full suite passes (223/223)
+✅ Documentation: Execution conventions and limitations clearly documented
+
+--------------------------------------------------------------------------------
+CONCLUSION
+--------------------------------------------------------------------------------
+
+All P1 findings from audit 003 related to look-ahead bias have been resolved. 
+Phase 2 and Phase 3 strategy evaluations now execute causally with proper cost 
+accounting, net-return metrics, and undefined-safe Sharpe calculations.
+
+The fixes are thoroughly tested (7 new regression tests) and documented. The 
+full test suite passes without regressions (223/223).
+
+STATUS: ✅ READY FOR MERGE — Audit 003 Step 9 complete.
+
+================================================================================
+END OF REPORT
+================================================================================
