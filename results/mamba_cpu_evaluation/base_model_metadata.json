@@ -1,0 +1,32 @@
+{
+  "ticker": "SPY",
+  "purpose": "base model (comparador backtest_with_specific_models)",
+  "trained_at": "2026-12-09 11:41:23.683329",
+  "config": {
+    "ticker": "SPY",
+    "data_path": "data/daily/spy_daily.parquet",
+    "output_dir": "results/mamba_cpu_evaluation",
+    "hidden_size": 128,
+    "num_layers": 3,
+    "context_length": 60,
+    "epochs": 15,
+    "batch_size": 64,
+    "learning_rate": 0.001,
+    "train_fraction": 0.7,
+    "validation_split": 0.2,
+    "test_split": 0.1
+  },
+  "temporal_split": {
+    "train_samples_end": 2040,
+    "val_samples_end": 2640,
+    "last_train_target_idx": 2099,
+    "first_val_target_idx": 2100,
+    "cutoff_date": "2025-09-26",
+    "disjoint_verified": true
+  },
+  "final_metrics": {
+    "mae": 5.633661314498546,
+    "directional_accuracy": 49.83388704318937
+  },
+  "best_val_loss": 0.0015303118852898479
+}

@@ -139,8 +139,18 @@ def load_base_model():
     mean = float(checkpoint['mean'])
     std = float(checkpoint['std'])
 
-    # FIX P1.1: el base no tiene corte verificable → None
-    return model, mean, std, None
+    # FIX (auditoría 001 v3, P1.1): EXIGIR fecha de corte verificable en el base.
+    # El checkpoint base original no la guardó; ahora se rechaza con error accionable.
+    temporal_split = checkpoint.get('temporal_split')
+    if not temporal_split or not temporal_split.get('disjoint_verified'):
+        raise ValueError(
+            "El checkpoint base (results/mamba_cpu_evaluation/mamba_model.pth) no tiene "
+            "corte temporal verificable. Re-entrenar el modelo base con el pipeline que "
+            "guarda 'temporal_split' en el checkpoint, o regenerarlo desde un snapshot "
+            "con fecha de corte explícita."
+        )
+
+    return model, mean, std, temporal_split
 
 # ============================================================================
 # 2. FUNCIONES DE PREDICCIÓN Y SEÑALES
@@ -376,12 +386,15 @@ def load_data_with_dates(data_path):
     """
     if data_path.endswith('.parquet'):
         df = pd.read_parquet(data_path)
+        # FIX (auditoría 001 v3, P2.3): rechazar índices numéricos explícitamente.
+        # pd.to_datetime() convertiría enteros en nanosegundos desde epoch y
+        # fabricaría fechas falsas (1970-01-01...) que pasan las validaciones.
         if not isinstance(df.index, pd.DatetimeIndex):
-            # Intentar promover el índice a temporal si tiene formato fecha
-            try:
-                df.index = pd.to_datetime(df.index)
-            except (ValueError, TypeError):
-                raise ValueError(f"Índice del parquet {data_path} no es temporal ni convertible")
+            raise ValueError(
+                f"Índice del parquet {data_path} no es temporal "
+                f"(tipo: {type(df.index).__name__}). Se requiere un índice "
+                "DatetimeIndex o una columna 'Date' explícita."
+            )
     else:
         df = pd.read_csv(data_path)
         # FIX P2.3: parsear 'Date' como índice temporal
@@ -407,11 +420,19 @@ def load_data_with_dates(data_path):
     if missing_cols:
         raise ValueError(f"Faltan columnas {missing_cols} en {data_path}")
     
-    # Precios de ejecución finitos (Open opcional pero si existe debe ser usable)
+    # FIX (auditoría 001 v3, P2.3): precios finitos Y POSITIVOS antes de operar.
     close_vals = pd.to_numeric(df['Close'], errors='coerce')
     if not np.isfinite(close_vals.values).all():
         raise ValueError(f"Valores de Close no finitos en {data_path}")
-    
+    if (close_vals <= 0).any():
+        raise ValueError(f"Precios de Close no positivos en {data_path}")
+
+    if 'Open' in df.columns:
+        open_vals = pd.to_numeric(df['Open'], errors='coerce')
+        # Open puede tener NaN solo si la rueda no tiene apertura (se rechaza al ejecutar)
+        if np.isfinite(open_vals.values).any() and (open_vals.dropna() <= 0).any():
+            raise ValueError(f"Precios de Open no positivos en {data_path}")
+
     return df
 
 
@@ -446,21 +467,24 @@ def run_backtest_comparison(ticker, data_path, capital_inicial=100000):
         print(f"✗ Error cargando modelos: {e}")
         return None
 
-    # FIX P1.1: ventana común posterior al último dato visto por CUALQUIER modelo.
-    # El base no tiene corte verificable → regla conservadora: usar el corte del
-    # específico (más estricto que asumir nada del base).
+    # FIX (auditoría 001 v3, P1.1): corte por FECHA CALENDARIO usando la MAYOR
+    # fecha entre base y específico. Los índices de un snapshot recortado pueden
+    # apuntar a otras fechas; el corte efectivo es calendario, no posicional.
     context_length = 60
 
-    if spec_cutoff is not None:
-        # last_train_target_idx / first_val_target_idx son índices sobre PRECIOS.
-        # El último dato usado por train/val es el primer objetivo de test - 1... 
-        # en realidad el val usa objetivos hasta (val_samples_end - 1) + ctx.
-        # Conservador: todo precio con índice < first_test_input_start fue visto.
-        # first_val_target_idx = primer objetivo de val; los inputs de test empiezan
-        # después de val_samples_end muestras → índice de precios = val_samples_end + ctx.
-        last_seen_price_idx = int(spec_cutoff['val_samples_end']) + context_length - 1
-    else:
-        raise ValueError("No se pudo determinar el corte temporal (no debería llegar aquí)")
+    def cutoff_price_index(cutoff):
+        """Último índice de precio visto por train/val según el checkpoint."""
+        if not cutoff or not cutoff.get('disjoint_verified'):
+            raise ValueError(f"Checkpoint sin corte verificable: {cutoff}")
+        # val_samples_end = nº de muestras de validación acumuladas; los inputs
+        # de test empiezan tras esas muestras → índice de precios visto hasta ahí.
+        return int(cutoff['val_samples_end']) + context_length - 1
+
+    spec_idx = cutoff_price_index(spec_cutoff)
+    base_idx = cutoff_price_index(base_cutoff)   # ahora el base TAMBIÉN lo trae
+
+    # FIX v3-P1.1: prevalece el corte MÁS TARDÍO de los dos modelos (común a ambos).
+    last_seen_price_idx = max(spec_idx, base_idx)
 
     # La ventana de evaluación empieza después del último dato visto + calentamiento
     eval_start = max(last_seen_price_idx + 1, context_length)
@@ -543,24 +567,28 @@ def run_backtest_comparison(ticker, data_path, capital_inicial=100000):
 
                         if target_allocation > current_allocation and portfolio_value > 0:
                             # COMPRA
-                            # FIX (auditoría 001 v2, P1.2): financiar principal Y costos
-                            # con la caja disponible primero; endeudar solo el faltante permitido.
+                            # FIX (auditoría 001 v3, P1.2): el costo se calcula sobre el
+                            # importe FINALMENTE ejecutado, no sobre el solicitado.
                             dollars_to_invest = portfolio_value * (target_allocation - current_allocation)
 
                             if dollars_to_invest > 0:
-                                cost = dollars_to_invest * cost_rate
+                                # FIX v3-P1.2: en v4 limitar PRIMERO a lo que la caja permite
+                                # (principal+costos), y recién después calcular el costo real.
+                                if strategy_name != 'v7':
+                                    affordable = capital_actual / (1 + cost_rate)
+                                    dollars_to_invest = min(dollars_to_invest, affordable)
+
+                                cost = dollars_to_invest * cost_rate  # ← sobre el importe final
                                 total_needed = dollars_to_invest + cost
 
                                 available_capital = min(total_needed, capital_actual)
                                 borrowed_amount = max(0.0, total_needed - available_capital)
 
-                                # FIX P1.2: en v4 NO se puede endeudar: limitar la compra
-                                # a lo que permite pagar principal+costos con la caja (sin deuda).
-                                if strategy_name != 'v7' and borrowed_amount > 0:
-                                    affordable = capital_actual / (1 + cost_rate)
-                                    dollars_to_invest = min(dollars_to_invest, affordable)
-                                    total_needed = dollars_to_invest * (1 + cost_rate)
-                                    available_capital = min(total_needed, capital_actual)
+                                if strategy_name != 'v7' and borrowed_amount > 1e-9:
+                                    # No debería ocurrir tras el recorte affordable; tolerar
+                                    # solo redondeo de coma flotante.
+                                    assert borrowed_amount < capital_actual * 1e-9, \
+                                        f"v4 endeudó ${borrowed_amount:.6f} inesperadamente"
                                     borrowed_amount = 0.0
 
                                 if borrowed_amount > 0 and strategy_name == 'v7':
@@ -577,7 +605,10 @@ def run_backtest_comparison(ticker, data_path, capital_inicial=100000):
                                 capital_actual -= available_capital
                                 total_costs += cost
 
-                                trades.append({   # fill registrado (señal, ejecución, precio, shares, costos, deuda)
+                                trades.append({   # fill registrado (FIX v3-P1.2: con ticker/model/strategy)
+                                    'ticker': ticker,
+                                    'model_type': model_name,
+                                    'strategy': strategy_name,
                                     'signal_date': str(pd.Timestamp(test_df.index[i - 1]).date()),
                                     'execution_date': str(pd.Timestamp(current_date).date()),
                                     'action': 'BUY',
@@ -607,7 +638,10 @@ def run_backtest_comparison(ticker, data_path, capital_inicial=100000):
                                     deuda -= payment
                                     capital_actual -= payment
 
-                                trades.append({
+                                trades.append({   # FIX v3-P1.2: con ticker/model/strategy
+                                    'ticker': ticker,
+                                    'model_type': model_name,
+                                    'strategy': strategy_name,
                                     'signal_date': str(pd.Timestamp(test_df.index[i - 1]).date()),
                                     'execution_date': str(pd.Timestamp(current_date).date()),
                                     'action': 'SELL',
@@ -615,6 +649,7 @@ def run_backtest_comparison(ticker, data_path, capital_inicial=100000):
                                     'shares': shares_to_sell,
                                     'value': proceeds,
                                     'cost': cost,
+                                    'borrowed': 0.0,
                                     'debt_after': deuda
                                 })
                 
@@ -684,21 +719,26 @@ def run_backtest_comparison(ticker, data_path, capital_inicial=100000):
             drawdown = (daily_values_df['portfolio_value'] - cumulative_max) / cumulative_max
             max_drawdown = drawdown.min() * 100
             
-            # Buy & Hold comparison — FIX (auditoría 001 v2, P2.2):
-            # alineado con el tramo y los costos del comparador:
-            # - entra en la primera APERTURA elegible del tramo común (mismo punto
-            #   que la primera ejecución posible de la estrategia)
-            # - cobra los mismos 5bps de entrada y salida (compra + venta al final)
-            if has_open and np.isfinite(test_df['Open'].values[start_idx]):
-                bh_entry_price = float(test_df['Open'].values[start_idx])
+            # Buy & Hold comparison — FIX (auditoría 001 v3, P2.2):
+            # alineado EXACTAMENTE con la estrategia:
+            # - entra en la primera APERTURA en que la estrategia podría ejecutar una
+            #   orden: señal al cierre de i=start_idx → fill posible en Open[start_idx+1]
+            # - MISMA convención de salida: marca a mercado al último cierre (sin venta),
+            #   igual que valor_final de la estrategia. Solo se cobra el costo de entrada.
+            first_executable_open = start_idx + 1
+            if has_open and np.isfinite(test_df['Open'].values[first_executable_open]):
+                bh_entry_price = float(test_df['Open'].values[first_executable_open])
             else:
-                bh_entry_price = float(prices[start_idx - 1])  # cierre anterior como fallback explícito
-            
-            bh_exit_price = float(prices[-1])  # marca a mercado al cierre final (misma convención que la estrategia)
-            
-            # Costos simétricos: compra al entrar + venta al salir, mismos 5bps por lado
-            bh_cost_rate_total = 2 * cost_rate
-            retorno_bh = ((bh_exit_price * (1 - cost_rate)) / (bh_entry_price * (1 + cost_rate)) - 1) * 100
+                raise ValueError(
+                    f"Falta apertura ejecutable en la rueda {test_df.index[first_executable_open]} "
+                    "para alinear el benchmark con la estrategia."
+                )
+
+            # FIX v3-P2.2: marca a mercado (misma convención que valor_final de la estrategia)
+            bh_exit_price = float(prices[-1])
+
+            # Solo costo de ENTRADA (la estrategia tampoco liquida al final)
+            retorno_bh = ((bh_exit_price * (1 - cost_rate)) / bh_entry_price - 1) * 100
             
             key = f"{model_name}_{strategy_name}"
             results[key] = {

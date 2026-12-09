@@ -301,9 +301,14 @@ def run_backtest_asset(ticker, data_path, strategy='v4', capital_inicial=100000)
     current_price = float(prices[-1]) if hasattr(prices[-1], '__float__') else prices[-1].item()
     print(f"Precio actual: ${current_price:.2f}")
     
-    # Normalización específica del activo
-    asset_mean = np.mean(prices)
-    asset_std = np.std(prices)
+    # FIX (auditoría 001 v3, P1.3): congelar la escala con datos PREVIOS a la
+    # evaluación. Antes se calculaba media/std sobre TODA la ventana, lo que
+    # permitía que un cierre futuro modificara las señales del pasado (fuga de
+    # escala). Ahora solo se usa el historial anterior al primer día evaluado
+    # (índices < start_idx), que es todo lo que la estrategia "conoce" entonces.
+    scale_end = min(60, len(prices))  # datos de calentamiento disponibles antes de operar
+    asset_mean = float(np.mean(prices[:scale_end]))
+    asset_std = float(np.std(prices[:scale_end]))
     
     print(f"Normalización: mean=${asset_mean:.2f}, std=${asset_std:.2f}")
     
