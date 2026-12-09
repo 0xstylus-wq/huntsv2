@@ -495,8 +495,13 @@ def train_model_for_asset(config: TrainingConfig) -> Dict:
     
     prices = df['Close'].values
     
-    # Eliminar NaN/inf si existen
-    prices = prices[np.isfinite(prices)]
+    # FIX (auditoría 001 v4, P1): filtrar también el índice para mantener
+    # alineación fechas-precios cuando se elimina algún valor inválido.
+    valid_mask = np.isfinite(prices)
+    if not valid_mask.all():
+        df = df[valid_mask].copy()
+        prices = prices[valid_mask]
+        logger.warning(f"⚠ Eliminadas { (~valid_mask).sum() } filas con precios inválidos")
     
     logger.info(f"✓ Datos cargados: {len(prices)} días "
                f"({df.index[0]} to {df.index[-1]})")
@@ -606,7 +611,10 @@ def train_model_for_asset(config: TrainingConfig) -> Dict:
             'val_samples_end': int(val_samples_end),
             'last_train_target_idx': int(last_train_target),
             'first_val_target_idx': int(first_val_target),
-            'disjoint_verified': True
+            'disjoint_verified': True,
+            # FIX (auditoría 001 v4, P1): fecha efectiva del último objetivo de validación.
+            # Se deriva al filtrar filas inválidas para mantener alineación con precios.
+            'cutoff_date': str(pd.Timestamp(df.index[last_val_target]).date())
         },
         'best_val_loss': float(training_results['best_val_loss'])
     }, output_dir / 'model.pth')

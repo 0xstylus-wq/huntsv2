@@ -506,9 +506,11 @@ def run_backtest_comparison(ticker, data_path, capital_inicial=100000):
     eval_start = max(first_post_cutoff_idx, context_length)
 
     if eval_start >= len(test_df_full):
-        print(f"✗ Error: la ventana de evaluación queda vacía "
-              f"(corte en idx {last_seen_price_idx}, datos hasta idx {len(test_df_full)-1})")
-        return None
+        raise ValueError(
+            f"Ventana de evaluación vacía: el corte efectivo es {effective_cutoff_date.date()} "
+            f"(idx {first_post_cutoff_idx}), pero el snapshot solo tiene {len(test_df_full)} ruedas. "
+            f"Se necesitan al menos {context_length + 2} ruedas post-corte para simular."
+        )
 
     test_df = test_df_full.iloc[eval_start:].copy()
     prices = test_df['Close'].values.astype(float)
@@ -528,6 +530,17 @@ def run_backtest_comparison(ticker, data_path, capital_inicial=100000):
     # FIX (auditoría P2): registrar cada fill y costos explícitos.
     
     has_open = 'Open' in test_df.columns
+    
+    # FIX (auditoría 001 v4, P2): validar que la ventana tenga suficientes ruedas
+    # ANTES de entrar al bucle de simulación. Con menos de start_idx+2 ruedas,
+    # el bucle queda vacío o accede a índices fuera de rango.
+    min_required = 60 + 2  # start_idx=60 necesita índices hasta 61 inclusive
+    if len(test_df) < min_required:
+        raise ValueError(
+            f"Ventana insuficiente: se necesitan al menos {min_required} ruedas "
+            f"post-corte para que exista una apertura ejecutable (hay {len(test_df)}). "
+            f"Faltan {min_required - len(test_df)} rueda(s)."
+        )
     
     for model_name, model, mean, std in [
         ('base', base_model, base_mean, base_std),
@@ -745,17 +758,6 @@ def run_backtest_comparison(ticker, data_path, capital_inicial=100000):
             # - FIX Codex [P3]: misma fórmula de comisión que la estrategia:
             #   principal = capital/(1+cost_rate), no capital*(1-cost_rate)
             first_executable_open = start_idx + 1
-
-            # FIX Codex [P2]: validar que exista apertura ejecutable ANTES de acceder.
-            # Con exactamente 61 ruedas post-corte (índices 0-60 locales), el índice 61
-            # está fuera de rango → IndexError. Exigir al menos start_idx+2 ruedas.
-            min_required = start_idx + 2  # necesita índices hasta start_idx+1 inclusive
-            if len(test_df) < min_required:
-                raise ValueError(
-                    f"Ventana insuficiente: se necesitan al menos {min_required} ruedas "
-                    f"post-corte para que exista una apertura ejecutable (hay {len(test_df)}). "
-                    f"Faltan {min_required - len(test_df)} rueda(s)."
-                )
 
             if has_open and np.isfinite(test_df['Open'].values[first_executable_open]):
                 bh_entry_price = float(test_df['Open'].values[first_executable_open])
