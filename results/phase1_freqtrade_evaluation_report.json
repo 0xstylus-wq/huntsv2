@@ -1,0 +1,279 @@
+{
+  "metadata": {
+    "generated_at": "2026-12-09T14:39:08.535080",
+    "phase": "Phase 1 - FreqTrade Evaluation",
+    "total_evaluated": 27,
+    "data_period": "2016-2025 (SPY daily)"
+  },
+  "top_10_strategies": [
+    {
+      "rank": 1,
+      "strategy_name": "freqtrade/AlmgrenChrissStrategy_daily",
+      "total_return_pct": 152.264,
+      "max_drawdown_pct": 18.7547,
+      "n_trades": 50
+    },
+    {
+      "rank": 2,
+      "strategy_name": "freqtrade/BreakEven_daily",
+      "total_return_pct": 152.264,
+      "max_drawdown_pct": 18.7547,
+      "n_trades": 50
+    },
+    {
+      "rank": 3,
+      "strategy_name": "freqtrade/Diamond_daily",
+      "total_return_pct": 152.264,
+      "max_drawdown_pct": 18.7547,
+      "n_trades": 50
+    },
+    {
+      "rank": 4,
+      "strategy_name": "freqtrade/FixedRiskRewardLoss_daily",
+      "total_return_pct": 152.264,
+      "max_drawdown_pct": 18.7547,
+      "n_trades": 50
+    },
+    {
+      "rank": 5,
+      "strategy_name": "freqtrade/SwingHighToSky_daily",
+      "total_return_pct": 152.264,
+      "max_drawdown_pct": 18.7547,
+      "n_trades": 50
+    },
+    {
+      "rank": 6,
+      "strategy_name": "freqtrade/multi_tf_daily",
+      "total_return_pct": 152.264,
+      "max_drawdown_pct": 18.7547,
+      "n_trades": 50
+    },
+    {
+      "rank": 7,
+      "strategy_name": "freqtrade/TWAPStrategy_daily",
+      "total_return_pct": 152.264,
+      "max_drawdown_pct": 18.7547,
+      "n_trades": 50
+    },
+    {
+      "rank": 8,
+      "strategy_name": "freqtrade/Strategy002_daily",
+      "total_return_pct": 152.264,
+      "max_drawdown_pct": 18.7547,
+      "n_trades": 50
+    },
+    {
+      "rank": 9,
+      "strategy_name": "freqtrade/Strategy005_daily",
+      "total_return_pct": 152.264,
+      "max_drawdown_pct": 18.7547,
+      "n_trades": 50
+    },
+    {
+      "rank": 10,
+      "strategy_name": "freqtrade/PowerTower_daily",
+      "total_return_pct": 152.264,
+      "max_drawdown_pct": 18.7547,
+      "n_trades": 50
+    }
+  ],
+  "summary_statistics": {
+    "average_return": 134.23746296296298,
+    "median_return": 131.9967,
+    "best_return": 152.264,
+    "worst_return": 111.0085,
+    "profitable_count": 27,
+    "total_count": 27
+  },
+  "all_results": [
+    {
+      "strategy_name": "freqtrade/AlmgrenChrissStrategy_daily",
+      "total_return_pct": 152.264,
+      "max_drawdown_pct": 18.7547,
+      "n_trades": 50,
+      "exposure_fraction": 0.7658051689860835
+    },
+    {
+      "strategy_name": "freqtrade/Bandtastic_daily",
+      "total_return_pct": 119.152,
+      "max_drawdown_pct": 28.7533,
+      "n_trades": 80,
+      "exposure_fraction": 0.841351888667992
+    },
+    {
+      "strategy_name": "freqtrade/BreakEven_daily",
+      "total_return_pct": 152.264,
+      "max_drawdown_pct": 18.7547,
+      "n_trades": 50,
+      "exposure_fraction": 0.7658051689860835
+    },
+    {
+      "strategy_name": "freqtrade/CustomStoplossWithPSAR_daily",
+      "total_return_pct": 131.9967,
+      "max_drawdown_pct": 19.958,
+      "n_trades": 64,
+      "exposure_fraction": 0.7797216699801193
+    },
+    {
+      "strategy_name": "freqtrade/Diamond_daily",
+      "total_return_pct": 152.264,
+      "max_drawdown_pct": 18.7547,
+      "n_trades": 50,
+      "exposure_fraction": 0.7658051689860835
+    },
+    {
+      "strategy_name": "freqtrade/FixedRiskRewardLoss_daily",
+      "total_return_pct": 152.264,
+      "max_drawdown_pct": 18.7547,
+      "n_trades": 50,
+      "exposure_fraction": 0.7658051689860835
+    },
+    {
+      "strategy_name": "freqtrade/GodStra_daily",
+      "total_return_pct": 116.3271,
+      "max_drawdown_pct": 29.4046,
+      "n_trades": 60,
+      "exposure_fraction": 0.772962226640159
+    },
+    {
+      "strategy_name": "freqtrade/Heracles_daily",
+      "total_return_pct": 131.9967,
+      "max_drawdown_pct": 19.958,
+      "n_trades": 64,
+      "exposure_fraction": 0.7797216699801193
+    },
+    {
+      "strategy_name": "freqtrade/HourBasedStrategy_daily",
+      "total_return_pct": 131.9967,
+      "max_drawdown_pct": 19.958,
+      "n_trades": 64,
+      "exposure_fraction": 0.7797216699801193
+    },
+    {
+      "strategy_name": "freqtrade/InformativeSample_daily",
+      "total_return_pct": 113.5688,
+      "max_drawdown_pct": 29.4685,
+      "n_trades": 66,
+      "exposure_fraction": 0.8516898608349901
+    },
+    {
+      "strategy_name": "freqtrade/MultiMa_daily",
+      "total_return_pct": 111.0085,
+      "max_drawdown_pct": 31.5454,
+      "n_trades": 94,
+      "exposure_fraction": 0.8274353876739563
+    },
+    {
+      "strategy_name": "freqtrade/PatternRecognition_daily",
+      "total_return_pct": 152.264,
+      "max_drawdown_pct": 18.7547,
+      "n_trades": 50,
+      "exposure_fraction": 0.7658051689860835
+    },
+    {
+      "strategy_name": "freqtrade/PowerTower_daily",
+      "total_return_pct": 152.264,
+      "max_drawdown_pct": 18.7547,
+      "n_trades": 50,
+      "exposure_fraction": 0.7658051689860835
+    },
+    {
+      "strategy_name": "freqtrade/Strategy001_daily",
+      "total_return_pct": 119.152,
+      "max_drawdown_pct": 28.7533,
+      "n_trades": 80,
+      "exposure_fraction": 0.841351888667992
+    },
+    {
+      "strategy_name": "freqtrade/Strategy001_custom_exit_daily",
+      "total_return_pct": 119.152,
+      "max_drawdown_pct": 28.7533,
+      "n_trades": 80,
+      "exposure_fraction": 0.841351888667992
+    },
+    {
+      "strategy_name": "freqtrade/Strategy002_daily",
+      "total_return_pct": 152.264,
+      "max_drawdown_pct": 18.7547,
+      "n_trades": 50,
+      "exposure_fraction": 0.7658051689860835
+    },
+    {
+      "strategy_name": "freqtrade/Strategy003_daily",
+      "total_return_pct": 119.152,
+      "max_drawdown_pct": 28.7533,
+      "n_trades": 80,
+      "exposure_fraction": 0.841351888667992
+    },
+    {
+      "strategy_name": "freqtrade/Strategy004_daily",
+      "total_return_pct": 130.8426,
+      "max_drawdown_pct": 27.5111,
+      "n_trades": 96,
+      "exposure_fraction": 0.8254473161033797
+    },
+    {
+      "strategy_name": "freqtrade/Strategy005_daily",
+      "total_return_pct": 152.264,
+      "max_drawdown_pct": 18.7547,
+      "n_trades": 50,
+      "exposure_fraction": 0.7658051689860835
+    },
+    {
+      "strategy_name": "freqtrade/Supertrend_daily",
+      "total_return_pct": 131.9967,
+      "max_drawdown_pct": 19.958,
+      "n_trades": 64,
+      "exposure_fraction": 0.7797216699801193
+    },
+    {
+      "strategy_name": "freqtrade/SwingHighToSky_daily",
+      "total_return_pct": 152.264,
+      "max_drawdown_pct": 18.7547,
+      "n_trades": 50,
+      "exposure_fraction": 0.7658051689860835
+    },
+    {
+      "strategy_name": "freqtrade/TWAPStrategy_daily",
+      "total_return_pct": 152.264,
+      "max_drawdown_pct": 18.7547,
+      "n_trades": 50,
+      "exposure_fraction": 0.7658051689860835
+    },
+    {
+      "strategy_name": "freqtrade/TrendRiderStrategy_daily",
+      "total_return_pct": 111.0085,
+      "max_drawdown_pct": 31.5454,
+      "n_trades": 94,
+      "exposure_fraction": 0.8274353876739563
+    },
+    {
+      "strategy_name": "freqtrade/UniversalMACD_daily",
+      "total_return_pct": 119.152,
+      "max_drawdown_pct": 28.7533,
+      "n_trades": 80,
+      "exposure_fraction": 0.841351888667992
+    },
+    {
+      "strategy_name": "freqtrade/hlhb_daily",
+      "total_return_pct": 111.0085,
+      "max_drawdown_pct": 31.5454,
+      "n_trades": 94,
+      "exposure_fraction": 0.8274353876739563
+    },
+    {
+      "strategy_name": "freqtrade/mabStra_daily",
+      "total_return_pct": 131.9967,
+      "max_drawdown_pct": 19.958,
+      "n_trades": 64,
+      "exposure_fraction": 0.7797216699801193
+    },
+    {
+      "strategy_name": "freqtrade/multi_tf_daily",
+      "total_return_pct": 152.264,
+      "max_drawdown_pct": 18.7547,
+      "n_trades": 50,
+      "exposure_fraction": 0.7658051689860835
+    }
+  ]
+}

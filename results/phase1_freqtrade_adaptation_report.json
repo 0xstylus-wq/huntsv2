@@ -1,0 +1,410 @@
+{
+  "metadata": {
+    "generated_at": "2026-12-09T14:38:26.550590",
+    "phase": "Phase 1 - FreqTrade Adaptation",
+    "total_strategies": 27,
+    "successfully_adapted": 27,
+    "failed_adaptations": 0
+  },
+  "timeframe_distribution": {
+    "15m": 4,
+    "5m": 13,
+    "1h": 4,
+    "12h": 1,
+    "4h": 4,
+    "1d": 1
+  },
+  "adapted_strategies_sample": [
+    {
+      "source_type": "github_adapted",
+      "source_name": "freqtrade/AlmgrenChrissStrategy_daily",
+      "url": "https://github.com/freqtrade/freqtrade-strategies/blob/master/user_data/strategies/AlmgrenChrissStrategy.py",
+      "raw_data": {
+        "class_name": "AlmgrenChrissStrategy",
+        "timeframe": "15m",
+        "stoploss": -0.1,
+        "minimal_roi": {
+          "0": 0.02
+        },
+        "indicators": [
+          "SMA",
+          "RSI"
+        ],
+        "ma_period": null,
+        "spec": {
+          "schema_version": 1,
+          "entry": {
+            "rule": "close_above_ma",
+            "ma": "sma",
+            "period": 200
+          },
+          "exit": {
+            "rule": "close_below_or_equal_ma"
+          },
+          "stop": {
+            "rule": "fixed_from_fill",
+            "fraction": 0.1
+          }
+        },
+        "original_timeframe": "15m",
+        "adapted_to_daily": true,
+        "adaptation_notes": [
+          "No MA period found, using default 200"
+        ]
+      }
+    },
+    {
+      "source_type": "github_adapted",
+      "source_name": "freqtrade/Bandtastic_daily",
+      "url": "https://github.com/freqtrade/freqtrade-strategies/blob/master/user_data/strategies/Bandtastic.py",
+      "raw_data": {
+        "class_name": "Bandtastic",
+        "timeframe": "15m",
+        "stoploss": -0.345,
+        "minimal_roi": {
+          "0": 0.162,
+          "69": 0.097,
+          "229": 0.061,
+          "566": 0.0
+        },
+        "indicators": [
+          "EMA",
+          "RSI",
+          "BBANDS"
+        ],
+        "ma_period": null,
+        "spec": {
+          "schema_version": 1,
+          "entry": {
+            "rule": "close_above_ma",
+            "ma": "ema",
+            "period": 200
+          },
+          "exit": {
+            "rule": "close_below_or_equal_ma"
+          },
+          "stop": {
+            "rule": "fixed_from_fill",
+            "fraction": 0.345
+          }
+        },
+        "original_timeframe": "15m",
+        "adapted_to_daily": true,
+        "adaptation_notes": [
+          "No MA period found, using default 200"
+        ]
+      }
+    },
+    {
+      "source_type": "github_adapted",
+      "source_name": "freqtrade/BreakEven_daily",
+      "url": "https://github.com/freqtrade/freqtrade-strategies/blob/master/user_data/strategies/BreakEven.py",
+      "raw_data": {
+        "class_name": "BreakEven",
+        "timeframe": "5m",
+        "stoploss": -0.05,
+        "minimal_roi": {
+          "0": 0.0
+        },
+        "indicators": [
+          "RSI"
+        ],
+        "ma_period": null,
+        "spec": {
+          "schema_version": 1,
+          "entry": {
+            "rule": "close_above_ma",
+            "ma": "sma",
+            "period": 200
+          },
+          "exit": {
+            "rule": "close_below_or_equal_ma"
+          },
+          "stop": {
+            "rule": "fixed_from_fill",
+            "fraction": 0.05
+          }
+        },
+        "original_timeframe": "5m",
+        "adapted_to_daily": true,
+        "adaptation_notes": [
+          "No MA period found, using default 200"
+        ]
+      }
+    },
+    {
+      "source_type": "github_adapted",
+      "source_name": "freqtrade/CustomStoplossWithPSAR_daily",
+      "url": "https://github.com/freqtrade/freqtrade-strategies/blob/master/user_data/strategies/CustomStoplossWithPSAR.py",
+      "raw_data": {
+        "class_name": "CustomStoplossWithPSAR",
+        "timeframe": "1h",
+        "stoploss": -0.2,
+        "minimal_roi": {},
+        "indicators": [
+          "RSI"
+        ],
+        "ma_period": null,
+        "spec": {
+          "schema_version": 1,
+          "entry": {
+            "rule": "close_above_ma",
+            "ma": "sma",
+            "period": 150
+          },
+          "exit": {
+            "rule": "close_below_or_equal_ma"
+          },
+          "stop": {
+            "rule": "fixed_from_fill",
+            "fraction": 0.2
+          }
+        },
+        "original_timeframe": "1h",
+        "adapted_to_daily": true,
+        "adaptation_notes": [
+          "No MA period found, using default 150"
+        ]
+      }
+    },
+    {
+      "source_type": "github_adapted",
+      "source_name": "freqtrade/Diamond_daily",
+      "url": "https://github.com/freqtrade/freqtrade-strategies/blob/master/user_data/strategies/Diamond.py",
+      "raw_data": {
+        "class_name": "Diamond",
+        "timeframe": "5m",
+        "stoploss": -0.271,
+        "minimal_roi": {
+          "0": 0.242,
+          "13": 0.044,
+          "51": 0.02,
+          "170": 0.0
+        },
+        "indicators": [
+          "SMA",
+          "RSI"
+        ],
+        "ma_period": null,
+        "spec": {
+          "schema_version": 1,
+          "entry": {
+            "rule": "close_above_ma",
+            "ma": "sma",
+            "period": 200
+          },
+          "exit": {
+            "rule": "close_below_or_equal_ma"
+          },
+          "stop": {
+            "rule": "fixed_from_fill",
+            "fraction": 0.271
+          }
+        },
+        "original_timeframe": "5m",
+        "adapted_to_daily": true,
+        "adaptation_notes": [
+          "No MA period found, using default 200"
+        ]
+      }
+    },
+    {
+      "source_type": "github_adapted",
+      "source_name": "freqtrade/FixedRiskRewardLoss_daily",
+      "url": "https://github.com/freqtrade/freqtrade-strategies/blob/master/user_data/strategies/FixedRiskRewardLoss.py",
+      "raw_data": {
+        "class_name": "FixedRiskRewardLoss",
+        "timeframe": "5m",
+        "stoploss": -0.9,
+        "minimal_roi": {},
+        "indicators": [
+          "RSI",
+          "ATR"
+        ],
+        "ma_period": null,
+        "spec": {
+          "schema_version": 1,
+          "entry": {
+            "rule": "close_above_ma",
+            "ma": "sma",
+            "period": 200
+          },
+          "exit": {
+            "rule": "close_below_or_equal_ma"
+          },
+          "stop": {
+            "rule": "fixed_from_fill",
+            "fraction": 0.9
+          }
+        },
+        "original_timeframe": "5m",
+        "adapted_to_daily": true,
+        "adaptation_notes": [
+          "No MA period found, using default 200"
+        ]
+      }
+    },
+    {
+      "source_type": "github_adapted",
+      "source_name": "freqtrade/GodStra_daily",
+      "url": "https://github.com/freqtrade/freqtrade-strategies/blob/master/user_data/strategies/GodStra.py",
+      "raw_data": {
+        "class_name": "GodStra",
+        "timeframe": "12h",
+        "stoploss": -0.34549,
+        "minimal_roi": {
+          "0": 0.3556,
+          "4818": 0.21275,
+          "6395": 0.09024,
+          "22372": 0.0
+        },
+        "indicators": [
+          "RSI"
+        ],
+        "ma_period": null,
+        "spec": {
+          "schema_version": 1,
+          "entry": {
+            "rule": "close_above_ma",
+            "ma": "sma",
+            "period": 180
+          },
+          "exit": {
+            "rule": "close_below_or_equal_ma"
+          },
+          "stop": {
+            "rule": "fixed_from_fill",
+            "fraction": 0.34549
+          }
+        },
+        "original_timeframe": "12h",
+        "adapted_to_daily": true,
+        "adaptation_notes": []
+      }
+    },
+    {
+      "source_type": "github_adapted",
+      "source_name": "freqtrade/Heracles_daily",
+      "url": "https://github.com/freqtrade/freqtrade-strategies/blob/master/user_data/strategies/Heracles.py",
+      "raw_data": {
+        "class_name": "Heracles",
+        "timeframe": "4h",
+        "stoploss": -0.256,
+        "minimal_roi": {
+          "0": 0.598,
+          "644": 0.166,
+          "3269": 0.115,
+          "7289": 0.0
+        },
+        "indicators": [
+          "RSI",
+          "ATR"
+        ],
+        "ma_period": null,
+        "spec": {
+          "schema_version": 1,
+          "entry": {
+            "rule": "close_above_ma",
+            "ma": "sma",
+            "period": 150
+          },
+          "exit": {
+            "rule": "close_below_or_equal_ma"
+          },
+          "stop": {
+            "rule": "fixed_from_fill",
+            "fraction": 0.256
+          }
+        },
+        "original_timeframe": "4h",
+        "adapted_to_daily": true,
+        "adaptation_notes": [
+          "No MA period found, using default 150"
+        ]
+      }
+    },
+    {
+      "source_type": "github_adapted",
+      "source_name": "freqtrade/HourBasedStrategy_daily",
+      "url": "https://github.com/freqtrade/freqtrade-strategies/blob/master/user_data/strategies/HourBasedStrategy.py",
+      "raw_data": {
+        "class_name": "HourBasedStrategy",
+        "timeframe": "1h",
+        "stoploss": -0.292,
+        "minimal_roi": {
+          "0": 0.18,
+          "171": 0.155,
+          "315": 0.075,
+          "1035": 0.0
+        },
+        "indicators": [
+          "RSI"
+        ],
+        "ma_period": null,
+        "spec": {
+          "schema_version": 1,
+          "entry": {
+            "rule": "close_above_ma",
+            "ma": "sma",
+            "period": 150
+          },
+          "exit": {
+            "rule": "close_below_or_equal_ma"
+          },
+          "stop": {
+            "rule": "fixed_from_fill",
+            "fraction": 0.292
+          }
+        },
+        "original_timeframe": "1h",
+        "adapted_to_daily": true,
+        "adaptation_notes": [
+          "No MA period found, using default 150"
+        ]
+      }
+    },
+    {
+      "source_type": "github_adapted",
+      "source_name": "freqtrade/InformativeSample_daily",
+      "url": "https://github.com/freqtrade/freqtrade-strategies/blob/master/user_data/strategies/InformativeSample.py",
+      "raw_data": {
+        "class_name": "InformativeSample",
+        "timeframe": "5m",
+        "stoploss": -0.1,
+        "minimal_roi": {
+          "60": 0.01,
+          "30": 0.03,
+          "20": 0.04,
+          "0": 0.05
+        },
+        "indicators": [
+          "SMA",
+          "EMA",
+          "RSI"
+        ],
+        "ma_period": 20,
+        "spec": {
+          "schema_version": 1,
+          "entry": {
+            "rule": "close_above_ma",
+            "ma": "ema",
+            "period": 240
+          },
+          "exit": {
+            "rule": "close_below_or_equal_ma"
+          },
+          "stop": {
+            "rule": "fixed_from_fill",
+            "fraction": 0.1
+          }
+        },
+        "original_timeframe": "5m",
+        "adapted_to_daily": true,
+        "adaptation_notes": [
+          "MA period scaled: 20 \u2192 240"
+        ]
+      }
+    }
+  ],
+  "failed_adaptations": []
+}

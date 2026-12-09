@@ -1,0 +1,132 @@
+{
+  "metadata": {
+    "generated_at": "2026-12-09T14:37:44.209565",
+    "phase": "Phase 1 - Ensemble Top 10",
+    "n_strategies": 10
+  },
+  "strategies_included": [
+    {
+      "rank": 1,
+      "config_hash": "0177e660dade8422",
+      "total_return_pct": 184.0467,
+      "max_drawdown_pct": 13.8084,
+      "return_dd_ratio": 13.328604327800468
+    },
+    {
+      "rank": 2,
+      "config_hash": "d5b4cea40dfaf273",
+      "total_return_pct": 182.142,
+      "max_drawdown_pct": 15.4184,
+      "return_dd_ratio": 11.813288019509157
+    },
+    {
+      "rank": 3,
+      "config_hash": "6449626b61eeeb5e",
+      "total_return_pct": 180.9151,
+      "max_drawdown_pct": 15.8327,
+      "return_dd_ratio": 11.426673909061625
+    },
+    {
+      "rank": 4,
+      "config_hash": "df3aa39621f2a0b0",
+      "total_return_pct": 180.9151,
+      "max_drawdown_pct": 15.8327,
+      "return_dd_ratio": 11.426673909061625
+    },
+    {
+      "rank": 5,
+      "config_hash": "3a6d8950d7a93d20",
+      "total_return_pct": 158.8074,
+      "max_drawdown_pct": 19.4254,
+      "return_dd_ratio": 8.175244782604219
+    },
+    {
+      "rank": 6,
+      "config_hash": "e3ea283477141850",
+      "total_return_pct": 152.264,
+      "max_drawdown_pct": 18.7547,
+      "return_dd_ratio": 8.118711576298208
+    },
+    {
+      "rank": 7,
+      "config_hash": "34a18817588003f9",
+      "total_return_pct": 152.264,
+      "max_drawdown_pct": 18.7547,
+      "return_dd_ratio": 8.118711576298208
+    },
+    {
+      "rank": 8,
+      "config_hash": "bcd1ad54f8b190af",
+      "total_return_pct": 154.7857,
+      "max_drawdown_pct": 20.2061,
+      "return_dd_ratio": 7.6603451432983105
+    },
+    {
+      "rank": 9,
+      "config_hash": "e0ae454bcbaba78e",
+      "total_return_pct": 140.2632,
+      "max_drawdown_pct": 18.5189,
+      "return_dd_ratio": 7.574056774430448
+    },
+    {
+      "rank": 10,
+      "config_hash": "d9a67f160bbb1028",
+      "total_return_pct": 146.2356,
+      "max_drawdown_pct": 20.6845,
+      "return_dd_ratio": 7.069815562377626
+    }
+  ],
+  "weighting_schemes": {
+    "risk_parity_weights": [
+      0.12626540367096645,
+      0.11308068282378023,
+      0.11012165960639518,
+      0.11012165960639518,
+      0.08975481586223054,
+      0.09296460087605629,
+      0.09296460087605629,
+      0.08628697274833703,
+      0.0941483133474544,
+      0.08429129058232847
+    ],
+    "equal_weight": [
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1
+    ]
+  },
+  "portfolio_metrics": {
+    "equal_weight": {
+      "avg_return": 163.26388000000003,
+      "avg_max_dd": 17.72365,
+      "return_dd_ratio": 9.21163981459801
+    },
+    "risk_parity": {
+      "weighted_return": 165.13278827608548,
+      "portfolio_max_dd": 17.43523200050173,
+      "return_dd_ratio": 9.47121255807399
+    },
+    "buy_and_hold": {
+      "return_pct": 294.6578028170217,
+      "max_dd_pct": 33.7172341405071,
+      "return_dd_ratio": 8.739085821485775
+    }
+  },
+  "improvement_analysis": {
+    "dd_reduction_vs_bh": {
+      "equal_weight_pp": -15.993584140507103,
+      "risk_parity_pp": -16.28200214000537
+    },
+    "return_vs_bh_pp": {
+      "equal_weight": -131.3939228170217,
+      "risk_parity": -129.52501454093624
+    }
+  }
+}
