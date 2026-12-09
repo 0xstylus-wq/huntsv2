@@ -1,0 +1,69 @@
+{
+  "campaign_id": "spy_daily_v1",
+  "name": "Campa\u00f1a spy_daily_v1",
+  "created_at": 1796550229.5386941,
+  "status": "active",
+  "stats": {
+    "total_evaluations": 1000,
+    "completed": 50,
+    "failed": 0,
+    "pending": 950,
+    "unique_configs": 100
+  },
+  "protocol": {
+    "initial_capital": 10000.0,
+    "entry_fraction": 0.95,
+    "cost_bps": 10.0,
+    "slippage_bps": 0.0,
+    "first_test_year": 2016,
+    "end_year": 2025,
+    "train_years": 3
+  },
+  "data_hash": "25ef53db363cc806",
+  "code_version": "e0b5a1833929e27c",
+  "n_configs": 100,
+  "n_windows": 10,
+  "ranking_exploratorio": [
+    {
+      "config_id": "sma_20_stop5",
+      "config_hash": "40149706b8f8d8a7",
+      "n_windows": 10,
+      "median_return_pct": 6.3863,
+      "mean_return_pct": 4.11066,
+      "max_drawdown_pct": 14.3465
+    },
+    {
+      "config_id": "sma_20",
+      "config_hash": "faa24c2dbd1d6ddb",
+      "n_windows": 10,
+      "median_return_pct": 6.3863,
+      "mean_return_pct": 4.588360000000001,
+      "max_drawdown_pct": 14.9218
+    },
+    {
+      "config_id": "sma_20_stop3",
+      "config_hash": "4f7639af4c0f260b",
+      "n_windows": 10,
+      "median_return_pct": 6.0630500000000005,
+      "mean_return_pct": 3.88276,
+      "max_drawdown_pct": 14.3019
+    },
+    {
+      "config_id": "sma_20_stop2",
+      "config_hash": "c7e756f2415875ef",
+      "n_windows": 10,
+      "median_return_pct": 5.95355,
+      "mean_return_pct": 3.8448100000000003,
+      "max_drawdown_pct": 13.4643
+    },
+    {
+      "config_id": "sma_20_stop1",
+      "config_hash": "1a95c8d529fdfc12",
+      "n_windows": 10,
+      "median_return_pct": 3.99125,
+      "mean_return_pct": 3.18605,
+      "max_drawdown_pct": 19.3683
+    }
+  ],
+  "failed_evaluations": []
+}

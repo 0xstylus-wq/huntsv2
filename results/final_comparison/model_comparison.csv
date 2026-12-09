@@ -1,0 +1,4 @@
+Model,mae,directional_accuracy,device,notes,mse,rmse,mape,parameters
+Chronos-2 LoRA,10.99,52.3,GPU,Fine-tuned foundation model with walk-forward validation,,,,
+Mamba-Style (Custom),6.293095247395095,50.742574257425744,CPU,"Custom SSM architecture, 404 predictions",60.23794881705688,7.761311024373194,0.9130403048346425,99073.0
+LSTM Baseline,15.511573084244993,56.188118811881196,CPU,"Simple 2-layer LSTM, 404 predictions",391.34658924115104,19.78248187769045,2.278593977327036,

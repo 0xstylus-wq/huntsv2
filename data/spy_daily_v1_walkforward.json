@@ -1,0 +1,76 @@
+{
+  "campaign_id": "spy_daily_v1",
+  "selection_results": [
+    {
+      "year": 2019,
+      "window_id": "wf_2019",
+      "selected_config_id": "ema_200_stop2",
+      "selected_config_hash": "e713ff8452d73e0c",
+      "test_return_pct": 28.0778,
+      "median_train_return_pct": 7.8584,
+      "excess_return_pct": 20.2194,
+      "max_drawdown_pct": 6.3383
+    },
+    {
+      "year": 2020,
+      "window_id": "wf_2020",
+      "selected_config_id": "sma_100_stop2",
+      "selected_config_hash": "0177e660dade8422",
+      "test_return_pct": 21.5876,
+      "median_train_return_pct": 1.0537,
+      "excess_return_pct": 20.5339,
+      "max_drawdown_pct": 9.0476
+    },
+    {
+      "year": 2021,
+      "window_id": "wf_2021",
+      "selected_config_id": "ema_100_stop3",
+      "selected_config_hash": "b9f16bc65fcc5d54",
+      "test_return_pct": 23.8832,
+      "median_train_return_pct": 10.8329,
+      "excess_return_pct": 13.050299999999998,
+      "max_drawdown_pct": 5.5001
+    },
+    {
+      "year": 2022,
+      "window_id": "wf_2022",
+      "selected_config_id": "sma_200_stop2",
+      "selected_config_hash": "3a6d8950d7a93d20",
+      "test_return_pct": -4.1326,
+      "median_train_return_pct": 6.6571,
+      "excess_return_pct": -10.7897,
+      "max_drawdown_pct": 4.1326
+    },
+    {
+      "year": 2023,
+      "window_id": "wf_2023",
+      "selected_config_id": "ema_20_stop3",
+      "selected_config_hash": "31aef3bc4fc543a4",
+      "test_return_pct": 13.2541,
+      "median_train_return_pct": 1.6892,
+      "excess_return_pct": 11.5649,
+      "max_drawdown_pct": 7.3788
+    },
+    {
+      "year": 2024,
+      "window_id": "wf_2024",
+      "selected_config_id": "ema_100_stop1",
+      "selected_config_hash": "f59c5ccade505e92",
+      "test_return_pct": 19.3589,
+      "median_train_return_pct": 6.8146,
+      "excess_return_pct": 12.544299999999998,
+      "max_drawdown_pct": 8.0381
+    },
+    {
+      "year": 2025,
+      "window_id": "wf_2025",
+      "selected_config_id": "sma_50",
+      "selected_config_hash": "e7ec7cc0c74a84df",
+      "test_return_pct": 17.235,
+      "median_train_return_pct": 0.7247,
+      "excess_return_pct": 16.5103,
+      "max_drawdown_pct": 4.556
+    }
+  ],
+  "n_years_selected": 7
+}
