@@ -1,0 +1,64 @@
+{
+  "experiment": "v7 leverage protections comparison",
+  "date": "2026-12-09",
+  "period": "2022-02-28 to 2026-12-08 (4.8 years, 1200 trading days)",
+  "assets": [
+    "AAPL",
+    "AMZN",
+    "GOOGL",
+    "IWM",
+    "META",
+    "MSFT",
+    "NVDA",
+    "QQQ",
+    "SPY",
+    "TSLA"
+  ],
+  "protections_tested": [
+    "none",
+    "stop8",
+    "stop10",
+    "margin_call",
+    "debt_cap"
+  ],
+  "key_findings": {
+    "winner": "debt_cap (50% of initial capital)",
+    "winner_metrics": {
+      "cagr_pct": 11.26,
+      "sharpe_ratio": 0.64,
+      "max_drawdown_pct": -30.2,
+      "vs_none": {
+        "cagr": "+0.86pp",
+        "sharpe": "+0.11",
+        "maxdd": "+5.8pp better"
+      }
+    },
+    "stops_verdict": "stop8/stop10 do NOT help: whipsaws sell at lows and re-enter higher; stop8 is worst on all metrics",
+    "margin_call_verdict": "never triggered in-sample (drawdowns from peak stayed below 15%)",
+    "optimal_cap": "50% of initial capital is the sweet spot (25% too conservative, 75-100% degrade Sharpe and MaxDD)",
+    "combo_verdict": "debt_cap+stop10 does NOT improve over debt_cap alone (11.04% vs 11.26% CAGR)",
+    "robustness": {
+      "sub_periods_sharpe": {
+        "2022-2023": {
+          "debt_cap": 0.29,
+          "none": 0.25
+        },
+        "2024": {
+          "debt_cap": 0.32,
+          "none": 0.27
+        },
+        "2025-2026": {
+          "debt_cap": 0.38,
+          "none": 0.28
+        }
+      },
+      "per_asset_win_rate": "debt_cap wins 14/30 asset-period cells, none wins 11/30, 5 ties (\u00b10.02 Sharpe threshold)",
+      "honest_caveat": "debt_cap wins in aggregate across all sub-periods but does NOT dominate per-asset; results are period-dependent"
+    }
+  },
+  "recommendation": {
+    "production_strategy": "v7 + debt_cap(50%): max leverage ~1.5x net exposure, debt <= $50k per $100k initial",
+    "rationale": "only protection that improves CAGR, Sharpe AND MaxDD simultaneously; consistent with regulated margin limits (~2:1)",
+    "alternative_conservative": "v4 (no leverage) remains the safest baseline; B&H still wins on average in this bull period"
+  }
+}
