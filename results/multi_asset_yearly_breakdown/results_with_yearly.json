@@ -1,0 +1,17 @@
+[
+  {
+    "ticker": "SPY",
+    "strategy": "v4",
+    "initial_capital": 100000,
+    "final_capital": 135023.31712114945,
+    "total_return_pct": 35.02331712114945,
+    "sharpe_ratio": 0.7639924124815812,
+    "max_drawdown_pct": -11.371049118047742,
+    "num_trades": 0,
+    "buy_hold_return_pct": 76.75256509401963,
+    "outperformance_points": -41.72924797287018,
+    "period": "2022-02-28 00:00:00 to 2026-12-08 00:00:00",
+    "num_days": 1200,
+    "yearly_breakdown": [
+      {
+        "year": 

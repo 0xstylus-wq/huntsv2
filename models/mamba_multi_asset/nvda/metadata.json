@@ -1,0 +1,108 @@
+{
+  "ticker": "NVDA",
+  "trained_at": "2026-12-09T09:44:44.907827",
+  "config": {
+    "ticker": "NVDA",
+    "data_path": "data/daily/nvda_daily.parquet",
+    "output_dir": "models/mamba_multi_asset",
+    "hidden_size": 128,
+    "num_layers": 3,
+    "context_length": 60,
+    "epochs": 50,
+    "batch_size": 64,
+    "learning_rate": 0.001,
+    "early_stopping_patience": 10,
+    "validation_split": 0.2,
+    "test_split": 0.1,
+    "dropout": 0.2,
+    "weight_decay": 1e-05,
+    "gradient_clip_norm": 1.0
+  },
+  "data_info": {
+    "num_samples": 3001,
+    "date_range": "2015-01-02 00:00:00 to 2026-12-08 00:00:00",
+    "price_min": 0.45745351910591125,
+    "price_max": 238.85824584960938,
+    "price_mean": 45.65791447039089
+  },
+  "training_results": {
+    "best_val_loss": Infinity,
+    "total_epochs": 10,
+    "training_history": [
+      {
+        "epoch": 1,
+        "train_loss": 0.01741645634457519,
+        "val_loss": NaN,
+        "learning_rate": 0.001
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.0014000784769352223,
+        "val_loss": NaN,
+        "learning_rate": 0.001
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.0009522306090975935,
+        "val_loss": NaN,
+        "learning_rate": 0.001
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.0008524836653000297,
+        "val_loss": NaN,
+        "learning_rate": 0.001
+      },
+      {
+        "epoch": 5,
+        "train_loss": 0.0008725256535595887,
+        "val_loss": NaN,
+        "learning_rate": 0.001
+      },
+      {
+        "epoch": 6,
+        "train_loss": 0.000973103243489498,
+        "val_loss": NaN,
+        "learning_rate": 0.0005
+      },
+      {
+        "epoch": 7,
+        "train_loss": 0.0007344394178142318,
+        "val_loss": NaN,
+        "learning_rate": 0.0005
+      },
+      {
+        "epoch": 8,
+        "train_loss": 0.0008412155466676513,
+        "val_loss": NaN,
+        "learning_rate": 0.0005
+      },
+      {
+        "epoch": 9,
+        "train_loss": 0.0006781056534335319,
+        "val_loss": NaN,
+        "learning_rate": 0.0005
+      },
+      {
+        "epoch": 10,
+        "train_loss": 0.0006383799100640809,
+        "val_loss": NaN,
+        "learning_rate": 0.0005
+      }
+    ]
+  },
+  "final_metrics": {
+    "mae": 5.169861669822328,
+    "mse": 47.67184158892711,
+    "rmse": 6.904479820299796,
+    "mape": 3.461867547722903,
+    "directional_accuracy": 50.05662514156285,
+    "r2_score": 0.9856052102724522,
+    "num_predictions": 883
+  },
+  "architecture": {
+    "hidden_size": 128,
+    "num_layers": 3,
+    "total_parameters": 99073
+  }
+}
