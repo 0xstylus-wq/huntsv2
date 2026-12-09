@@ -501,11 +501,30 @@ def train_model_for_asset(config: TrainingConfig) -> Dict:
             )
     else:
         df = pd.read_csv(config.data_path)
-        # FIX v5-P1: parsear la columna 'Date' como índice temporal explícitamente.
+        # FIX v5-P1 + v6-P1: parsear la columna 'Date' como TEXTO primero,
+        # luego aplicar formatos explícitamente. Evita que pd.read_csv infiera
+        # enteros (YYYYMMDD) y pd.to_datetime los interprete como nanosegundos.
         if 'Date' in df.columns:
-            df['Date'] = pd.to_datetime(df['Date'], errors='coerce')
-            if df['Date'].isna().any():
-                raise ValueError(f"CSV {config.data_path} tiene fechas inválidas en la columna 'Date'.")
+            # Leer como string para evitar inferencia numérica
+            df['Date'] = df['Date'].astype(str)
+            
+            # Intentar formatos explícitamente en orden de preferencia:
+            # 1. ISO 8601 (2020-01-01 o 2020-01-01T00:00:00)
+            # 2. Compacto YYYYMMDD (20200101) — admitido explícitamente
+            parsed = pd.to_datetime(df['Date'], format='%Y-%m-%d', errors='coerce')
+            
+            if parsed.isna().all():
+                # Intentar formato compacto YYYYMMDD
+                parsed = pd.to_datetime(df['Date'], format='%Y%m%d', errors='coerce')
+                
+                if parsed.isna().any():
+                    raise ValueError(
+                        f"CSV {config.data_path}: la columna 'Date' tiene valores que no coinciden "
+                        "con los formatos admitidos (ISO '%Y-%m-%d' o compacto '%Y%m%d'). "
+                        "Valores problemáticos: " + str(df['Date'][parsed.isna()].head(3).tolist())
+                    )
+            
+            df['Date'] = parsed
             df = df.set_index('Date')
         elif isinstance(df.index, pd.RangeIndex):
             raise ValueError(
