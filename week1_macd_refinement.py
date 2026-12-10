@@ -441,6 +441,11 @@ class CausalBacktester:
         n = len(self.data)
         targets = target_series.values
 
+        # A04-09 FIX: After a stop, require a NEW cross (target change) before re-entry.
+        # We track the last desired direction and whether we're in "post-stop lockout".
+        post_stop_lockout = False
+        last_desired_before_stop = None
+
         for i in range(n):
             self._i = i  # used by _record_fill for dating
             open_price = float(self.data["Open"].iloc[i])
@@ -463,8 +468,23 @@ class CausalBacktester:
                 if i <= warmup:
                     desired = CASH
 
+            # A04-09: If in post-stop lockout, only allow re-entry on a NEW cross.
+            # A "new cross" means the desired direction differs from what it was when
+            # we were stopped out (i.e., the signal actually changed, not just persisted).
+            if post_stop_lockout and desired != CASH:
+                if desired == last_desired_before_stop:
+                    # Same persistent signal — stay flat until a genuine cross.
+                    desired = CASH
+                else:
+                    # New cross occurred — release lockout.
+                    post_stop_lockout = False
+
             # 1) Resolve stop gaps at the open (before applying pending order).
             stopped_at_open = self._check_stop_at_open(i, signal_date)
+            if stopped_at_open:
+                # A04-09: Enter post-stop lockout; remember the direction we were stopped in.
+                post_stop_lockout = True
+                last_desired_before_stop = desired
 
             # 2) Apply pending target unless a gap-stop already closed us and we
             #    should remain flat until a fresh cross. After a stop we require a
@@ -477,6 +497,10 @@ class CausalBacktester:
             stopped_intrabar = False
             if self.shares != 0 and not (executed and side in ("BUY", "SELL") and self.shares == 0):
                 stopped_intrabar = self._check_stop_intradiary(i, signal_date)
+                if stopped_intrabar:
+                    # A04-09: Enter post-stop lockout on intrabar stop too.
+                    post_stop_lockout = True
+                    last_desired_before_stop = desired
 
             # Update trailing extreme at close for next bar.
             self._update_trailing_extreme(i)
@@ -627,9 +651,11 @@ def compute_metrics(equity: pd.Series, initial_capital: float, periods_per_year:
     std = float(np.std(rets))
     sharpe = float(np.mean(rets) / std * math.sqrt(periods_per_year)) if std > 0 else None
 
-    downside = rets[rets < 0]
-    dstd = float(np.std(downside)) if len(downside) > 0 else 0.0
-    sortino = float(np.mean(rets) / dstd * math.sqrt(periods_per_year)) if dstd > 0 else None
+    # A04-14 FIX: Sortino uses downside deviation from a ZERO target over ALL bars,
+    # not the std of only-negative returns. Downside deviation = sqrt(mean(min(r-0,0)^2)).
+    downside_diffs = np.minimum(rets - 0.0, 0.0)
+    downside_dev = float(np.sqrt(np.mean(downside_diffs ** 2))) if len(rets) > 0 else 0.0
+    sortino = float(np.mean(rets) / downside_dev * math.sqrt(periods_per_year)) if downside_dev > 0 else None
 
     roll_max = np.maximum.accumulate(eq)
     dd = (eq - roll_max) / roll_max

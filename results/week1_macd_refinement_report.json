@@ -1,6 +1,6 @@
 {
   "schema_version": "week1_macd_v2",
-  "generated_at": "2026-12-09T22:08:47.653355",
+  "generated_at": "2026-12-09T22:19:17.218243",
   "coverage": "full",
   "missing_assets": [],
   "corrupt_assets": [],
@@ -136,7 +136,7 @@
         "total_return_pct": -28.72621,
         "cagr_pct": -3.337531,
         "sharpe_ratio": -0.12312,
-        "sortino_ratio": -0.16883,
+        "sortino_ratio": -0.175182,
         "max_drawdown_pct": 46.15956,
         "calmar": -0.072304
       },
@@ -169,17 +169,17 @@
         "end": "2025-12-31"
       },
       "metrics": {
-        "total_return_pct": -31.008852,
-        "cagr_pct": -3.652408,
-        "sharpe_ratio": -0.1461,
-        "sortino_ratio": -0.204118,
-        "max_drawdown_pct": 47.623814,
-        "calmar": -0.076693
+        "total_return_pct": -40.234555,
+        "cagr_pct": -5.028857,
+        "sharpe_ratio": -0.273432,
+        "sortino_ratio": -0.382473,
+        "max_drawdown_pct": 46.34104,
+        "calmar": -0.108518
       },
-      "n_fills": 899,
+      "n_fills": 856,
       "n_reversals": 2,
-      "total_costs_paid": 3185.5296,
-      "final_equity": 6899.1148,
+      "total_costs_paid": 2767.4851,
+      "final_equity": 5976.5445,
       "insolvent": false
     },
     {
@@ -205,17 +205,17 @@
         "end": "2025-12-31"
       },
       "metrics": {
-        "total_return_pct": -34.218724,
-        "cagr_pct": -4.111435,
-        "sharpe_ratio": -0.170517,
-        "sortino_ratio": -0.232926,
-        "max_drawdown_pct": 50.308622,
-        "calmar": -0.081724
+        "total_return_pct": -25.214303,
+        "cagr_pct": -2.870369,
+        "sharpe_ratio": -0.100465,
+        "sortino_ratio": -0.145261,
+        "max_drawdown_pct": 43.506655,
+        "calmar": -0.065975
       },
-      "n_fills": 881,
-      "n_reversals": 1,
-      "total_costs_paid": 3127.9642,
-      "final_equity": 6578.1276,
+      "n_fills": 875,
+      "n_reversals": 0,
+      "total_costs_paid": 3128.3292,
+      "final_equity": 7478.5697,
       "insolvent": false
     },
     {
@@ -244,7 +244,7 @@
         "total_return_pct": -28.72621,
         "cagr_pct": -3.337531,
         "sharpe_ratio": -0.12312,
-        "sortino_ratio": -0.16883,
+        "sortino_ratio": -0.175182,
         "max_drawdown_pct": 46.15956,
         "calmar": -0.072304
       },
@@ -277,17 +277,17 @@
         "end": "2025-12-31"
       },
       "metrics": {
-        "total_return_pct": -26.722625,
-        "cagr_pct": -3.068538,
-        "sharpe_ratio": -0.117557,
-        "sortino_ratio": -0.176788,
-        "max_drawdown_pct": 38.248152,
-        "calmar": -0.080227
+        "total_return_pct": -22.83562,
+        "cagr_pct": -2.565039,
+        "sharpe_ratio": -0.130332,
+        "sortino_ratio": -0.185302,
+        "max_drawdown_pct": 36.366996,
+        "calmar": -0.070532
       },
-      "n_fills": 976,
-      "n_reversals": 7,
-      "total_costs_paid": 3549.8729,
-      "final_equity": 7327.7375,
+      "n_fills": 840,
+      "n_reversals": 2,
+      "total_costs_paid": 3153.8361,
+      "final_equity": 7716.438,
       "insolvent": false
     },
     {
@@ -313,17 +313,17 @@
         "end": "2025-12-31"
       },
       "metrics": {
-        "total_return_pct": -41.008884,
-        "cagr_pct": -5.152922,
-        "sharpe_ratio": -0.244139,
-        "sortino_ratio": -0.343873,
-        "max_drawdown_pct": 50.894125,
-        "calmar": -0.101248
+        "total_return_pct": -45.057665,
+        "cagr_pct": -5.826516,
+        "sharpe_ratio": -0.339501,
+        "sortino_ratio": -0.471778,
+        "max_drawdown_pct": 50.944404,
+        "calmar": -0.11437
       },
-      "n_fills": 900,
-      "n_reversals": 2,
-      "total_costs_paid": 2964.9869,
-      "final_equity": 5899.1116,
+      "n_fills": 873,
+      "n_reversals": 0,
+      "total_costs_paid": 2654.5296,
+      "final_equity": 5494.2335,
       "insolvent": false
     },
     {
@@ -349,17 +349,17 @@
         "end": "2025-12-31"
       },
       "metrics": {
-        "total_return_pct": -33.540759,
-        "cagr_pct": -4.01283,
-        "sharpe_ratio": -0.1685,
-        "sortino_ratio": -0.229293,
-        "max_drawdown_pct": 46.634984,
-        "calmar": -0.086048
+        "total_return_pct": -31.569593,
+        "cagr_pct": -3.731192,
+        "sharpe_ratio": -0.159017,
+        "sortino_ratio": -0.225537,
+        "max_drawdown_pct": 45.360618,
+        "calmar": -0.082256
       },
-      "n_fills": 882,
+      "n_fills": 877,
       "n_reversals": 0,
-      "total_costs_paid": 3022.0225,
-      "final_equity": 6645.9241,
+      "total_costs_paid": 3017.7862,
+      "final_equity": 6843.0407,
       "insolvent": false
     },
     {
@@ -388,7 +388,7 @@
         "total_return_pct": -26.111057,
         "cagr_pct": -2.987749,
         "sharpe_ratio": -0.102594,
-        "sortino_ratio": -0.144562,
+        "sortino_ratio": -0.148336,
         "max_drawdown_pct": 43.486453,
         "calmar": -0.068705
       },
@@ -421,17 +421,17 @@
         "end": "2025-12-31"
       },
       "metrics": {
-        "total_return_pct": -32.046591,
-        "cagr_pct": -3.798669,
-        "sharpe_ratio": -0.156332,
-        "sortino_ratio": -0.222323,
-        "max_drawdown_pct": 43.818106,
-        "calmar": -0.086692
+        "total_return_pct": -55.90956,
+        "cagr_pct": -7.880927,
+        "sharpe_ratio": -0.527331,
+        "sortino_ratio": -0.723179,
+        "max_drawdown_pct": 60.98498,
+        "calmar": -0.129227
       },
-      "n_fills": 682,
+      "n_fills": 630,
       "n_reversals": 2,
-      "total_costs_paid": 2163.4867,
-      "final_equity": 6795.3409,
+      "total_costs_paid": 1652.5241,
+      "final_equity": 4409.044,
       "insolvent": false
     },
     {
@@ -457,17 +457,17 @@
         "end": "2025-12-31"
       },
       "metrics": {
-        "total_return_pct": -25.691296,
-        "cagr_pct": -2.932646,
-        "sharpe_ratio": -0.099343,
-        "sortino_ratio": -0.140874,
-        "max_drawdown_pct": 41.496468,
-        "calmar": -0.070672
+        "total_return_pct": -25.243223,
+        "cagr_pct": -2.874134,
+        "sharpe_ratio": -0.095746,
+        "sortino_ratio": -0.138856,
+        "max_drawdown_pct": 41.143698,
+        "calmar": -0.069856
       },
-      "n_fills": 659,
+      "n_fills": 657,
       "n_reversals": 0,
-      "total_costs_paid": 2092.4481,
-      "final_equity": 7430.8704,
+      "total_costs_paid": 2088.3012,
+      "final_equity": 7475.6777,
       "insolvent": false
     },
     {
@@ -493,17 +493,17 @@
         "end": "2025-12-31"
       },
       "metrics": {
-        "total_return_pct": -30.85056,
-        "cagr_pct": -3.630273,
-        "sharpe_ratio": -0.146751,
-        "sortino_ratio": -0.211001,
-        "max_drawdown_pct": 47.111435,
-        "calmar": -0.077057
+        "total_return_pct": -24.808446,
+        "cagr_pct": -2.81766,
+        "sharpe_ratio": -0.097554,
+        "sortino_ratio": -0.142951,
+        "max_drawdown_pct": 42.490159,
+        "calmar": -0.066313
       },
-      "n_fills": 661,
+      "n_fills": 655,
       "n_reversals": 0,
-      "total_costs_paid": 2116.8067,
-      "final_equity": 6914.944,
+      "total_costs_paid": 2112.6206,
+      "final_equity": 7519.1554,
       "insolvent": false
     },
     {
@@ -529,17 +529,17 @@
         "end": "2025-12-31"
       },
       "metrics": {
-        "total_return_pct": -30.251962,
-        "cagr_pct": -3.546974,
-        "sharpe_ratio": -0.15076,
-        "sortino_ratio": -0.232544,
-        "max_drawdown_pct": 37.970938,
-        "calmar": -0.093413
+        "total_return_pct": -37.065212,
+        "cagr_pct": -4.535681,
+        "sharpe_ratio": -0.33175,
+        "sortino_ratio": -0.467694,
+        "max_drawdown_pct": 47.764904,
+        "calmar": -0.094958
       },
-      "n_fills": 838,
-      "n_reversals": 8,
-      "total_costs_paid": 2748.2716,
-      "final_equity": 6974.8038,
+      "n_fills": 611,
+      "n_reversals": 1,
+      "total_costs_paid": 1932.5219,
+      "final_equity": 6293.4788,
       "insolvent": false
     },
     {
@@ -565,17 +565,17 @@
         "end": "2025-12-31"
       },
       "metrics": {
-        "total_return_pct": -30.002013,
-        "cagr_pct": -3.512383,
-        "sharpe_ratio": -0.144513,
-        "sortino_ratio": -0.21424,
-        "max_drawdown_pct": 37.873848,
-        "calmar": -0.092739
+        "total_return_pct": -43.965982,
+        "cagr_pct": -5.640606,
+        "sharpe_ratio": -0.346599,
+        "sortino_ratio": -0.491203,
+        "max_drawdown_pct": 50.267456,
+        "calmar": -0.112212
       },
-      "n_fills": 695,
-      "n_reversals": 1,
-      "total_costs_paid": 2155.6635,
-      "final_equity": 6999.7987,
+      "n_fills": 648,
+      "n_reversals": 0,
+      "total_costs_paid": 1805.6485,
+      "final_equity": 5603.4018,
       "insolvent": false
     },
     {
@@ -601,17 +601,17 @@
         "end": "2025-12-31"
       },
       "metrics": {
-        "total_return_pct": -35.345329,
-        "cagr_pct": -4.277334,
-        "sharpe_ratio": -0.186295,
-        "sortino_ratio": -0.260619,
-        "max_drawdown_pct": 46.690404,
-        "calmar": -0.091611
+        "total_return_pct": -26.755664,
+        "cagr_pct": -3.07292,
+        "sharpe_ratio": -0.121703,
+        "sortino_ratio": -0.177674,
+        "max_drawdown_pct": 42.032339,
+        "calmar": -0.073108
       },
-      "n_fills": 667,
+      "n_fills": 655,
       "n_reversals": 0,
-      "total_costs_paid": 2052.5548,
-      "final_equity": 6465.4671,
+      "total_costs_paid": 2075.9547,
+      "final_equity": 7324.4336,
       "insolvent": false
     },
     {
@@ -640,7 +640,7 @@
         "total_return_pct": -16.41935,
         "cagr_pct": -1.781797,
         "sharpe_ratio": -0.029477,
-        "sortino_ratio": -0.041445,
+        "sortino_ratio": -0.042676,
         "max_drawdown_pct": 41.764724,
         "calmar": -0.042663
       },
@@ -673,17 +673,17 @@
         "end": "2025-12-31"
       },
       "metrics": {
-        "total_return_pct": -23.076486,
-        "cagr_pct": -2.595568,
-        "sharpe_ratio": -0.084092,
-        "sortino_ratio": -0.122298,
-        "max_drawdown_pct": 41.841438,
-        "calmar": -0.062033
+        "total_return_pct": -21.321519,
+        "cagr_pct": -2.375069,
+        "sharpe_ratio": -0.082924,
+        "sortino_ratio": -0.122979,
+        "max_drawdown_pct": 46.426515,
+        "calmar": -0.051158
       },
-      "n_fills": 575,
-      "n_reversals": 1,
-      "total_costs_paid": 1824.7185,
-      "final_equity": 7692.3514,
+      "n_fills": 528,
+      "n_reversals": 0,
+      "total_costs_paid": 1699.9847,
+      "final_equity": 7867.8481,
       "insolvent": false
     },
     {
@@ -709,17 +709,17 @@
         "end": "2025-12-31"
       },
       "metrics": {
-        "total_return_pct": -15.889379,
-        "cagr_pct": -1.719547,
-        "sharpe_ratio": -0.027083,
-        "sortino_ratio": -0.038664,
-        "max_drawdown_pct": 39.56088,
-        "calmar": -0.043466
+        "total_return_pct": -18.992881,
+        "cagr_pct": -2.089225,
+        "sharpe_ratio": -0.051002,
+        "sortino_ratio": -0.074206,
+        "max_drawdown_pct": 41.790955,
+        "calmar": -0.049992
       },
-      "n_fills": 555,
+      "n_fills": 553,
       "n_reversals": 0,
-      "total_costs_paid": 1725.3751,
-      "final_equity": 8411.0621,
+      "total_costs_paid": 1678.9327,
+      "final_equity": 8100.7119,
       "insolvent": false
     },
     {
@@ -748,7 +748,7 @@
         "total_return_pct": -16.768165,
         "cagr_pct": -1.822963,
         "sharpe_ratio": -0.032095,
-        "sortino_ratio": -0.045123,
+        "sortino_ratio": -0.046461,
         "max_drawdown_pct": 42.007762,
         "calmar": -0.043396
       },
@@ -781,17 +781,17 @@
         "end": "2025-12-31"
       },
       "metrics": {
-        "total_return_pct": -27.360508,
-        "cagr_pct": -3.153452,
-        "sharpe_ratio": -0.125084,
-        "sortino_ratio": -0.191523,
-        "max_drawdown_pct": 38.879582,
-        "calmar": -0.081108
+        "total_return_pct": -6.350145,
+        "cagr_pct": -0.655481,
+        "sharpe_ratio": 0.00118,
+        "sortino_ratio": 0.00174,
+        "max_drawdown_pct": 28.870368,
+        "calmar": -0.022704
       },
-      "n_fills": 769,
-      "n_reversals": 9,
-      "total_costs_paid": 2460.1226,
-      "final_equity": 7263.9492,
+      "n_fills": 495,
+      "n_reversals": 0,
+      "total_costs_paid": 1861.5972,
+      "final_equity": 9364.9855,
       "insolvent": false
     },
     {
@@ -817,17 +817,17 @@
         "end": "2025-12-31"
       },
       "metrics": {
-        "total_return_pct": -25.997045,
-        "cagr_pct": -2.972755,
-        "sharpe_ratio": -0.110084,
-        "sortino_ratio": -0.160596,
-        "max_drawdown_pct": 38.054242,
-        "calmar": -0.078119
+        "total_return_pct": -35.420021,
+        "cagr_pct": -4.288424,
+        "sharpe_ratio": -0.257377,
+        "sortino_ratio": -0.371117,
+        "max_drawdown_pct": 40.31249,
+        "calmar": -0.10638
       },
-      "n_fills": 610,
-      "n_reversals": 1,
-      "total_costs_paid": 1835.074,
-      "final_equity": 7400.2955,
+      "n_fills": 539,
+      "n_reversals": 0,
+      "total_costs_paid": 1517.5312,
+      "final_equity": 6457.9979,
       "insolvent": false
     },
     {
@@ -853,17 +853,17 @@
         "end": "2025-12-31"
       },
       "metrics": {
-        "total_return_pct": -25.454409,
-        "cagr_pct": -2.901673,
-        "sharpe_ratio": -0.102714,
-        "sortino_ratio": -0.143742,
-        "max_drawdown_pct": 41.967234,
-        "calmar": -0.069141
+        "total_return_pct": -24.497772,
+        "cagr_pct": -2.777485,
+        "sharpe_ratio": -0.106737,
+        "sortino_ratio": -0.154762,
+        "max_drawdown_pct": 44.108519,
+        "calmar": -0.062969
       },
-      "n_fills": 567,
+      "n_fills": 551,
       "n_reversals": 0,
-      "total_costs_paid": 1647.3117,
-      "final_equity": 7454.5591,
+      "total_costs_paid": 1612.1304,
+      "final_equity": 7550.2228,
       "insolvent": false
     },
     {
@@ -892,7 +892,7 @@
         "total_return_pct": -49.301515,
         "cagr_pct": -5.546169,
         "sharpe_ratio": -0.172878,
-        "sortino_ratio": -0.243894,
+        "sortino_ratio": -0.242809,
         "max_drawdown_pct": 59.112296,
         "calmar": -0.093824
       },
@@ -925,17 +925,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -50.591545,
-        "cagr_pct": -5.750445,
-        "sharpe_ratio": -0.190282,
-        "sortino_ratio": -0.278724,
-        "max_drawdown_pct": 59.440497,
-        "calmar": -0.096743
+        "total_return_pct": -58.110149,
+        "cagr_pct": -7.048342,
+        "sharpe_ratio": -0.305229,
+        "sortino_ratio": -0.429483,
+        "max_drawdown_pct": 66.029076,
+        "calmar": -0.106746
       },
-      "n_fills": 1086,
-      "n_reversals": 3,
-      "total_costs_paid": 2891.3438,
-      "final_equity": 4940.8455,
+      "n_fills": 1007,
+      "n_reversals": 2,
+      "total_costs_paid": 2523.8446,
+      "final_equity": 4188.9851,
       "insolvent": false
     },
     {
@@ -961,17 +961,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -48.496307,
-        "cagr_pct": -5.421064,
-        "sharpe_ratio": -0.168576,
-        "sortino_ratio": -0.239835,
-        "max_drawdown_pct": 58.462905,
-        "calmar": -0.092727
+        "total_return_pct": -51.06569,
+        "cagr_pct": -5.826756,
+        "sharpe_ratio": -0.191644,
+        "sortino_ratio": -0.269657,
+        "max_drawdown_pct": 60.535081,
+        "calmar": -0.096254
       },
-      "n_fills": 1061,
+      "n_fills": 1045,
       "n_reversals": 0,
-      "total_costs_paid": 2801.0483,
-      "final_equity": 5150.3693,
+      "total_costs_paid": 2741.8928,
+      "final_equity": 4893.431,
       "insolvent": false
     },
     {
@@ -1000,7 +1000,7 @@
         "total_return_pct": -49.301515,
         "cagr_pct": -5.546169,
         "sharpe_ratio": -0.172878,
-        "sortino_ratio": -0.243894,
+        "sortino_ratio": -0.242809,
         "max_drawdown_pct": 59.112296,
         "calmar": -0.093824
       },
@@ -1033,17 +1033,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -45.435936,
-        "cagr_pct": -4.961371,
-        "sharpe_ratio": -0.164059,
-        "sortino_ratio": -0.257589,
-        "max_drawdown_pct": 54.689132,
-        "calmar": -0.09072
+        "total_return_pct": -41.923163,
+        "cagr_pct": -4.461977,
+        "sharpe_ratio": -0.200535,
+        "sortino_ratio": -0.28628,
+        "max_drawdown_pct": 55.175076,
+        "calmar": -0.080869
       },
-      "n_fills": 1262,
-      "n_reversals": 10,
-      "total_costs_paid": 3522.5132,
-      "final_equity": 5456.4064,
+      "n_fills": 971,
+      "n_reversals": 2,
+      "total_costs_paid": 2653.0452,
+      "final_equity": 5807.6837,
       "insolvent": false
     },
     {
@@ -1069,17 +1069,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -48.902398,
-        "cagr_pct": -5.483932,
-        "sharpe_ratio": -0.178808,
-        "sortino_ratio": -0.261851,
-        "max_drawdown_pct": 55.790566,
-        "calmar": -0.098295
+        "total_return_pct": -61.35221,
+        "cagr_pct": -7.675179,
+        "sharpe_ratio": -0.3349,
+        "sortino_ratio": -0.466834,
+        "max_drawdown_pct": 68.169534,
+        "calmar": -0.11259
       },
-      "n_fills": 1099,
-      "n_reversals": 2,
-      "total_costs_paid": 2879.0237,
-      "final_equity": 5109.7602,
+      "n_fills": 1025,
+      "n_reversals": 0,
+      "total_costs_paid": 2326.6399,
+      "final_equity": 3864.779,
       "insolvent": false
     },
     {
@@ -1105,17 +1105,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -57.315174,
-        "cagr_pct": -6.901437,
-        "sharpe_ratio": -0.246891,
-        "sortino_ratio": -0.345117,
-        "max_drawdown_pct": 64.611916,
-        "calmar": -0.106814
+        "total_return_pct": -50.810731,
+        "cagr_pct": -5.785638,
+        "sharpe_ratio": -0.194834,
+        "sortino_ratio": -0.273294,
+        "max_drawdown_pct": 60.252053,
+        "calmar": -0.096024
       },
-      "n_fills": 1062,
+      "n_fills": 1048,
       "n_reversals": 0,
-      "total_costs_paid": 2525.1862,
-      "final_equity": 4268.4826,
+      "total_costs_paid": 2646.8703,
+      "final_equity": 4918.9269,
       "insolvent": false
     },
     {
@@ -1144,7 +1144,7 @@
         "total_return_pct": -57.257109,
         "cagr_pct": -6.890806,
         "sharpe_ratio": -0.24535,
-        "sortino_ratio": -0.349874,
+        "sortino_ratio": -0.344517,
         "max_drawdown_pct": 65.452597,
         "calmar": -0.105279
       },
@@ -1177,17 +1177,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -56.990914,
-        "cagr_pct": -6.842236,
-        "sharpe_ratio": -0.249974,
-        "sortino_ratio": -0.368118,
-        "max_drawdown_pct": 65.228093,
-        "calmar": -0.104897
+        "total_return_pct": -66.657582,
+        "cagr_pct": -8.813246,
+        "sharpe_ratio": -0.43738,
+        "sortino_ratio": -0.608335,
+        "max_drawdown_pct": 75.120647,
+        "calmar": -0.117321
       },
-      "n_fills": 818,
-      "n_reversals": 5,
-      "total_costs_paid": 1931.62,
-      "final_equity": 4300.9086,
+      "n_fills": 682,
+      "n_reversals": 1,
+      "total_costs_paid": 1443.0037,
+      "final_equity": 3334.2418,
       "insolvent": false
     },
     {
@@ -1213,17 +1213,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -60.422113,
-        "cagr_pct": -7.490567,
-        "sharpe_ratio": -0.27838,
-        "sortino_ratio": -0.400231,
-        "max_drawdown_pct": 67.857734,
-        "calmar": -0.110386
+        "total_return_pct": -66.317969,
+        "cagr_pct": -8.735589,
+        "sharpe_ratio": -0.359776,
+        "sortino_ratio": -0.503632,
+        "max_drawdown_pct": 72.645917,
+        "calmar": -0.120249
       },
-      "n_fills": 762,
-      "n_reversals": 1,
-      "total_costs_paid": 1658.5951,
-      "final_equity": 3957.7887,
+      "n_fills": 743,
+      "n_reversals": 0,
+      "total_costs_paid": 1568.3889,
+      "final_equity": 3368.2031,
       "insolvent": false
     },
     {
@@ -1249,17 +1249,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -60.717338,
-        "cagr_pct": -7.548731,
-        "sharpe_ratio": -0.275306,
-        "sortino_ratio": -0.388043,
-        "max_drawdown_pct": 68.249364,
-        "calmar": -0.110605
+        "total_return_pct": -55.131562,
+        "cagr_pct": -6.510456,
+        "sharpe_ratio": -0.23173,
+        "sortino_ratio": -0.328283,
+        "max_drawdown_pct": 63.734601,
+        "calmar": -0.102149
       },
-      "n_fills": 751,
-      "n_reversals": 1,
-      "total_costs_paid": 1623.4063,
-      "final_equity": 3928.2662,
+      "n_fills": 745,
+      "n_reversals": 0,
+      "total_costs_paid": 1629.8452,
+      "final_equity": 4486.8438,
       "insolvent": false
     },
     {
@@ -1285,17 +1285,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -48.103904,
-        "cagr_pct": -5.360745,
-        "sharpe_ratio": -0.184605,
-        "sortino_ratio": -0.293643,
-        "max_drawdown_pct": 55.602474,
-        "calmar": -0.096412
+        "total_return_pct": -31.123562,
+        "cagr_pct": -3.083452,
+        "sharpe_ratio": -0.149696,
+        "sortino_ratio": -0.214793,
+        "max_drawdown_pct": 44.30862,
+        "calmar": -0.06959
       },
-      "n_fills": 1097,
-      "n_reversals": 9,
-      "total_costs_paid": 2993.4596,
-      "final_equity": 5189.6096,
+      "n_fills": 638,
+      "n_reversals": 1,
+      "total_costs_paid": 1853.3395,
+      "final_equity": 6887.6438,
       "insolvent": false
     },
     {
@@ -1321,17 +1321,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -50.606807,
-        "cagr_pct": -5.752891,
-        "sharpe_ratio": -0.19601,
-        "sortino_ratio": -0.291452,
-        "max_drawdown_pct": 57.703835,
-        "calmar": -0.099697
+        "total_return_pct": -60.22103,
+        "cagr_pct": -7.451178,
+        "sharpe_ratio": -0.370329,
+        "sortino_ratio": -0.517819,
+        "max_drawdown_pct": 66.787892,
+        "calmar": -0.111565
       },
-      "n_fills": 847,
-      "n_reversals": 2,
-      "total_costs_paid": 2075.3721,
-      "final_equity": 4939.3193,
+      "n_fills": 710,
+      "n_reversals": 0,
+      "total_costs_paid": 1609.5273,
+      "final_equity": 3977.897,
       "insolvent": false
     },
     {
@@ -1357,17 +1357,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -62.154724,
-        "cagr_pct": -7.837769,
-        "sharpe_ratio": -0.30044,
-        "sortino_ratio": -0.427789,
-        "max_drawdown_pct": 68.985308,
-        "calmar": -0.113615
+        "total_return_pct": -53.056463,
+        "cagr_pct": -6.154734,
+        "sharpe_ratio": -0.220266,
+        "sortino_ratio": -0.311219,
+        "max_drawdown_pct": 62.823146,
+        "calmar": -0.097969
       },
-      "n_fills": 770,
+      "n_fills": 746,
       "n_reversals": 0,
-      "total_costs_paid": 1571.0676,
-      "final_equity": 3784.5276,
+      "total_costs_paid": 1648.4869,
+      "final_equity": 4694.3537,
       "insolvent": false
     },
     {
@@ -1396,7 +1396,7 @@
         "total_return_pct": -60.830434,
         "cagr_pct": -7.571119,
         "sharpe_ratio": -0.279182,
-        "sortino_ratio": -0.402942,
+        "sortino_ratio": -0.394753,
         "max_drawdown_pct": 66.277802,
         "calmar": -0.114233
       },
@@ -1429,17 +1429,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -52.935899,
-        "cagr_pct": -6.134512,
-        "sharpe_ratio": -0.210693,
-        "sortino_ratio": -0.307769,
-        "max_drawdown_pct": 60.216261,
-        "calmar": -0.101875
+        "total_return_pct": -62.440168,
+        "cagr_pct": -7.896362,
+        "sharpe_ratio": -0.377229,
+        "sortino_ratio": -0.53199,
+        "max_drawdown_pct": 64.027014,
+        "calmar": -0.123329
       },
-      "n_fills": 712,
-      "n_reversals": 6,
-      "total_costs_paid": 1638.0221,
-      "final_equity": 4706.4101,
+      "n_fills": 591,
+      "n_reversals": 2,
+      "total_costs_paid": 1202.3034,
+      "final_equity": 3755.9832,
       "insolvent": false
     },
     {
@@ -1465,17 +1465,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -55.698329,
-        "cagr_pct": -6.610234,
-        "sharpe_ratio": -0.232547,
-        "sortino_ratio": -0.340317,
-        "max_drawdown_pct": 61.859427,
-        "calmar": -0.106859
+        "total_return_pct": -72.501987,
+        "cagr_pct": -10.277512,
+        "sharpe_ratio": -0.473938,
+        "sortino_ratio": -0.666732,
+        "max_drawdown_pct": 76.326176,
+        "calmar": -0.134653
       },
-      "n_fills": 660,
+      "n_fills": 631,
       "n_reversals": 0,
-      "total_costs_paid": 1330.0353,
-      "final_equity": 4430.1671,
+      "total_costs_paid": 985.7807,
+      "final_equity": 2749.8013,
       "insolvent": false
     },
     {
@@ -1501,17 +1501,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -60.575057,
-        "cagr_pct": -7.52065,
-        "sharpe_ratio": -0.277066,
-        "sortino_ratio": -0.401022,
-        "max_drawdown_pct": 66.057942,
-        "calmar": -0.113849
+        "total_return_pct": -60.784177,
+        "cagr_pct": -7.561955,
+        "sharpe_ratio": -0.279184,
+        "sortino_ratio": -0.395139,
+        "max_drawdown_pct": 66.237979,
+        "calmar": -0.114163
       },
-      "n_fills": 647,
+      "n_fills": 645,
       "n_reversals": 0,
-      "total_costs_paid": 1235.5277,
-      "final_equity": 3942.4943,
+      "total_costs_paid": 1228.6247,
+      "final_equity": 3921.5823,
       "insolvent": false
     },
     {
@@ -1537,17 +1537,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -52.203911,
-        "cagr_pct": -6.012747,
-        "sharpe_ratio": -0.219894,
-        "sortino_ratio": -0.354632,
-        "max_drawdown_pct": 58.381501,
-        "calmar": -0.102991
+        "total_return_pct": -24.379583,
+        "cagr_pct": -2.319993,
+        "sharpe_ratio": -0.108254,
+        "sortino_ratio": -0.156324,
+        "max_drawdown_pct": 34.504331,
+        "calmar": -0.067238
       },
-      "n_fills": 1074,
-      "n_reversals": 11,
-      "total_costs_paid": 2657.3593,
-      "final_equity": 4779.6089,
+      "n_fills": 545,
+      "n_reversals": 2,
+      "total_costs_paid": 1574.5875,
+      "final_equity": 7562.0417,
       "insolvent": false
     },
     {
@@ -1573,17 +1573,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -63.268368,
-        "cagr_pct": -8.068705,
-        "sharpe_ratio": -0.316238,
-        "sortino_ratio": -0.470054,
-        "max_drawdown_pct": 66.952106,
-        "calmar": -0.120515
+        "total_return_pct": -68.182291,
+        "cagr_pct": -9.171072,
+        "sharpe_ratio": -0.520574,
+        "sortino_ratio": -0.717623,
+        "max_drawdown_pct": 69.897299,
+        "calmar": -0.131208
       },
-      "n_fills": 784,
-      "n_reversals": 2,
-      "total_costs_paid": 1549.1776,
-      "final_equity": 3673.1632,
+      "n_fills": 602,
+      "n_reversals": 0,
+      "total_costs_paid": 1101.299,
+      "final_equity": 3181.7709,
       "insolvent": false
     },
     {
@@ -1609,17 +1609,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -67.928124,
-        "cagr_pct": -9.110347,
-        "sharpe_ratio": -0.366444,
-        "sortino_ratio": -0.526222,
-        "max_drawdown_pct": 71.982654,
-        "calmar": -0.126563
+        "total_return_pct": -64.930222,
+        "cagr_pct": -8.425538,
+        "sharpe_ratio": -0.360065,
+        "sortino_ratio": -0.507521,
+        "max_drawdown_pct": 67.407905,
+        "calmar": -0.124993
       },
-      "n_fills": 691,
+      "n_fills": 641,
       "n_reversals": 0,
-      "total_costs_paid": 1208.8495,
-      "final_equity": 3207.1876,
+      "total_costs_paid": 1254.8921,
+      "final_equity": 3506.9778,
       "insolvent": false
     },
     {
@@ -1648,7 +1648,7 @@
         "total_return_pct": -53.947651,
         "cagr_pct": -6.305705,
         "sharpe_ratio": -0.207828,
-        "sortino_ratio": -0.319397,
+        "sortino_ratio": -0.297723,
         "max_drawdown_pct": 64.639623,
         "calmar": -0.097552
       },
@@ -1681,17 +1681,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -58.517232,
-        "cagr_pct": -7.124559,
-        "sharpe_ratio": -0.252524,
-        "sortino_ratio": -0.39169,
-        "max_drawdown_pct": 68.777501,
-        "calmar": -0.103589
+        "total_return_pct": -49.785999,
+        "cagr_pct": -5.622323,
+        "sharpe_ratio": -0.207378,
+        "sortino_ratio": -0.298176,
+        "max_drawdown_pct": 58.815246,
+        "calmar": -0.095593
       },
-      "n_fills": 1008,
-      "n_reversals": 5,
-      "total_costs_paid": 3330.3338,
-      "final_equity": 4148.2768,
+      "n_fills": 932,
+      "n_reversals": 3,
+      "total_costs_paid": 3144.0554,
+      "final_equity": 5021.4001,
       "insolvent": false
     },
     {
@@ -1717,17 +1717,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -62.979278,
-        "cagr_pct": -8.008146,
-        "sharpe_ratio": -0.294792,
-        "sortino_ratio": -0.447988,
-        "max_drawdown_pct": 68.587752,
-        "calmar": -0.116758
+        "total_return_pct": -65.347191,
+        "cagr_pct": -8.517499,
+        "sharpe_ratio": -0.346783,
+        "sortino_ratio": -0.49103,
+        "max_drawdown_pct": 68.88957,
+        "calmar": -0.12364
       },
-      "n_fills": 978,
-      "n_reversals": 1,
-      "total_costs_paid": 2857.0504,
-      "final_equity": 3702.0722,
+      "n_fills": 952,
+      "n_reversals": 0,
+      "total_costs_paid": 2671.7991,
+      "final_equity": 3465.2809,
       "insolvent": false
     },
     {
@@ -1756,7 +1756,7 @@
         "total_return_pct": -53.947651,
         "cagr_pct": -6.305705,
         "sharpe_ratio": -0.207828,
-        "sortino_ratio": -0.319397,
+        "sortino_ratio": -0.297723,
         "max_drawdown_pct": 64.639623,
         "calmar": -0.097552
       },
@@ -1789,17 +1789,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -66.524189,
-        "cagr_pct": -8.782658,
-        "sharpe_ratio": -0.353014,
-        "sortino_ratio": -0.574241,
-        "max_drawdown_pct": 70.117888,
-        "calmar": -0.125256
+        "total_return_pct": -36.090875,
+        "cagr_pct": -3.69091,
+        "sharpe_ratio": -0.138254,
+        "sortino_ratio": -0.198127,
+        "max_drawdown_pct": 43.136471,
+        "calmar": -0.085564
       },
-      "n_fills": 1201,
-      "n_reversals": 10,
-      "total_costs_paid": 3721.5393,
-      "final_equity": 3347.5811,
+      "n_fills": 910,
+      "n_reversals": 3,
+      "total_costs_paid": 3282.4426,
+      "final_equity": 6390.9125,
       "insolvent": false
     },
     {
@@ -1825,17 +1825,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -62.075963,
-        "cagr_pct": -7.821673,
-        "sharpe_ratio": -0.288441,
-        "sortino_ratio": -0.45002,
-        "max_drawdown_pct": 66.95631,
-        "calmar": -0.116818
+        "total_return_pct": -70.054223,
+        "cagr_pct": -9.632516,
+        "sharpe_ratio": -0.446974,
+        "sortino_ratio": -0.624715,
+        "max_drawdown_pct": 71.401903,
+        "calmar": -0.134906
       },
-      "n_fills": 1010,
-      "n_reversals": 1,
-      "total_costs_paid": 2994.0072,
-      "final_equity": 3792.4037,
+      "n_fills": 939,
+      "n_reversals": 0,
+      "total_costs_paid": 2367.5387,
+      "final_equity": 2994.5777,
       "insolvent": false
     },
     {
@@ -1861,17 +1861,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -57.34042,
-        "cagr_pct": -6.906064,
-        "sharpe_ratio": -0.240091,
-        "sortino_ratio": -0.3684,
-        "max_drawdown_pct": 66.143731,
-        "calmar": -0.10441
+        "total_return_pct": -60.245908,
+        "cagr_pct": -7.456041,
+        "sharpe_ratio": -0.286885,
+        "sortino_ratio": -0.407003,
+        "max_drawdown_pct": 64.388882,
+        "calmar": -0.115797
       },
-      "n_fills": 978,
+      "n_fills": 961,
       "n_reversals": 0,
-      "total_costs_paid": 3066.4759,
-      "final_equity": 4265.958,
+      "total_costs_paid": 2825.2147,
+      "final_equity": 3975.4092,
       "insolvent": false
     },
     {
@@ -1900,7 +1900,7 @@
         "total_return_pct": -8.262296,
         "cagr_pct": -0.721771,
         "sharpe_ratio": 0.069358,
-        "sortino_ratio": 0.105087,
+        "sortino_ratio": 0.100394,
         "max_drawdown_pct": 48.410426,
         "calmar": -0.014909
       },
@@ -1933,17 +1933,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -4.515806,
-        "cagr_pct": -0.387407,
-        "sharpe_ratio": 0.0841,
-        "sortino_ratio": 0.1304,
-        "max_drawdown_pct": 49.118357,
-        "calmar": -0.007887
+        "total_return_pct": -13.692679,
+        "cagr_pct": -1.22933,
+        "sharpe_ratio": 0.024774,
+        "sortino_ratio": 0.036149,
+        "max_drawdown_pct": 50.516905,
+        "calmar": -0.024335
       },
-      "n_fills": 753,
-      "n_reversals": 3,
-      "total_costs_paid": 3012.901,
-      "final_equity": 9548.4194,
+      "n_fills": 657,
+      "n_reversals": 2,
+      "total_costs_paid": 2339.8426,
+      "final_equity": 8630.7321,
       "insolvent": false
     },
     {
@@ -1969,17 +1969,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -0.942016,
-        "cagr_pct": -0.079473,
-        "sharpe_ratio": 0.099387,
-        "sortino_ratio": 0.152662,
-        "max_drawdown_pct": 44.482748,
-        "calmar": -0.001787
+        "total_return_pct": -27.788688,
+        "cagr_pct": -2.69776,
+        "sharpe_ratio": -0.042055,
+        "sortino_ratio": -0.060378,
+        "max_drawdown_pct": 53.529706,
+        "calmar": -0.050397
       },
-      "n_fills": 703,
+      "n_fills": 688,
       "n_reversals": 0,
-      "total_costs_paid": 2603.144,
-      "final_equity": 9905.7984,
+      "total_costs_paid": 2172.8085,
+      "final_equity": 7221.1312,
       "insolvent": false
     },
     {
@@ -2005,17 +2005,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -18.423677,
-        "cagr_pct": -1.695955,
-        "sharpe_ratio": 0.023031,
-        "sortino_ratio": 0.034277,
-        "max_drawdown_pct": 51.77522,
-        "calmar": -0.032756
+        "total_return_pct": -19.393861,
+        "cagr_pct": -1.794701,
+        "sharpe_ratio": 0.010038,
+        "sortino_ratio": 0.014464,
+        "max_drawdown_pct": 47.648679,
+        "calmar": -0.037665
       },
-      "n_fills": 699,
-      "n_reversals": 1,
-      "total_costs_paid": 2397.3728,
-      "final_equity": 8157.6323,
+      "n_fills": 692,
+      "n_reversals": 0,
+      "total_costs_paid": 2267.4216,
+      "final_equity": 8060.6139,
       "insolvent": false
     },
     {
@@ -2041,17 +2041,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -0.630002,
-        "cagr_pct": -0.053073,
-        "sharpe_ratio": 0.097396,
-        "sortino_ratio": 0.162185,
-        "max_drawdown_pct": 39.568055,
-        "calmar": -0.001341
+        "total_return_pct": 17.52574,
+        "cagr_pct": 1.365734,
+        "sharpe_ratio": 0.16529,
+        "sortino_ratio": 0.241117,
+        "max_drawdown_pct": 41.547642,
+        "calmar": 0.032872
       },
-      "n_fills": 1029,
-      "n_reversals": 9,
-      "total_costs_paid": 4359.7296,
-      "final_equity": 9936.9998,
+      "n_fills": 620,
+      "n_reversals": 2,
+      "total_costs_paid": 2779.3511,
+      "final_equity": 11752.574,
       "insolvent": false
     },
     {
@@ -2077,17 +2077,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -6.017483,
-        "cagr_pct": -0.519959,
-        "sharpe_ratio": 0.076739,
-        "sortino_ratio": 0.122303,
-        "max_drawdown_pct": 45.515361,
-        "calmar": -0.011424
+        "total_return_pct": -40.061359,
+        "cagr_pct": -4.208411,
+        "sharpe_ratio": -0.159329,
+        "sortino_ratio": -0.225906,
+        "max_drawdown_pct": 51.351607,
+        "calmar": -0.081953
       },
-      "n_fills": 789,
-      "n_reversals": 0,
-      "total_costs_paid": 3042.1162,
-      "final_equity": 9398.2517,
+      "n_fills": 669,
+      "n_reversals": 1,
+      "total_costs_paid": 2010.0684,
+      "final_equity": 5993.8641,
       "insolvent": false
     },
     {
@@ -2113,17 +2113,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -2.315537,
-        "cagr_pct": -0.196599,
-        "sharpe_ratio": 0.093564,
-        "sortino_ratio": 0.144036,
-        "max_drawdown_pct": 42.128987,
-        "calmar": -0.004667
+        "total_return_pct": -11.490438,
+        "cagr_pct": -1.020062,
+        "sharpe_ratio": 0.04616,
+        "sortino_ratio": 0.067151,
+        "max_drawdown_pct": 41.215669,
+        "calmar": -0.024749
       },
-      "n_fills": 706,
+      "n_fills": 685,
       "n_reversals": 0,
-      "total_costs_paid": 2547.9694,
-      "final_equity": 9768.4463,
+      "total_costs_paid": 2262.6546,
+      "final_equity": 8850.9562,
       "insolvent": false
     },
     {
@@ -2152,7 +2152,7 @@
         "total_return_pct": -26.311056,
         "cagr_pct": -2.532058,
         "sharpe_ratio": -0.018562,
-        "sortino_ratio": -0.027782,
+        "sortino_ratio": -0.026685,
         "max_drawdown_pct": 51.514497,
         "calmar": -0.049152
       },
@@ -2185,17 +2185,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -30.82277,
-        "cagr_pct": -3.04797,
-        "sharpe_ratio": -0.048096,
-        "sortino_ratio": -0.073753,
-        "max_drawdown_pct": 50.096955,
-        "calmar": -0.060841
+        "total_return_pct": -47.28773,
+        "cagr_pct": -5.236611,
+        "sharpe_ratio": -0.226196,
+        "sortino_ratio": -0.327273,
+        "max_drawdown_pct": 50.919323,
+        "calmar": -0.102841
       },
-      "n_fills": 648,
+      "n_fills": 531,
       "n_reversals": 2,
-      "total_costs_paid": 2061.0945,
-      "final_equity": 6917.723,
+      "total_costs_paid": 1468.7949,
+      "final_equity": 5271.227,
       "insolvent": false
     },
     {
@@ -2221,17 +2221,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -34.704326,
-        "cagr_pct": -3.517113,
-        "sharpe_ratio": -0.068904,
-        "sortino_ratio": -0.104883,
-        "max_drawdown_pct": 52.682761,
-        "calmar": -0.06676
+        "total_return_pct": -40.778951,
+        "cagr_pct": -4.305276,
+        "sharpe_ratio": -0.137094,
+        "sortino_ratio": -0.197361,
+        "max_drawdown_pct": 46.437242,
+        "calmar": -0.092712
       },
-      "n_fills": 596,
-      "n_reversals": 1,
-      "total_costs_paid": 1752.1693,
-      "final_equity": 6529.5674,
+      "n_fills": 561,
+      "n_reversals": 0,
+      "total_costs_paid": 1451.2784,
+      "final_equity": 5922.1049,
       "insolvent": false
     },
     {
@@ -2257,17 +2257,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -24.578808,
-        "cagr_pct": -2.341636,
-        "sharpe_ratio": -0.011601,
-        "sortino_ratio": -0.017837,
-        "max_drawdown_pct": 50.374721,
-        "calmar": -0.046484
+        "total_return_pct": -31.27123,
+        "cagr_pct": -3.100923,
+        "sharpe_ratio": -0.053173,
+        "sortino_ratio": -0.077014,
+        "max_drawdown_pct": 54.778169,
+        "calmar": -0.056609
       },
-      "n_fills": 582,
+      "n_fills": 574,
       "n_reversals": 0,
-      "total_costs_paid": 1713.0453,
-      "final_equity": 7542.1192,
+      "total_costs_paid": 1590.6967,
+      "final_equity": 6872.877,
       "insolvent": false
     },
     {
@@ -2293,17 +2293,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -25.505437,
-        "cagr_pct": -2.442994,
-        "sharpe_ratio": -0.020848,
-        "sortino_ratio": -0.034438,
-        "max_drawdown_pct": 46.597197,
-        "calmar": -0.052428
+        "total_return_pct": -28.452662,
+        "cagr_pct": -2.773231,
+        "sharpe_ratio": -0.143335,
+        "sortino_ratio": -0.206334,
+        "max_drawdown_pct": 50.880348,
+        "calmar": -0.054505
       },
-      "n_fills": 979,
-      "n_reversals": 10,
-      "total_costs_paid": 3375.9373,
-      "final_equity": 7449.4563,
+      "n_fills": 492,
+      "n_reversals": 2,
+      "total_costs_paid": 1658.509,
+      "final_equity": 7154.7338,
       "insolvent": false
     },
     {
@@ -2329,17 +2329,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -32.452646,
-        "cagr_pct": -3.241952,
-        "sharpe_ratio": -0.060133,
-        "sortino_ratio": -0.097403,
-        "max_drawdown_pct": 50.873471,
-        "calmar": -0.063726
+        "total_return_pct": -42.324651,
+        "cagr_pct": -4.517632,
+        "sharpe_ratio": -0.201513,
+        "sortino_ratio": -0.288362,
+        "max_drawdown_pct": 46.189001,
+        "calmar": -0.097808
       },
-      "n_fills": 716,
+      "n_fills": 530,
       "n_reversals": 0,
-      "total_costs_paid": 2170.5989,
-      "final_equity": 6754.7354,
+      "total_costs_paid": 1442.9884,
+      "final_equity": 5767.5349,
       "insolvent": false
     },
     {
@@ -2365,17 +2365,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -22.171636,
-        "cagr_pct": -2.083567,
-        "sharpe_ratio": 0.000732,
-        "sortino_ratio": 0.001133,
-        "max_drawdown_pct": 46.262798,
-        "calmar": -0.045038
+        "total_return_pct": -23.944216,
+        "cagr_pct": -2.272878,
+        "sharpe_ratio": -0.021508,
+        "sortino_ratio": -0.031591,
+        "max_drawdown_pct": 45.002885,
+        "calmar": -0.050505
       },
-      "n_fills": 604,
+      "n_fills": 560,
       "n_reversals": 0,
-      "total_costs_paid": 1831.2768,
-      "final_equity": 7782.8364,
+      "total_costs_paid": 1602.9387,
+      "final_equity": 7605.5784,
       "insolvent": false
     },
     {
@@ -2404,7 +2404,7 @@
         "total_return_pct": -42.759173,
         "cagr_pct": -4.578268,
         "sharpe_ratio": -0.032185,
-        "sortino_ratio": -0.041568,
+        "sortino_ratio": -0.043801,
         "max_drawdown_pct": 50.744828,
         "calmar": -0.090221
       },
@@ -2437,17 +2437,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -50.280479,
-        "cagr_pct": -5.700745,
-        "sharpe_ratio": -0.092441,
-        "sortino_ratio": -0.130649,
-        "max_drawdown_pct": 58.846876,
-        "calmar": -0.096874
+        "total_return_pct": -67.411451,
+        "cagr_pct": -8.988251,
+        "sharpe_ratio": -0.306938,
+        "sortino_ratio": -0.416001,
+        "max_drawdown_pct": 70.361077,
+        "calmar": -0.127745
       },
-      "n_fills": 1076,
-      "n_reversals": 22,
-      "total_costs_paid": 3421.3661,
-      "final_equity": 4971.9521,
+      "n_fills": 890,
+      "n_reversals": 15,
+      "total_costs_paid": 1934.039,
+      "final_equity": 3258.8549,
       "insolvent": false
     },
     {
@@ -2473,17 +2473,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -17.20069,
-        "cagr_pct": -1.573001,
-        "sharpe_ratio": 0.075221,
-        "sortino_ratio": 0.102707,
-        "max_drawdown_pct": 49.386908,
-        "calmar": -0.031851
+        "total_return_pct": -22.993288,
+        "cagr_pct": -2.170823,
+        "sharpe_ratio": 0.049335,
+        "sortino_ratio": 0.06861,
+        "max_drawdown_pct": 49.665963,
+        "calmar": -0.043708
       },
-      "n_fills": 973,
+      "n_fills": 948,
       "n_reversals": 3,
-      "total_costs_paid": 3866.9699,
-      "final_equity": 8279.931,
+      "total_costs_paid": 3517.4297,
+      "final_equity": 7700.6712,
       "insolvent": false
     },
     {
@@ -2509,17 +2509,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -29.232374,
-        "cagr_pct": -2.862682,
-        "sharpe_ratio": 0.028721,
-        "sortino_ratio": 0.038501,
-        "max_drawdown_pct": 49.319598,
-        "calmar": -0.058043
+        "total_return_pct": -28.185957,
+        "cagr_pct": -2.742839,
+        "sharpe_ratio": 0.032019,
+        "sortino_ratio": 0.044275,
+        "max_drawdown_pct": 49.112821,
+        "calmar": -0.055848
       },
-      "n_fills": 966,
+      "n_fills": 960,
       "n_reversals": 0,
-      "total_costs_paid": 3370.8371,
-      "final_equity": 7076.7626,
+      "total_costs_paid": 3390.3254,
+      "final_equity": 7181.4043,
       "insolvent": false
     },
     {
@@ -2545,17 +2545,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -25.851375,
-        "cagr_pct": -2.48113,
-        "sharpe_ratio": 0.021156,
-        "sortino_ratio": 0.032872,
-        "max_drawdown_pct": 48.65015,
-        "calmar": -0.050999
+        "total_return_pct": -47.750182,
+        "cagr_pct": -5.306728,
+        "sharpe_ratio": -0.204527,
+        "sortino_ratio": -0.283769,
+        "max_drawdown_pct": 60.171864,
+        "calmar": -0.088193
       },
-      "n_fills": 1341,
-      "n_reversals": 38,
-      "total_costs_paid": 5642.2588,
-      "final_equity": 7414.8625,
+      "n_fills": 854,
+      "n_reversals": 15,
+      "total_costs_paid": 2424.1066,
+      "final_equity": 5224.9818,
       "insolvent": false
     },
     {
@@ -2581,17 +2581,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -12.401816,
-        "cagr_pct": -1.106081,
-        "sharpe_ratio": 0.086625,
-        "sortino_ratio": 0.12309,
-        "max_drawdown_pct": 38.782074,
-        "calmar": -0.02852
+        "total_return_pct": -42.64287,
+        "cagr_pct": -4.561997,
+        "sharpe_ratio": -0.08131,
+        "sortino_ratio": -0.112845,
+        "max_drawdown_pct": 47.834328,
+        "calmar": -0.095371
       },
-      "n_fills": 1053,
-      "n_reversals": 5,
-      "total_costs_paid": 4137.0868,
-      "final_equity": 8759.8184,
+      "n_fills": 917,
+      "n_reversals": 3,
+      "total_costs_paid": 2749.8471,
+      "final_equity": 5735.713,
       "insolvent": false
     },
     {
@@ -2617,17 +2617,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -21.256325,
-        "cagr_pct": -1.987353,
-        "sharpe_ratio": 0.056243,
-        "sortino_ratio": 0.077699,
-        "max_drawdown_pct": 48.967463,
-        "calmar": -0.040585
+        "total_return_pct": -21.50674,
+        "cagr_pct": -2.013574,
+        "sharpe_ratio": 0.048279,
+        "sortino_ratio": 0.067296,
+        "max_drawdown_pct": 41.656415,
+        "calmar": -0.048338
       },
-      "n_fills": 977,
+      "n_fills": 955,
       "n_reversals": 1,
-      "total_costs_paid": 3722.1902,
-      "final_equity": 7874.3675,
+      "total_costs_paid": 3347.963,
+      "final_equity": 7849.326,
       "insolvent": false
     },
     {
@@ -2656,7 +2656,7 @@
         "total_return_pct": 126.9978,
         "cagr_pct": 7.128696,
         "sharpe_ratio": 0.393813,
-        "sortino_ratio": 0.541775,
+        "sortino_ratio": 0.558772,
         "max_drawdown_pct": 49.502197,
         "calmar": 0.144008
       },
@@ -2689,17 +2689,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": 69.751253,
-        "cagr_pct": 4.545247,
-        "sharpe_ratio": 0.3015,
-        "sortino_ratio": 0.430101,
-        "max_drawdown_pct": 47.802218,
-        "calmar": 0.095084
+        "total_return_pct": -9.425548,
+        "cagr_pct": -0.828135,
+        "sharpe_ratio": 0.065425,
+        "sortino_ratio": 0.091745,
+        "max_drawdown_pct": 49.193072,
+        "calmar": -0.016834
       },
-      "n_fills": 790,
-      "n_reversals": 16,
-      "total_costs_paid": 5775.6814,
-      "final_equity": 16975.1253,
+      "n_fills": 564,
+      "n_reversals": 10,
+      "total_costs_paid": 2592.5472,
+      "final_equity": 9057.4452,
       "insolvent": false
     },
     {
@@ -2725,17 +2725,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": 128.869079,
-        "cagr_pct": 7.2026,
-        "sharpe_ratio": 0.398015,
-        "sortino_ratio": 0.561616,
-        "max_drawdown_pct": 47.5579,
-        "calmar": 0.151449
+        "total_return_pct": -14.441024,
+        "cagr_pct": -1.301555,
+        "sharpe_ratio": 0.062249,
+        "sortino_ratio": 0.086685,
+        "max_drawdown_pct": 56.943148,
+        "calmar": -0.022857
       },
-      "n_fills": 700,
+      "n_fills": 625,
       "n_reversals": 2,
-      "total_costs_paid": 5540.5725,
-      "final_equity": 22886.9079,
+      "total_costs_paid": 2523.7907,
+      "final_equity": 8555.8976,
       "insolvent": false
     },
     {
@@ -2761,17 +2761,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": 131.224334,
-        "cagr_pct": 7.294835,
-        "sharpe_ratio": 0.399967,
-        "sortino_ratio": 0.552351,
-        "max_drawdown_pct": 47.72426,
-        "calmar": 0.152854
+        "total_return_pct": 60.915814,
+        "cagr_pct": 4.076887,
+        "sharpe_ratio": 0.284304,
+        "sortino_ratio": 0.401761,
+        "max_drawdown_pct": 48.564676,
+        "calmar": 0.083948
       },
-      "n_fills": 668,
+      "n_fills": 654,
       "n_reversals": 0,
-      "total_costs_paid": 5090.2665,
-      "final_equity": 23122.4334,
+      "total_costs_paid": 3647.1711,
+      "final_equity": 16091.5814,
       "insolvent": false
     },
     {
@@ -2797,17 +2797,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": 95.026715,
-        "cagr_pct": 5.771315,
-        "sharpe_ratio": 0.35036,
-        "sortino_ratio": 0.553254,
-        "max_drawdown_pct": 48.428777,
-        "calmar": 0.119171
+        "total_return_pct": -11.491322,
+        "cagr_pct": -1.020145,
+        "sharpe_ratio": 0.013179,
+        "sortino_ratio": 0.018413,
+        "max_drawdown_pct": 35.844576,
+        "calmar": -0.02846
       },
-      "n_fills": 1193,
-      "n_reversals": 36,
-      "total_costs_paid": 10141.9771,
-      "final_equity": 19502.6715,
+      "n_fills": 538,
+      "n_reversals": 10,
+      "total_costs_paid": 2148.6632,
+      "final_equity": 8850.8678,
       "insolvent": false
     },
     {
@@ -2833,17 +2833,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": 58.739458,
-        "cagr_pct": 3.957908,
-        "sharpe_ratio": 0.279583,
-        "sortino_ratio": 0.407247,
-        "max_drawdown_pct": 43.605176,
-        "calmar": 0.090767
+        "total_return_pct": -23.984685,
+        "cagr_pct": -2.277247,
+        "sharpe_ratio": -0.005967,
+        "sortino_ratio": -0.008265,
+        "max_drawdown_pct": 54.573764,
+        "calmar": -0.041728
       },
-      "n_fills": 854,
-      "n_reversals": 4,
-      "total_costs_paid": 5746.4462,
-      "final_equity": 15873.9458,
+      "n_fills": 596,
+      "n_reversals": 2,
+      "total_costs_paid": 2400.8569,
+      "final_equity": 7601.5315,
       "insolvent": false
     },
     {
@@ -2869,17 +2869,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": 159.68735,
-        "cagr_pct": 8.346246,
-        "sharpe_ratio": 0.43938,
-        "sortino_ratio": 0.62302,
-        "max_drawdown_pct": 48.915303,
-        "calmar": 0.170626
+        "total_return_pct": 94.268314,
+        "cagr_pct": 5.736703,
+        "sharpe_ratio": 0.35093,
+        "sortino_ratio": 0.502795,
+        "max_drawdown_pct": 39.59159,
+        "calmar": 0.144897
       },
-      "n_fills": 690,
+      "n_fills": 633,
       "n_reversals": 0,
-      "total_costs_paid": 5897.5546,
-      "final_equity": 25968.735,
+      "total_costs_paid": 3738.3918,
+      "final_equity": 19426.8314,
       "insolvent": false
     },
     {
@@ -2908,7 +2908,7 @@
         "total_return_pct": 135.8396,
         "cagr_pct": 7.473107,
         "sharpe_ratio": 0.408474,
-        "sortino_ratio": 0.580044,
+        "sortino_ratio": 0.588637,
         "max_drawdown_pct": 48.921107,
         "calmar": 0.152758
       },
@@ -2941,17 +2941,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": 89.057737,
-        "cagr_pct": 5.4955,
-        "sharpe_ratio": 0.337186,
-        "sortino_ratio": 0.489104,
-        "max_drawdown_pct": 54.378267,
-        "calmar": 0.101061
+        "total_return_pct": 82.909143,
+        "cagr_pct": 5.202915,
+        "sharpe_ratio": 0.342937,
+        "sortino_ratio": 0.495954,
+        "max_drawdown_pct": 52.496922,
+        "calmar": 0.099109
       },
-      "n_fills": 654,
-      "n_reversals": 14,
-      "total_costs_paid": 5788.8715,
-      "final_equity": 18905.7737,
+      "n_fills": 448,
+      "n_reversals": 8,
+      "total_costs_paid": 3936.7652,
+      "final_equity": 18290.9143,
       "insolvent": false
     },
     {
@@ -2977,17 +2977,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": 125.781692,
-        "cagr_pct": 7.080367,
-        "sharpe_ratio": 0.394761,
-        "sortino_ratio": 0.564517,
-        "max_drawdown_pct": 51.440692,
-        "calmar": 0.137641
+        "total_return_pct": 88.339725,
+        "cagr_pct": 5.461786,
+        "sharpe_ratio": 0.339163,
+        "sortino_ratio": 0.486174,
+        "max_drawdown_pct": 55.463446,
+        "calmar": 0.098475
       },
-      "n_fills": 590,
+      "n_fills": 515,
       "n_reversals": 0,
-      "total_costs_paid": 5194.444,
-      "final_equity": 22578.1692,
+      "total_costs_paid": 3946.175,
+      "final_equity": 18833.9725,
       "insolvent": false
     },
     {
@@ -3013,17 +3013,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": 148.740719,
-        "cagr_pct": 7.954994,
-        "sharpe_ratio": 0.425674,
-        "sortino_ratio": 0.603964,
-        "max_drawdown_pct": 48.455613,
-        "calmar": 0.164171
+        "total_return_pct": 165.059047,
+        "cagr_pct": 8.532743,
+        "sharpe_ratio": 0.446993,
+        "sortino_ratio": 0.645251,
+        "max_drawdown_pct": 47.605061,
+        "calmar": 0.17924
       },
-      "n_fills": 552,
+      "n_fills": 541,
       "n_reversals": 0,
-      "total_costs_paid": 4845.8321,
-      "final_equity": 24874.0719,
+      "total_costs_paid": 4879.9151,
+      "final_equity": 26505.9047,
       "insolvent": false
     },
     {
@@ -3049,17 +3049,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": 147.548699,
-        "cagr_pct": 7.911442,
-        "sharpe_ratio": 0.432339,
-        "sortino_ratio": 0.715869,
-        "max_drawdown_pct": 46.830882,
-        "calmar": 0.168936
+        "total_return_pct": 27.938312,
+        "cagr_pct": 2.09114,
+        "sharpe_ratio": 0.213729,
+        "sortino_ratio": 0.313308,
+        "max_drawdown_pct": 28.416044,
+        "calmar": 0.07359
       },
-      "n_fills": 1138,
-      "n_reversals": 36,
-      "total_costs_paid": 12421.0994,
-      "final_equity": 24754.8699,
+      "n_fills": 428,
+      "n_reversals": 8,
+      "total_costs_paid": 2193.7352,
+      "final_equity": 12793.8312,
       "insolvent": false
     },
     {
@@ -3085,17 +3085,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": 76.500624,
-        "cagr_pct": 4.888213,
-        "sharpe_ratio": 0.314523,
-        "sortino_ratio": 0.476134,
-        "max_drawdown_pct": 53.784817,
-        "calmar": 0.090885
+        "total_return_pct": 73.505219,
+        "cagr_pct": 4.737512,
+        "sharpe_ratio": 0.329331,
+        "sortino_ratio": 0.478203,
+        "max_drawdown_pct": 40.332465,
+        "calmar": 0.117462
       },
-      "n_fills": 784,
-      "n_reversals": 3,
-      "total_costs_paid": 6566.7961,
-      "final_equity": 17650.0624,
+      "n_fills": 481,
+      "n_reversals": 0,
+      "total_costs_paid": 3430.1805,
+      "final_equity": 17350.5219,
       "insolvent": false
     },
     {
@@ -3121,17 +3121,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": 195.377107,
-        "cagr_pct": 9.524594,
-        "sharpe_ratio": 0.48362,
-        "sortino_ratio": 0.715789,
-        "max_drawdown_pct": 46.977759,
-        "calmar": 0.202747
+        "total_return_pct": 302.041328,
+        "cagr_pct": 12.39804,
+        "sharpe_ratio": 0.609241,
+        "sortino_ratio": 0.902502,
+        "max_drawdown_pct": 38.509095,
+        "calmar": 0.321951
       },
-      "n_fills": 603,
+      "n_fills": 523,
       "n_reversals": 0,
-      "total_costs_paid": 6464.7292,
-      "final_equity": 29537.7107,
+      "total_costs_paid": 6258.8435,
+      "final_equity": 40204.1328,
       "insolvent": false
     },
     {
@@ -3160,7 +3160,7 @@
         "total_return_pct": -81.48312,
         "cagr_pct": -13.208799,
         "sharpe_ratio": -0.277175,
-        "sortino_ratio": -0.380624,
+        "sortino_ratio": -0.387605,
         "max_drawdown_pct": 91.431487,
         "calmar": -0.144467
       },
@@ -3193,17 +3193,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -80.865895,
-        "cagr_pct": -12.969418,
-        "sharpe_ratio": -0.307903,
-        "sortino_ratio": -0.457767,
-        "max_drawdown_pct": 89.692216,
-        "calmar": -0.144599
+        "total_return_pct": -71.164594,
+        "cagr_pct": -9.918877,
+        "sharpe_ratio": -0.259352,
+        "sortino_ratio": -0.370314,
+        "max_drawdown_pct": 80.393689,
+        "calmar": -0.123379
       },
-      "n_fills": 1088,
-      "n_reversals": 38,
-      "total_costs_paid": 3922.7748,
-      "final_equity": 1913.4105,
+      "n_fills": 891,
+      "n_reversals": 27,
+      "total_costs_paid": 2880.5789,
+      "final_equity": 2883.5406,
       "insolvent": false
     },
     {
@@ -3229,17 +3229,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -78.416501,
-        "cagr_pct": -12.084341,
-        "sharpe_ratio": -0.257283,
-        "sortino_ratio": -0.370261,
-        "max_drawdown_pct": 90.394894,
-        "calmar": -0.133684
+        "total_return_pct": -69.430488,
+        "cagr_pct": -9.475896,
+        "sharpe_ratio": -0.183688,
+        "sortino_ratio": -0.262328,
+        "max_drawdown_pct": 86.030125,
+        "calmar": -0.110146
       },
-      "n_fills": 993,
-      "n_reversals": 6,
-      "total_costs_paid": 4028.0359,
-      "final_equity": 2158.3499,
+      "n_fills": 929,
+      "n_reversals": 5,
+      "total_costs_paid": 3909.3556,
+      "final_equity": 3056.9512,
       "insolvent": false
     },
     {
@@ -3265,17 +3265,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -77.118414,
-        "cagr_pct": -11.651977,
-        "sharpe_ratio": -0.229436,
-        "sortino_ratio": -0.327128,
-        "max_drawdown_pct": 89.667268,
-        "calmar": -0.129947
+        "total_return_pct": -73.310121,
+        "cagr_pct": -10.502044,
+        "sharpe_ratio": -0.204748,
+        "sortino_ratio": -0.293283,
+        "max_drawdown_pct": 87.919263,
+        "calmar": -0.119451
       },
-      "n_fills": 975,
-      "n_reversals": 2,
-      "total_costs_paid": 3657.4716,
-      "final_equity": 2288.1586,
+      "n_fills": 946,
+      "n_reversals": 1,
+      "total_costs_paid": 3534.2529,
+      "final_equity": 2668.9879,
       "insolvent": false
     },
     {
@@ -3301,17 +3301,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -68.931778,
-        "cagr_pct": -9.352762,
-        "sharpe_ratio": -0.194623,
-        "sortino_ratio": -0.3275,
-        "max_drawdown_pct": 85.123705,
-        "calmar": -0.109873
+        "total_return_pct": -58.517468,
+        "cagr_pct": -7.124603,
+        "sharpe_ratio": -0.23207,
+        "sortino_ratio": -0.339875,
+        "max_drawdown_pct": 71.109301,
+        "calmar": -0.100192
       },
-      "n_fills": 1509,
-      "n_reversals": 62,
-      "total_costs_paid": 7090.8334,
-      "final_equity": 3106.8222,
+      "n_fills": 858,
+      "n_reversals": 27,
+      "total_costs_paid": 3195.8297,
+      "final_equity": 4148.2532,
       "insolvent": false
     },
     {
@@ -3337,17 +3337,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -77.623358,
-        "cagr_pct": -11.817426,
-        "sharpe_ratio": -0.263936,
-        "sortino_ratio": -0.400972,
-        "max_drawdown_pct": 87.657784,
-        "calmar": -0.134813
+        "total_return_pct": -58.123016,
+        "cagr_pct": -7.050741,
+        "sharpe_ratio": -0.135158,
+        "sortino_ratio": -0.196507,
+        "max_drawdown_pct": 81.33241,
+        "calmar": -0.08669
       },
-      "n_fills": 1133,
-      "n_reversals": 7,
-      "total_costs_paid": 4377.6926,
-      "final_equity": 2237.6642,
+      "n_fills": 902,
+      "n_reversals": 6,
+      "total_costs_paid": 4143.5838,
+      "final_equity": 4187.6984,
       "insolvent": false
     },
     {
@@ -3373,17 +3373,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -79.859196,
-        "cagr_pct": -12.593757,
-        "sharpe_ratio": -0.270456,
-        "sortino_ratio": -0.389359,
-        "max_drawdown_pct": 89.373091,
-        "calmar": -0.140912
+        "total_return_pct": -64.785942,
+        "cagr_pct": -8.393951,
+        "sharpe_ratio": -0.133314,
+        "sortino_ratio": -0.191,
+        "max_drawdown_pct": 84.903041,
+        "calmar": -0.098865
       },
-      "n_fills": 1005,
-      "n_reversals": 2,
-      "total_costs_paid": 3584.2856,
-      "final_equity": 2014.0804,
+      "n_fills": 945,
+      "n_reversals": 1,
+      "total_costs_paid": 3965.3276,
+      "final_equity": 3521.4058,
       "insolvent": false
     },
     {
@@ -3412,7 +3412,7 @@
         "total_return_pct": -82.113996,
         "cagr_pct": -13.46115,
         "sharpe_ratio": -0.30111,
-        "sortino_ratio": -0.4284,
+        "sortino_ratio": -0.424773,
         "max_drawdown_pct": 86.553271,
         "calmar": -0.155524
       },
@@ -3445,17 +3445,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -69.026543,
-        "cagr_pct": -9.37602,
-        "sharpe_ratio": -0.170807,
-        "sortino_ratio": -0.25644,
-        "max_drawdown_pct": 76.618321,
-        "calmar": -0.122373
+        "total_return_pct": -67.920557,
+        "cagr_pct": -9.108546,
+        "sharpe_ratio": -0.236724,
+        "sortino_ratio": -0.340048,
+        "max_drawdown_pct": 74.484026,
+        "calmar": -0.122289
       },
-      "n_fills": 897,
-      "n_reversals": 28,
-      "total_costs_paid": 2265.6225,
-      "final_equity": 3097.3457,
+      "n_fills": 661,
+      "n_reversals": 21,
+      "total_costs_paid": 1407.1914,
+      "final_equity": 3207.9443,
       "insolvent": false
     },
     {
@@ -3481,17 +3481,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -81.998818,
-        "cagr_pct": -13.414477,
-        "sharpe_ratio": -0.304357,
-        "sortino_ratio": -0.438214,
-        "max_drawdown_pct": 86.158861,
-        "calmar": -0.155695
+        "total_return_pct": -81.246278,
+        "cagr_pct": -13.116092,
+        "sharpe_ratio": -0.34735,
+        "sortino_ratio": -0.490047,
+        "max_drawdown_pct": 86.001969,
+        "calmar": -0.152509
       },
-      "n_fills": 814,
+      "n_fills": 715,
       "n_reversals": 6,
-      "total_costs_paid": 1429.4159,
-      "final_equity": 1800.1182,
+      "total_costs_paid": 1268.6548,
+      "final_equity": 1875.3722,
       "insolvent": false
     },
     {
@@ -3517,17 +3517,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -79.662348,
-        "cagr_pct": -12.522318,
-        "sharpe_ratio": -0.271827,
-        "sortino_ratio": -0.394003,
-        "max_drawdown_pct": 83.79122,
-        "calmar": -0.149447
+        "total_return_pct": -78.809165,
+        "cagr_pct": -12.219826,
+        "sharpe_ratio": -0.277747,
+        "sortino_ratio": -0.393926,
+        "max_drawdown_pct": 83.111247,
+        "calmar": -0.14703
       },
-      "n_fills": 767,
+      "n_fills": 744,
       "n_reversals": 1,
-      "total_costs_paid": 1352.7798,
-      "final_equity": 2033.7652,
+      "total_costs_paid": 1374.1252,
+      "final_equity": 2119.0835,
       "insolvent": false
     },
     {
@@ -3553,17 +3553,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -72.36304,
-        "cagr_pct": -10.239517,
-        "sharpe_ratio": -0.237042,
-        "sortino_ratio": -0.410976,
-        "max_drawdown_pct": 79.104366,
-        "calmar": -0.129443
+        "total_return_pct": -44.934413,
+        "cagr_pct": -4.8883,
+        "sharpe_ratio": -0.1935,
+        "sortino_ratio": -0.281544,
+        "max_drawdown_pct": 62.892433,
+        "calmar": -0.077725
       },
-      "n_fills": 1488,
-      "n_reversals": 61,
-      "total_costs_paid": 4054.05,
-      "final_equity": 2763.696,
+      "n_fills": 608,
+      "n_reversals": 21,
+      "total_costs_paid": 1749.7605,
+      "final_equity": 5506.5587,
       "insolvent": false
     },
     {
@@ -3589,17 +3589,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -79.331933,
-        "cagr_pct": -12.403816,
-        "sharpe_ratio": -0.297075,
-        "sortino_ratio": -0.465837,
-        "max_drawdown_pct": 84.022373,
-        "calmar": -0.147625
+        "total_return_pct": -56.901162,
+        "cagr_pct": -6.825921,
+        "sharpe_ratio": -0.173161,
+        "sortino_ratio": -0.249944,
+        "max_drawdown_pct": 76.330022,
+        "calmar": -0.089426
       },
-      "n_fills": 1037,
-      "n_reversals": 7,
-      "total_costs_paid": 2000.2627,
-      "final_equity": 2066.8067,
+      "n_fills": 666,
+      "n_reversals": 6,
+      "total_costs_paid": 1861.5079,
+      "final_equity": 4309.8838,
       "insolvent": false
     },
     {
@@ -3625,17 +3625,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -80.615434,
-        "cagr_pct": -12.874294,
-        "sharpe_ratio": -0.289259,
-        "sortino_ratio": -0.421122,
-        "max_drawdown_pct": 84.989443,
-        "calmar": -0.151481
+        "total_return_pct": -68.997347,
+        "cagr_pct": -9.368847,
+        "sharpe_ratio": -0.194922,
+        "sortino_ratio": -0.279043,
+        "max_drawdown_pct": 76.224535,
+        "calmar": -0.122911
       },
-      "n_fills": 831,
+      "n_fills": 725,
       "n_reversals": 1,
-      "total_costs_paid": 1488.6854,
-      "final_equity": 1938.4566,
+      "total_costs_paid": 1582.9607,
+      "final_equity": 3100.2653,
       "insolvent": false
     },
     {
@@ -3664,7 +3664,7 @@
         "total_return_pct": -71.443067,
         "cagr_pct": -9.992278,
         "sharpe_ratio": -0.188745,
-        "sortino_ratio": -0.275076,
+        "sortino_ratio": -0.270393,
         "max_drawdown_pct": 84.579952,
         "calmar": -0.11814
       },
@@ -3697,17 +3697,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -72.839829,
-        "cagr_pct": -10.370633,
-        "sharpe_ratio": -0.212134,
-        "sortino_ratio": -0.320095,
-        "max_drawdown_pct": 84.069442,
-        "calmar": -0.123358
+        "total_return_pct": -85.622014,
+        "cagr_pct": -15.033714,
+        "sharpe_ratio": -0.587133,
+        "sortino_ratio": -0.812201,
+        "max_drawdown_pct": 88.500748,
+        "calmar": -0.169871
       },
-      "n_fills": 799,
-      "n_reversals": 22,
-      "total_costs_paid": 2494.3498,
-      "final_equity": 2716.0171,
+      "n_fills": 523,
+      "n_reversals": 12,
+      "total_costs_paid": 998.7813,
+      "final_equity": 1437.7986,
       "insolvent": false
     },
     {
@@ -3733,17 +3733,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -76.812609,
-        "cagr_pct": -11.553397,
-        "sharpe_ratio": -0.246954,
-        "sortino_ratio": -0.359835,
-        "max_drawdown_pct": 87.066152,
-        "calmar": -0.132697
+        "total_return_pct": -58.298581,
+        "cagr_pct": -7.083537,
+        "sharpe_ratio": -0.11987,
+        "sortino_ratio": -0.173345,
+        "max_drawdown_pct": 77.680358,
+        "calmar": -0.091188
       },
-      "n_fills": 680,
-      "n_reversals": 3,
-      "total_costs_paid": 1883.5693,
-      "final_equity": 2318.7391,
+      "n_fills": 575,
+      "n_reversals": 2,
+      "total_costs_paid": 1768.3182,
+      "final_equity": 4170.1419,
       "insolvent": false
     },
     {
@@ -3769,17 +3769,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -77.485095,
-        "cagr_pct": -11.771785,
-        "sharpe_ratio": -0.253287,
-        "sortino_ratio": -0.366992,
-        "max_drawdown_pct": 87.166182,
-        "calmar": -0.13505
+        "total_return_pct": -73.081223,
+        "cagr_pct": -10.437822,
+        "sharpe_ratio": -0.223804,
+        "sortino_ratio": -0.320618,
+        "max_drawdown_pct": 82.395386,
+        "calmar": -0.12668
       },
-      "n_fills": 637,
-      "n_reversals": 1,
-      "total_costs_paid": 1634.1593,
-      "final_equity": 2251.4905,
+      "n_fills": 599,
+      "n_reversals": 0,
+      "total_costs_paid": 1406.9635,
+      "final_equity": 2691.8777,
       "insolvent": false
     },
     {
@@ -3805,17 +3805,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -73.948103,
-        "cagr_pct": -10.683745,
-        "sharpe_ratio": -0.249854,
-        "sortino_ratio": -0.423359,
-        "max_drawdown_pct": 84.369338,
-        "calmar": -0.126631
+        "total_return_pct": -47.853429,
+        "cagr_pct": -5.32246,
+        "sharpe_ratio": -0.253807,
+        "sortino_ratio": -0.37136,
+        "max_drawdown_pct": 67.290393,
+        "calmar": -0.079097
       },
-      "n_fills": 1432,
-      "n_reversals": 58,
-      "total_costs_paid": 5008.4838,
-      "final_equity": 2605.1897,
+      "n_fills": 483,
+      "n_reversals": 12,
+      "total_costs_paid": 1481.1338,
+      "final_equity": 5214.6571,
       "insolvent": false
     },
     {
@@ -3841,17 +3841,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -82.226615,
-        "cagr_pct": -13.507053,
-        "sharpe_ratio": -0.339493,
-        "sortino_ratio": -0.530191,
-        "max_drawdown_pct": 88.984654,
-        "calmar": -0.151791
+        "total_return_pct": -59.748356,
+        "cagr_pct": -7.359301,
+        "sharpe_ratio": -0.248291,
+        "sortino_ratio": -0.359392,
+        "max_drawdown_pct": 73.094559,
+        "calmar": -0.100682
       },
-      "n_fills": 974,
-      "n_reversals": 6,
-      "total_costs_paid": 2501.3277,
-      "final_equity": 1777.3385,
+      "n_fills": 528,
+      "n_reversals": 2,
+      "total_costs_paid": 1507.1857,
+      "final_equity": 4025.1644,
       "insolvent": false
     },
     {
@@ -3877,17 +3877,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -74.873083,
-        "cagr_pct": -10.954558,
-        "sharpe_ratio": -0.225154,
-        "sortino_ratio": -0.333546,
-        "max_drawdown_pct": 85.743919,
-        "calmar": -0.127759
+        "total_return_pct": -56.992779,
+        "cagr_pct": -6.842575,
+        "sharpe_ratio": -0.12229,
+        "sortino_ratio": -0.177162,
+        "max_drawdown_pct": 72.888963,
+        "calmar": -0.093877
       },
-      "n_fills": 752,
-      "n_reversals": 1,
-      "total_costs_paid": 2151.1226,
-      "final_equity": 2512.6917,
+      "n_fills": 579,
+      "n_reversals": 0,
+      "total_costs_paid": 1812.3539,
+      "final_equity": 4300.7221,
       "insolvent": false
     },
     {
@@ -3916,7 +3916,7 @@
         "total_return_pct": -90.685028,
         "cagr_pct": -18.075981,
         "sharpe_ratio": -0.548918,
-        "sortino_ratio": -0.801453,
+        "sortino_ratio": -0.779289,
         "max_drawdown_pct": 92.311743,
         "calmar": -0.195815
       },
@@ -3949,17 +3949,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -92.97581,
-        "cagr_pct": -19.99556,
-        "sharpe_ratio": -0.654621,
-        "sortino_ratio": -0.980666,
-        "max_drawdown_pct": 93.680693,
-        "calmar": -0.213444
+        "total_return_pct": -89.000606,
+        "cagr_pct": -16.924115,
+        "sharpe_ratio": -0.628777,
+        "sortino_ratio": -0.903488,
+        "max_drawdown_pct": 90.575688,
+        "calmar": -0.186851
       },
-      "n_fills": 1165,
-      "n_reversals": 28,
-      "total_costs_paid": 1619.0948,
-      "final_equity": 702.419,
+      "n_fills": 948,
+      "n_reversals": 23,
+      "total_costs_paid": 1482.079,
+      "final_equity": 1099.9394,
       "insolvent": false
     },
     {
@@ -3985,17 +3985,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -92.15597,
-        "cagr_pct": -19.250229,
-        "sharpe_ratio": -0.601077,
-        "sortino_ratio": -0.886288,
-        "max_drawdown_pct": 93.194534,
-        "calmar": -0.20656
+        "total_return_pct": -91.187601,
+        "cagr_pct": -18.45677,
+        "sharpe_ratio": -0.611778,
+        "sortino_ratio": -0.873108,
+        "max_drawdown_pct": 91.996222,
+        "calmar": -0.200625
       },
-      "n_fills": 1076,
+      "n_fills": 1011,
       "n_reversals": 2,
-      "total_costs_paid": 1468.8082,
-      "final_equity": 784.403,
+      "total_costs_paid": 1423.4458,
+      "final_equity": 881.2399,
       "insolvent": false
     },
     {
@@ -4021,17 +4021,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -91.353889,
-        "cagr_pct": -18.587152,
-        "sharpe_ratio": -0.571225,
-        "sortino_ratio": -0.834892,
-        "max_drawdown_pct": 92.81413,
-        "calmar": -0.200262
+        "total_return_pct": -90.922277,
+        "cagr_pct": -18.253332,
+        "sharpe_ratio": -0.559528,
+        "sortino_ratio": -0.794907,
+        "max_drawdown_pct": 92.455413,
+        "calmar": -0.197428
       },
-      "n_fills": 1047,
+      "n_fills": 1035,
       "n_reversals": 0,
-      "total_costs_paid": 1453.4235,
-      "final_equity": 864.6111,
+      "total_costs_paid": 1449.6435,
+      "final_equity": 907.7723,
       "insolvent": false
     },
     {
@@ -4057,17 +4057,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -91.636447,
-        "cagr_pct": -18.814059,
-        "sharpe_ratio": -0.654407,
-        "sortino_ratio": -1.055607,
-        "max_drawdown_pct": 92.665951,
-        "calmar": -0.203031
+        "total_return_pct": -74.536211,
+        "cagr_pct": -10.854888,
+        "sharpe_ratio": -0.447764,
+        "sortino_ratio": -0.656912,
+        "max_drawdown_pct": 78.477702,
+        "calmar": -0.138318
       },
-      "n_fills": 1461,
-      "n_reversals": 39,
-      "total_costs_paid": 2269.3333,
-      "final_equity": 836.3553,
+      "n_fills": 913,
+      "n_reversals": 23,
+      "total_costs_paid": 2296.3697,
+      "final_equity": 2546.3789,
       "insolvent": false
     },
     {
@@ -4093,17 +4093,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -91.892703,
-        "cagr_pct": -19.026001,
-        "sharpe_ratio": -0.606941,
-        "sortino_ratio": -0.925871,
-        "max_drawdown_pct": 93.288382,
-        "calmar": -0.203948
+        "total_return_pct": -86.516487,
+        "cagr_pct": -15.490904,
+        "sharpe_ratio": -0.529027,
+        "sortino_ratio": -0.763382,
+        "max_drawdown_pct": 89.228998,
+        "calmar": -0.173608
       },
-      "n_fills": 1166,
-      "n_reversals": 4,
-      "total_costs_paid": 1644.4259,
-      "final_equity": 810.7297,
+      "n_fills": 997,
+      "n_reversals": 2,
+      "total_costs_paid": 1496.4452,
+      "final_equity": 1348.3513,
       "insolvent": false
     },
     {
@@ -4129,17 +4129,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -91.010947,
-        "cagr_pct": -18.320707,
-        "sharpe_ratio": -0.562778,
-        "sortino_ratio": -0.819236,
-        "max_drawdown_pct": 92.791581,
-        "calmar": -0.197439
+        "total_return_pct": -89.302753,
+        "cagr_pct": -17.118262,
+        "sharpe_ratio": -0.524871,
+        "sortino_ratio": -0.748027,
+        "max_drawdown_pct": 91.188528,
+        "calmar": -0.187724
       },
-      "n_fills": 1055,
+      "n_fills": 1027,
       "n_reversals": 0,
-      "total_costs_paid": 1527.0581,
-      "final_equity": 898.9053,
+      "total_costs_paid": 1505.2383,
+      "final_equity": 1069.7247,
       "insolvent": false
     },
     {
@@ -4168,7 +4168,7 @@
         "total_return_pct": -78.647601,
         "cagr_pct": -12.163804,
         "sharpe_ratio": -0.317218,
-        "sortino_ratio": -0.459885,
+        "sortino_ratio": -0.452868,
         "max_drawdown_pct": 84.627644,
         "calmar": -0.143733
       },
@@ -4201,17 +4201,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -83.885135,
-        "cagr_pct": -14.215852,
-        "sharpe_ratio": -0.414153,
-        "sortino_ratio": -0.613257,
-        "max_drawdown_pct": 86.07398,
-        "calmar": -0.165159
+        "total_return_pct": -77.954437,
+        "cagr_pct": -11.927773,
+        "sharpe_ratio": -0.420094,
+        "sortino_ratio": -0.603161,
+        "max_drawdown_pct": 83.705989,
+        "calmar": -0.142496
       },
-      "n_fills": 890,
-      "n_reversals": 14,
-      "total_costs_paid": 1508.3892,
-      "final_equity": 1611.4865,
+      "n_fills": 659,
+      "n_reversals": 6,
+      "total_costs_paid": 1164.7836,
+      "final_equity": 2204.5563,
       "insolvent": false
     },
     {
@@ -4237,17 +4237,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -86.501848,
-        "cagr_pct": -15.483201,
-        "sharpe_ratio": -0.453785,
-        "sortino_ratio": -0.658827,
-        "max_drawdown_pct": 88.975878,
-        "calmar": -0.174016
+        "total_return_pct": -85.624133,
+        "cagr_pct": -15.034766,
+        "sharpe_ratio": -0.492849,
+        "sortino_ratio": -0.697914,
+        "max_drawdown_pct": 88.656536,
+        "calmar": -0.169584
       },
-      "n_fills": 801,
+      "n_fills": 717,
       "n_reversals": 0,
-      "total_costs_paid": 1235.6704,
-      "final_equity": 1349.8152,
+      "total_costs_paid": 1074.7187,
+      "final_equity": 1437.5867,
       "insolvent": false
     },
     {
@@ -4273,17 +4273,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -79.276128,
-        "cagr_pct": -12.383973,
-        "sharpe_ratio": -0.328386,
-        "sortino_ratio": -0.480317,
-        "max_drawdown_pct": 84.639858,
-        "calmar": -0.146314
+        "total_return_pct": -75.484369,
+        "cagr_pct": -11.138586,
+        "sharpe_ratio": -0.287023,
+        "sortino_ratio": -0.411544,
+        "max_drawdown_pct": 81.749416,
+        "calmar": -0.136253
       },
-      "n_fills": 751,
+      "n_fills": 732,
       "n_reversals": 0,
-      "total_costs_paid": 1214.6206,
-      "final_equity": 2072.3872,
+      "total_costs_paid": 1264.9528,
+      "final_equity": 2451.5631,
       "insolvent": false
     },
     {
@@ -4309,17 +4309,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -83.302199,
-        "cagr_pct": -13.95941,
-        "sharpe_ratio": -0.445244,
-        "sortino_ratio": -0.7095,
-        "max_drawdown_pct": 87.133781,
-        "calmar": -0.160207
+        "total_return_pct": -64.091475,
+        "cagr_pct": -8.243551,
+        "sharpe_ratio": -0.402764,
+        "sortino_ratio": -0.585504,
+        "max_drawdown_pct": 71.58415,
+        "calmar": -0.115159
       },
-      "n_fills": 1365,
-      "n_reversals": 27,
-      "total_costs_paid": 2389.7502,
-      "final_equity": 1669.7801,
+      "n_fills": 635,
+      "n_reversals": 7,
+      "total_costs_paid": 1488.3452,
+      "final_equity": 3590.8525,
       "insolvent": false
     },
     {
@@ -4345,17 +4345,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -86.140744,
-        "cagr_pct": -15.295564,
-        "sharpe_ratio": -0.462038,
-        "sortino_ratio": -0.702469,
-        "max_drawdown_pct": 89.081053,
-        "calmar": -0.171704
+        "total_return_pct": -70.487329,
+        "cagr_pct": -9.743037,
+        "sharpe_ratio": -0.327882,
+        "sortino_ratio": -0.479894,
+        "max_drawdown_pct": 83.077295,
+        "calmar": -0.117277
       },
-      "n_fills": 989,
-      "n_reversals": 4,
-      "total_costs_paid": 1525.512,
-      "final_equity": 1385.9256,
+      "n_fills": 693,
+      "n_reversals": 0,
+      "total_costs_paid": 1111.9046,
+      "final_equity": 2951.2671,
       "insolvent": false
     },
     {
@@ -4381,17 +4381,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -80.795859,
-        "cagr_pct": -12.942705,
-        "sharpe_ratio": -0.356976,
-        "sortino_ratio": -0.52727,
-        "max_drawdown_pct": 86.6646,
-        "calmar": -0.149342
+        "total_return_pct": -69.771978,
+        "cagr_pct": -9.561278,
+        "sharpe_ratio": -0.242714,
+        "sortino_ratio": -0.353206,
+        "max_drawdown_pct": 79.00379,
+        "calmar": -0.121023
       },
-      "n_fills": 799,
+      "n_fills": 728,
       "n_reversals": 0,
-      "total_costs_paid": 1269.4598,
-      "final_equity": 1920.4141,
+      "total_costs_paid": 1329.7468,
+      "final_equity": 3022.8022,
       "insolvent": false
     },
     {
@@ -4420,7 +4420,7 @@
         "total_return_pct": -73.478347,
         "cagr_pct": -10.549566,
         "sharpe_ratio": -0.253915,
-        "sortino_ratio": -0.375504,
+        "sortino_ratio": -0.367962,
         "max_drawdown_pct": 78.107771,
         "calmar": -0.135064
       },
@@ -4453,17 +4453,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -75.704078,
-        "cagr_pct": -11.205758,
-        "sharpe_ratio": -0.304321,
-        "sortino_ratio": -0.462289,
-        "max_drawdown_pct": 81.943216,
-        "calmar": -0.13675
+        "total_return_pct": -72.803077,
+        "cagr_pct": -10.360451,
+        "sharpe_ratio": -0.374786,
+        "sortino_ratio": -0.536263,
+        "max_drawdown_pct": 77.835963,
+        "calmar": -0.133106
       },
-      "n_fills": 762,
-      "n_reversals": 11,
-      "total_costs_paid": 1549.8457,
-      "final_equity": 2429.5922,
+      "n_fills": 534,
+      "n_reversals": 5,
+      "total_costs_paid": 1103.5189,
+      "final_equity": 2719.6923,
       "insolvent": false
     },
     {
@@ -4489,17 +4489,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -68.54444,
-        "cagr_pct": -9.258368,
-        "sharpe_ratio": -0.208633,
-        "sortino_ratio": -0.316932,
-        "max_drawdown_pct": 74.761362,
-        "calmar": -0.123839
+        "total_return_pct": -73.018046,
+        "cagr_pct": -10.420184,
+        "sharpe_ratio": -0.296594,
+        "sortino_ratio": -0.432737,
+        "max_drawdown_pct": 78.480688,
+        "calmar": -0.132774
       },
-      "n_fills": 672,
+      "n_fills": 591,
       "n_reversals": 2,
-      "total_costs_paid": 1389.9059,
-      "final_equity": 3145.556,
+      "total_costs_paid": 1210.7588,
+      "final_equity": 2698.1954,
       "insolvent": false
     },
     {
@@ -4525,17 +4525,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -71.969738,
-        "cagr_pct": -10.13291,
-        "sharpe_ratio": -0.241752,
-        "sortino_ratio": -0.364297,
-        "max_drawdown_pct": 76.738032,
-        "calmar": -0.132045
+        "total_return_pct": -73.576746,
+        "cagr_pct": -10.577491,
+        "sharpe_ratio": -0.267072,
+        "sortino_ratio": -0.390355,
+        "max_drawdown_pct": 78.071667,
+        "calmar": -0.135484
       },
-      "n_fills": 629,
+      "n_fills": 618,
       "n_reversals": 0,
-      "total_costs_paid": 1228.6444,
-      "final_equity": 2803.0262,
+      "total_costs_paid": 1194.352,
+      "final_equity": 2642.3254,
       "insolvent": false
     },
     {
@@ -4561,17 +4561,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -75.687666,
-        "cagr_pct": -11.200721,
-        "sharpe_ratio": -0.330889,
-        "sortino_ratio": -0.543737,
-        "max_drawdown_pct": 80.867029,
-        "calmar": -0.138508
+        "total_return_pct": -46.603513,
+        "cagr_pct": -5.133896,
+        "sharpe_ratio": -0.246899,
+        "sortino_ratio": -0.368517,
+        "max_drawdown_pct": 59.830886,
+        "calmar": -0.085807
       },
-      "n_fills": 1285,
-      "n_reversals": 29,
-      "total_costs_paid": 2765.7965,
-      "final_equity": 2431.2334,
+      "n_fills": 491,
+      "n_reversals": 5,
+      "total_costs_paid": 1474.1398,
+      "final_equity": 5339.6487,
       "insolvent": false
     },
     {
@@ -4597,17 +4597,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -83.328523,
-        "cagr_pct": -13.970812,
-        "sharpe_ratio": -0.411954,
-        "sortino_ratio": -0.638826,
-        "max_drawdown_pct": 87.197614,
-        "calmar": -0.16022
+        "total_return_pct": -34.7638,
+        "cagr_pct": -3.524498,
+        "sharpe_ratio": -0.053439,
+        "sortino_ratio": -0.080908,
+        "max_drawdown_pct": 60.360126,
+        "calmar": -0.058391
       },
-      "n_fills": 908,
-      "n_reversals": 5,
-      "total_costs_paid": 1736.4577,
-      "final_equity": 1667.1477,
+      "n_fills": 554,
+      "n_reversals": 2,
+      "total_costs_paid": 1373.7256,
+      "final_equity": 6523.62,
       "insolvent": false
     },
     {
@@ -4633,17 +4633,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -72.80619,
-        "cagr_pct": -10.361313,
-        "sharpe_ratio": -0.252303,
-        "sortino_ratio": -0.382603,
-        "max_drawdown_pct": 78.972758,
-        "calmar": -0.131201
+        "total_return_pct": -52.084565,
+        "cagr_pct": -5.993056,
+        "sharpe_ratio": -0.109917,
+        "sortino_ratio": -0.164216,
+        "max_drawdown_pct": 69.042662,
+        "calmar": -0.086802
       },
-      "n_fills": 697,
+      "n_fills": 596,
       "n_reversals": 0,
-      "total_costs_paid": 1255.3474,
-      "final_equity": 2719.381,
+      "total_costs_paid": 1339.7992,
+      "final_equity": 4791.5435,
       "insolvent": false
     },
     {
@@ -4672,7 +4672,7 @@
         "total_return_pct": -94.529141,
         "cagr_pct": -21.657637,
         "sharpe_ratio": -0.485041,
-        "sortino_ratio": -0.600361,
+        "sortino_ratio": -0.64692,
         "max_drawdown_pct": 96.994222,
         "calmar": -0.223288
       },
@@ -4705,17 +4705,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -95.2858,
-        "cagr_pct": -22.631127,
-        "sharpe_ratio": -0.549893,
-        "sortino_ratio": -0.698072,
-        "max_drawdown_pct": 97.483438,
-        "calmar": -0.232154
+        "total_return_pct": -93.298412,
+        "cagr_pct": -20.310899,
+        "sharpe_ratio": -0.610209,
+        "sortino_ratio": -0.816467,
+        "max_drawdown_pct": 94.15983,
+        "calmar": -0.215707
       },
-      "n_fills": 1090,
-      "n_reversals": 36,
-      "total_costs_paid": 1192.5817,
-      "final_equity": 471.42,
+      "n_fills": 852,
+      "n_reversals": 23,
+      "total_costs_paid": 968.4284,
+      "final_equity": 670.1588,
       "insolvent": false
     },
     {
@@ -4741,17 +4741,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -95.707403,
-        "cagr_pct": -23.23761,
-        "sharpe_ratio": -0.548254,
-        "sortino_ratio": -0.683301,
-        "max_drawdown_pct": 97.202046,
-        "calmar": -0.239065
+        "total_return_pct": -94.120523,
+        "cagr_pct": -21.182175,
+        "sharpe_ratio": -0.553299,
+        "sortino_ratio": -0.741061,
+        "max_drawdown_pct": 94.919797,
+        "calmar": -0.223159
       },
-      "n_fills": 987,
-      "n_reversals": 8,
-      "total_costs_paid": 1145.1713,
-      "final_equity": 429.2597,
+      "n_fills": 897,
+      "n_reversals": 6,
+      "total_costs_paid": 1141.6173,
+      "final_equity": 587.9477,
       "insolvent": false
     },
     {
@@ -4777,17 +4777,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -94.882656,
-        "cagr_pct": -22.096001,
-        "sharpe_ratio": -0.505682,
-        "sortino_ratio": -0.634174,
-        "max_drawdown_pct": 97.155954,
-        "calmar": -0.227428
+        "total_return_pct": -93.805113,
+        "cagr_pct": -20.83544,
+        "sharpe_ratio": -0.501138,
+        "sortino_ratio": -0.681757,
+        "max_drawdown_pct": 96.557093,
+        "calmar": -0.215784
       },
-      "n_fills": 956,
-      "n_reversals": 1,
-      "total_costs_paid": 1126.0675,
-      "final_equity": 511.7344,
+      "n_fills": 934,
+      "n_reversals": 0,
+      "total_costs_paid": 1132.7386,
+      "final_equity": 619.4887,
       "insolvent": false
     },
     {
@@ -4813,17 +4813,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -94.269799,
-        "cagr_pct": -21.352257,
-        "sharpe_ratio": -0.572925,
-        "sortino_ratio": -0.804141,
-        "max_drawdown_pct": 96.410097,
-        "calmar": -0.221473
+        "total_return_pct": -86.591925,
+        "cagr_pct": -15.530722,
+        "sharpe_ratio": -0.58402,
+        "sortino_ratio": -0.757457,
+        "max_drawdown_pct": 90.146566,
+        "calmar": -0.172283
       },
-      "n_fills": 1554,
-      "n_reversals": 62,
-      "total_costs_paid": 1557.0103,
-      "final_equity": 573.0201,
+      "n_fills": 832,
+      "n_reversals": 25,
+      "total_costs_paid": 1204.7352,
+      "final_equity": 1340.8075,
       "insolvent": false
     },
     {
@@ -4849,17 +4849,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -94.467539,
-        "cagr_pct": -21.583917,
-        "sharpe_ratio": -0.535524,
-        "sortino_ratio": -0.710454,
-        "max_drawdown_pct": 96.862176,
-        "calmar": -0.222831
+        "total_return_pct": -87.766778,
+        "cagr_pct": -16.178885,
+        "sharpe_ratio": -0.420231,
+        "sortino_ratio": -0.571128,
+        "max_drawdown_pct": 91.630605,
+        "calmar": -0.176566
       },
-      "n_fills": 1128,
-      "n_reversals": 13,
-      "total_costs_paid": 1320.2727,
-      "final_equity": 553.2461,
+      "n_fills": 874,
+      "n_reversals": 6,
+      "total_costs_paid": 1267.0949,
+      "final_equity": 1223.3222,
       "insolvent": false
     },
     {
@@ -4885,17 +4885,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -93.691023,
-        "cagr_pct": -20.713992,
-        "sharpe_ratio": -0.468683,
-        "sortino_ratio": -0.591971,
-        "max_drawdown_pct": 96.596169,
-        "calmar": -0.214439
+        "total_return_pct": -92.749437,
+        "cagr_pct": -19.782112,
+        "sharpe_ratio": -0.493634,
+        "sortino_ratio": -0.669453,
+        "max_drawdown_pct": 95.246223,
+        "calmar": -0.207694
       },
-      "n_fills": 975,
-      "n_reversals": 1,
-      "total_costs_paid": 1227.5858,
-      "final_equity": 630.8977,
+      "n_fills": 913,
+      "n_reversals": 0,
+      "total_costs_paid": 1232.0175,
+      "final_equity": 725.0563,
       "insolvent": false
     },
     {
@@ -4924,7 +4924,7 @@
         "total_return_pct": -84.532286,
         "cagr_pct": -14.510693,
         "sharpe_ratio": -0.251726,
-        "sortino_ratio": -0.344844,
+        "sortino_ratio": -0.357522,
         "max_drawdown_pct": 91.28308,
         "calmar": -0.158964
       },
@@ -4957,17 +4957,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -85.02148,
-        "cagr_pct": -14.741166,
-        "sharpe_ratio": -0.274487,
-        "sortino_ratio": -0.383396,
-        "max_drawdown_pct": 90.038327,
-        "calmar": -0.163721
+        "total_return_pct": -87.269114,
+        "cagr_pct": -15.897651,
+        "sharpe_ratio": -0.495881,
+        "sortino_ratio": -0.697237,
+        "max_drawdown_pct": 88.332778,
+        "calmar": -0.179975
       },
-      "n_fills": 918,
-      "n_reversals": 26,
-      "total_costs_paid": 1255.1056,
-      "final_equity": 1497.852,
+      "n_fills": 632,
+      "n_reversals": 15,
+      "total_costs_paid": 933.8815,
+      "final_equity": 1273.0886,
       "insolvent": false
     },
     {
@@ -4993,17 +4993,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -88.421127,
-        "cagr_pct": -16.565058,
-        "sharpe_ratio": -0.324241,
-        "sortino_ratio": -0.442569,
-        "max_drawdown_pct": 92.435834,
-        "calmar": -0.179206
+        "total_return_pct": -83.29048,
+        "cagr_pct": -13.954339,
+        "sharpe_ratio": -0.300514,
+        "sortino_ratio": -0.424857,
+        "max_drawdown_pct": 88.78329,
+        "calmar": -0.157173
       },
-      "n_fills": 807,
-      "n_reversals": 5,
-      "total_costs_paid": 1053.5489,
-      "final_equity": 1157.8873,
+      "n_fills": 685,
+      "n_reversals": 3,
+      "total_costs_paid": 950.8619,
+      "final_equity": 1670.952,
       "insolvent": false
     },
     {
@@ -5029,17 +5029,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -84.275269,
-        "cagr_pct": -14.392268,
-        "sharpe_ratio": -0.2482,
-        "sortino_ratio": -0.338014,
-        "max_drawdown_pct": 90.627634,
-        "calmar": -0.158807
+        "total_return_pct": -81.323694,
+        "cagr_pct": -13.146276,
+        "sharpe_ratio": -0.231219,
+        "sortino_ratio": -0.333704,
+        "max_drawdown_pct": 89.053381,
+        "calmar": -0.147622
       },
-      "n_fills": 750,
+      "n_fills": 722,
       "n_reversals": 0,
-      "total_costs_paid": 993.7608,
-      "final_equity": 1572.4731,
+      "total_costs_paid": 952.2484,
+      "final_equity": 1867.6306,
       "insolvent": false
     },
     {
@@ -5065,17 +5065,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -83.503293,
-        "cagr_pct": -14.046935,
-        "sharpe_ratio": -0.308753,
-        "sortino_ratio": -0.490235,
-        "max_drawdown_pct": 88.867212,
-        "calmar": -0.158067
+        "total_return_pct": -61.329142,
+        "cagr_pct": -7.670552,
+        "sharpe_ratio": -0.330311,
+        "sortino_ratio": -0.458191,
+        "max_drawdown_pct": 72.677259,
+        "calmar": -0.105543
       },
-      "n_fills": 1494,
-      "n_reversals": 53,
-      "total_costs_paid": 2046.1546,
-      "final_equity": 1649.6707,
+      "n_fills": 579,
+      "n_reversals": 15,
+      "total_costs_paid": 1317.8627,
+      "final_equity": 3867.0858,
       "insolvent": false
     },
     {
@@ -5101,17 +5101,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -87.516554,
-        "cagr_pct": -16.036198,
-        "sharpe_ratio": -0.33764,
-        "sortino_ratio": -0.501683,
-        "max_drawdown_pct": 92.317198,
-        "calmar": -0.173708
+        "total_return_pct": -77.499826,
+        "cagr_pct": -11.776636,
+        "sharpe_ratio": -0.317222,
+        "sortino_ratio": -0.456861,
+        "max_drawdown_pct": 88.505494,
+        "calmar": -0.133061
       },
-      "n_fills": 1055,
-      "n_reversals": 11,
-      "total_costs_paid": 1258.3357,
-      "final_equity": 1248.3446,
+      "n_fills": 649,
+      "n_reversals": 3,
+      "total_costs_paid": 949.5498,
+      "final_equity": 2250.0174,
       "insolvent": false
     },
     {
@@ -5137,17 +5137,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -85.193387,
-        "cagr_pct": -14.823796,
-        "sharpe_ratio": -0.266232,
-        "sortino_ratio": -0.364135,
-        "max_drawdown_pct": 89.830924,
-        "calmar": -0.165019
+        "total_return_pct": -83.637844,
+        "cagr_pct": -14.106044,
+        "sharpe_ratio": -0.309918,
+        "sortino_ratio": -0.441723,
+        "max_drawdown_pct": 90.572567,
+        "calmar": -0.155743
       },
-      "n_fills": 822,
-      "n_reversals": 1,
-      "total_costs_paid": 1134.689,
-      "final_equity": 1480.6613,
+      "n_fills": 700,
+      "n_reversals": 0,
+      "total_costs_paid": 910.7828,
+      "final_equity": 1636.2156,
       "insolvent": false
     },
     {
@@ -5176,7 +5176,7 @@
         "total_return_pct": -66.253182,
         "cagr_pct": -8.720856,
         "sharpe_ratio": -0.078206,
-        "sortino_ratio": -0.104891,
+        "sortino_ratio": -0.111178,
         "max_drawdown_pct": 88.965037,
         "calmar": -0.098026
       },
@@ -5209,17 +5209,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -75.632498,
-        "cagr_pct": -11.183813,
-        "sharpe_ratio": -0.161768,
-        "sortino_ratio": -0.219953,
-        "max_drawdown_pct": 89.657458,
-        "calmar": -0.124739
+        "total_return_pct": -46.058031,
+        "cagr_pct": -5.052868,
+        "sharpe_ratio": -0.040767,
+        "sortino_ratio": -0.059914,
+        "max_drawdown_pct": 74.951527,
+        "calmar": -0.067415
       },
-      "n_fills": 789,
-      "n_reversals": 26,
-      "total_costs_paid": 1525.7107,
-      "final_equity": 2436.7502,
+      "n_fills": 487,
+      "n_reversals": 12,
+      "total_costs_paid": 1142.395,
+      "final_equity": 5394.1969,
       "insolvent": false
     },
     {
@@ -5245,17 +5245,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -77.764108,
-        "cagr_pct": -11.864153,
-        "sharpe_ratio": -0.176095,
-        "sortino_ratio": -0.234263,
-        "max_drawdown_pct": 89.946542,
-        "calmar": -0.131902
+        "total_return_pct": -67.197805,
+        "cagr_pct": -8.938281,
+        "sharpe_ratio": -0.138828,
+        "sortino_ratio": -0.20047,
+        "max_drawdown_pct": 84.886393,
+        "calmar": -0.105297
       },
-      "n_fills": 677,
-      "n_reversals": 7,
-      "total_costs_paid": 1244.8136,
-      "final_equity": 2223.5892,
+      "n_fills": 542,
+      "n_reversals": 3,
+      "total_costs_paid": 980.5664,
+      "final_equity": 3280.2195,
       "insolvent": false
     },
     {
@@ -5281,17 +5281,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -71.256499,
-        "cagr_pct": -9.94303,
-        "sharpe_ratio": -0.116665,
-        "sortino_ratio": -0.156128,
-        "max_drawdown_pct": 90.33954,
-        "calmar": -0.110063
+        "total_return_pct": -73.801048,
+        "cagr_pct": -10.641504,
+        "sharpe_ratio": -0.152896,
+        "sortino_ratio": -0.217109,
+        "max_drawdown_pct": 91.442379,
+        "calmar": -0.116374
       },
-      "n_fills": 617,
+      "n_fills": 576,
       "n_reversals": 0,
-      "total_costs_paid": 1096.8199,
-      "final_equity": 2874.3501,
+      "total_costs_paid": 949.521,
+      "final_equity": 2619.8952,
       "insolvent": false
     },
     {
@@ -5317,17 +5317,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -66.497953,
-        "cagr_pct": -8.776655,
-        "sharpe_ratio": -0.124574,
-        "sortino_ratio": -0.191049,
-        "max_drawdown_pct": 86.02035,
-        "calmar": -0.10203
+        "total_return_pct": -55.591796,
+        "cagr_pct": -6.59139,
+        "sharpe_ratio": -0.302288,
+        "sortino_ratio": -0.402924,
+        "max_drawdown_pct": 68.382662,
+        "calmar": -0.09639
       },
-      "n_fills": 1418,
-      "n_reversals": 49,
-      "total_costs_paid": 2776.3778,
-      "final_equity": 3350.2047,
+      "n_fills": 442,
+      "n_reversals": 13,
+      "total_costs_paid": 1087.3723,
+      "final_equity": 4440.8204,
       "insolvent": false
     },
     {
@@ -5353,17 +5353,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -71.937639,
-        "cagr_pct": -10.12427,
-        "sharpe_ratio": -0.13957,
-        "sortino_ratio": -0.203256,
-        "max_drawdown_pct": 87.511092,
-        "calmar": -0.115691
+        "total_return_pct": -78.729093,
+        "cagr_pct": -12.192012,
+        "sharpe_ratio": -0.42984,
+        "sortino_ratio": -0.575775,
+        "max_drawdown_pct": 87.58281,
+        "calmar": -0.139206
       },
-      "n_fills": 990,
-      "n_reversals": 13,
-      "total_costs_paid": 1707.2802,
-      "final_equity": 2806.2361,
+      "n_fills": 506,
+      "n_reversals": 3,
+      "total_costs_paid": 908.4074,
+      "final_equity": 2127.0907,
       "insolvent": false
     },
     {
@@ -5389,17 +5389,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -72.824605,
-        "cagr_pct": -10.366414,
-        "sharpe_ratio": -0.126752,
-        "sortino_ratio": -0.168532,
-        "max_drawdown_pct": 89.111122,
-        "calmar": -0.116331
+        "total_return_pct": -77.321966,
+        "cagr_pct": -11.718266,
+        "sharpe_ratio": -0.254975,
+        "sortino_ratio": -0.34569,
+        "max_drawdown_pct": 92.439523,
+        "calmar": -0.126767
       },
-      "n_fills": 725,
-      "n_reversals": 1,
-      "total_costs_paid": 1337.6535,
-      "final_equity": 2717.5395,
+      "n_fills": 556,
+      "n_reversals": 0,
+      "total_costs_paid": 1020.5887,
+      "final_equity": 2267.8034,
       "insolvent": false
     },
     {
@@ -5428,7 +5428,7 @@
         "total_return_pct": -87.055546,
         "cagr_pct": -15.78004,
         "sharpe_ratio": -0.53368,
-        "sortino_ratio": -0.726818,
+        "sortino_ratio": -0.727546,
         "max_drawdown_pct": 90.405101,
         "calmar": -0.174548
       },
@@ -5461,17 +5461,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -82.858489,
-        "cagr_pct": -13.769655,
-        "sharpe_ratio": -0.454097,
-        "sortino_ratio": -0.633321,
-        "max_drawdown_pct": 87.889399,
-        "calmar": -0.15667
+        "total_return_pct": -79.329451,
+        "cagr_pct": -12.402932,
+        "sharpe_ratio": -0.446442,
+        "sortino_ratio": -0.621794,
+        "max_drawdown_pct": 87.130433,
+        "calmar": -0.142349
       },
-      "n_fills": 1080,
-      "n_reversals": 21,
-      "total_costs_paid": 1877.9772,
-      "final_equity": 1714.1511,
+      "n_fills": 956,
+      "n_reversals": 20,
+      "total_costs_paid": 1498.287,
+      "final_equity": 2067.0549,
       "insolvent": false
     },
     {
@@ -5497,17 +5497,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -88.47656,
-        "cagr_pct": -16.598684,
-        "sharpe_ratio": -0.577707,
-        "sortino_ratio": -0.794156,
-        "max_drawdown_pct": 91.161906,
-        "calmar": -0.182079
+        "total_return_pct": -85.458449,
+        "cagr_pct": -14.952941,
+        "sharpe_ratio": -0.510494,
+        "sortino_ratio": -0.700313,
+        "max_drawdown_pct": 89.589173,
+        "calmar": -0.166906
       },
-      "n_fills": 1032,
+      "n_fills": 997,
       "n_reversals": 1,
-      "total_costs_paid": 1618.7708,
-      "final_equity": 1152.344,
+      "total_costs_paid": 1575.9315,
+      "final_equity": 1454.1551,
       "insolvent": false
     },
     {
@@ -5533,17 +5533,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -87.086456,
-        "cagr_pct": -15.796951,
-        "sharpe_ratio": -0.536476,
-        "sortino_ratio": -0.732556,
-        "max_drawdown_pct": 90.575649,
-        "calmar": -0.174406
+        "total_return_pct": -86.872743,
+        "cagr_pct": -15.680773,
+        "sharpe_ratio": -0.531206,
+        "sortino_ratio": -0.72468,
+        "max_drawdown_pct": 90.41968,
+        "calmar": -0.173422
       },
-      "n_fills": 1027,
+      "n_fills": 1025,
       "n_reversals": 0,
-      "total_costs_paid": 1615.5314,
-      "final_equity": 1291.3544,
+      "total_costs_paid": 1616.3253,
+      "final_equity": 1312.7257,
       "insolvent": false
     },
     {
@@ -5569,17 +5569,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -87.798773,
-        "cagr_pct": -16.197323,
-        "sharpe_ratio": -0.59827,
-        "sortino_ratio": -0.890906,
-        "max_drawdown_pct": 90.437483,
-        "calmar": -0.1791
+        "total_return_pct": -68.409828,
+        "cagr_pct": -9.225813,
+        "sharpe_ratio": -0.395075,
+        "sortino_ratio": -0.561633,
+        "max_drawdown_pct": 80.720983,
+        "calmar": -0.114293
       },
-      "n_fills": 1373,
-      "n_reversals": 30,
-      "total_costs_paid": 2519.0511,
-      "final_equity": 1220.1227,
+      "n_fills": 912,
+      "n_reversals": 20,
+      "total_costs_paid": 1856.7089,
+      "final_equity": 3159.0172,
       "insolvent": false
     },
     {
@@ -5605,17 +5605,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -91.094824,
-        "cagr_pct": -18.385002,
-        "sharpe_ratio": -0.678417,
-        "sortino_ratio": -0.970975,
-        "max_drawdown_pct": 93.189117,
-        "calmar": -0.197287
+        "total_return_pct": -83.998782,
+        "cagr_pct": -14.266835,
+        "sharpe_ratio": -0.546246,
+        "sortino_ratio": -0.753288,
+        "max_drawdown_pct": 89.217831,
+        "calmar": -0.15991
       },
-      "n_fills": 1126,
-      "n_reversals": 5,
-      "total_costs_paid": 1689.9543,
-      "final_equity": 890.5176,
+      "n_fills": 978,
+      "n_reversals": 1,
+      "total_costs_paid": 1573.7368,
+      "final_equity": 1600.1218,
       "insolvent": false
     },
     {
@@ -5641,17 +5641,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -89.080547,
-        "cagr_pct": -16.975002,
-        "sharpe_ratio": -0.594276,
-        "sortino_ratio": -0.812,
-        "max_drawdown_pct": 92.138054,
-        "calmar": -0.184234
+        "total_return_pct": -88.147207,
+        "cagr_pct": -16.401028,
+        "sharpe_ratio": -0.594951,
+        "sortino_ratio": -0.807794,
+        "max_drawdown_pct": 91.466055,
+        "calmar": -0.179313
       },
-      "n_fills": 1049,
+      "n_fills": 1018,
       "n_reversals": 0,
-      "total_costs_paid": 1579.1645,
-      "final_equity": 1091.9453,
+      "total_costs_paid": 1502.5941,
+      "final_equity": 1185.2793,
       "insolvent": false
     },
     {
@@ -5680,7 +5680,7 @@
         "total_return_pct": -88.824633,
         "cagr_pct": -16.813282,
         "sharpe_ratio": -0.577552,
-        "sortino_ratio": -0.810556,
+        "sortino_ratio": -0.801737,
         "max_drawdown_pct": 93.843875,
         "calmar": -0.179162
       },
@@ -5713,17 +5713,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -90.373803,
-        "cagr_pct": -17.849503,
-        "sharpe_ratio": -0.640038,
-        "sortino_ratio": -0.923029,
-        "max_drawdown_pct": 93.88641,
-        "calmar": -0.190118
+        "total_return_pct": -79.779889,
+        "cagr_pct": -12.564899,
+        "sharpe_ratio": -0.515629,
+        "sortino_ratio": -0.713416,
+        "max_drawdown_pct": 86.432939,
+        "calmar": -0.145372
       },
-      "n_fills": 914,
-      "n_reversals": 12,
-      "total_costs_paid": 1314.9613,
-      "final_equity": 962.6197,
+      "n_fills": 694,
+      "n_reversals": 6,
+      "total_costs_paid": 1163.3015,
+      "final_equity": 2022.0111,
       "insolvent": false
     },
     {
@@ -5749,17 +5749,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -89.448577,
-        "cagr_pct": -17.213766,
-        "sharpe_ratio": -0.602905,
-        "sortino_ratio": -0.854792,
-        "max_drawdown_pct": 94.282181,
-        "calmar": -0.182577
+        "total_return_pct": -83.733007,
+        "cagr_pct": -14.14812,
+        "sharpe_ratio": -0.485234,
+        "sortino_ratio": -0.681523,
+        "max_drawdown_pct": 91.751025,
+        "calmar": -0.154201
       },
-      "n_fills": 820,
+      "n_fills": 746,
       "n_reversals": 1,
-      "total_costs_paid": 1150.0652,
-      "final_equity": 1055.1423,
+      "total_costs_paid": 1129.1162,
+      "final_equity": 1626.6993,
       "insolvent": false
     },
     {
@@ -5785,17 +5785,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -88.753898,
-        "cagr_pct": -16.769181,
-        "sharpe_ratio": -0.576824,
-        "sortino_ratio": -0.810093,
-        "max_drawdown_pct": 93.709107,
-        "calmar": -0.178949
+        "total_return_pct": -87.382455,
+        "cagr_pct": -15.960804,
+        "sharpe_ratio": -0.542656,
+        "sortino_ratio": -0.755007,
+        "max_drawdown_pct": 93.122799,
+        "calmar": -0.171395
       },
-      "n_fills": 788,
+      "n_fills": 776,
       "n_reversals": 0,
-      "total_costs_paid": 1109.0314,
-      "final_equity": 1124.6102,
+      "total_costs_paid": 1109.8159,
+      "final_equity": 1261.7545,
       "insolvent": false
     },
     {
@@ -5821,17 +5821,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -91.246653,
-        "cagr_pct": -18.502811,
-        "sharpe_ratio": -0.714357,
-        "sortino_ratio": -1.121007,
-        "max_drawdown_pct": 94.331847,
-        "calmar": -0.196146
+        "total_return_pct": -64.852267,
+        "cagr_pct": -8.408457,
+        "sharpe_ratio": -0.434007,
+        "sortino_ratio": -0.623766,
+        "max_drawdown_pct": 77.159546,
+        "calmar": -0.108975
       },
-      "n_fills": 1311,
-      "n_reversals": 24,
-      "total_costs_paid": 2338.0849,
-      "final_equity": 875.3347,
+      "n_fills": 644,
+      "n_reversals": 6,
+      "total_costs_paid": 1526.8184,
+      "final_equity": 3514.7733,
       "insolvent": false
     },
     {
@@ -5857,17 +5857,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -91.361137,
-        "cagr_pct": -18.592887,
-        "sharpe_ratio": -0.69078,
-        "sortino_ratio": -1.020828,
-        "max_drawdown_pct": 95.149272,
-        "calmar": -0.195408
+        "total_return_pct": -83.523116,
+        "cagr_pct": -14.055615,
+        "sharpe_ratio": -0.620728,
+        "sortino_ratio": -0.860886,
+        "max_drawdown_pct": 89.165089,
+        "calmar": -0.157636
       },
-      "n_fills": 980,
-      "n_reversals": 5,
-      "total_costs_paid": 1328.1281,
-      "final_equity": 863.8863,
+      "n_fills": 712,
+      "n_reversals": 1,
+      "total_costs_paid": 1154.316,
+      "final_equity": 1647.6884,
       "insolvent": false
     },
     {
@@ -5893,17 +5893,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -89.852227,
-        "cagr_pct": -17.484575,
-        "sharpe_ratio": -0.622557,
-        "sortino_ratio": -0.87707,
-        "max_drawdown_pct": 94.284163,
-        "calmar": -0.185446
+        "total_return_pct": -86.298067,
+        "cagr_pct": -15.376755,
+        "sharpe_ratio": -0.576859,
+        "sortino_ratio": -0.801754,
+        "max_drawdown_pct": 92.319932,
+        "calmar": -0.166559
       },
-      "n_fills": 826,
+      "n_fills": 756,
       "n_reversals": 0,
-      "total_costs_paid": 1152.509,
-      "final_equity": 1014.7773,
+      "total_costs_paid": 1109.0855,
+      "final_equity": 1370.1933,
       "insolvent": false
     },
     {
@@ -5932,7 +5932,7 @@
         "total_return_pct": -90.781498,
         "cagr_pct": -18.14759,
         "sharpe_ratio": -0.641993,
-        "sortino_ratio": -0.898928,
+        "sortino_ratio": -0.888989,
         "max_drawdown_pct": 94.972573,
         "calmar": -0.191082
       },
@@ -5965,17 +5965,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -90.772833,
-        "cagr_pct": -18.14113,
-        "sharpe_ratio": -0.660221,
-        "sortino_ratio": -0.954353,
-        "max_drawdown_pct": 94.856436,
-        "calmar": -0.191248
+        "total_return_pct": -77.632132,
+        "cagr_pct": -11.820331,
+        "sharpe_ratio": -0.451618,
+        "sortino_ratio": -0.639077,
+        "max_drawdown_pct": 87.007646,
+        "calmar": -0.135854
       },
-      "n_fills": 830,
-      "n_reversals": 12,
-      "total_costs_paid": 1226.7428,
-      "final_equity": 922.7167,
+      "n_fills": 605,
+      "n_reversals": 8,
+      "total_costs_paid": 1064.0808,
+      "final_equity": 2236.7868,
       "insolvent": false
     },
     {
@@ -6001,17 +6001,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -91.157791,
-        "cagr_pct": -18.433636,
-        "sharpe_ratio": -0.66395,
-        "sortino_ratio": -0.943599,
-        "max_drawdown_pct": 95.239808,
-        "calmar": -0.19355
+        "total_return_pct": -90.405061,
+        "cagr_pct": -17.871943,
+        "sharpe_ratio": -0.693299,
+        "sortino_ratio": -0.963054,
+        "max_drawdown_pct": 94.117097,
+        "calmar": -0.189891
       },
-      "n_fills": 744,
+      "n_fills": 662,
       "n_reversals": 1,
-      "total_costs_paid": 1008.6818,
-      "final_equity": 884.2209,
+      "total_costs_paid": 912.0725,
+      "final_equity": 959.4939,
       "insolvent": false
     },
     {
@@ -6037,17 +6037,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -91.067411,
-        "cagr_pct": -18.363929,
-        "sharpe_ratio": -0.652213,
-        "sortino_ratio": -0.912064,
-        "max_drawdown_pct": 95.128499,
-        "calmar": -0.193043
+        "total_return_pct": -91.252735,
+        "cagr_pct": -18.507569,
+        "sharpe_ratio": -0.666292,
+        "sortino_ratio": -0.919215,
+        "max_drawdown_pct": 95.229568,
+        "calmar": -0.194347
       },
-      "n_fills": 701,
+      "n_fills": 691,
       "n_reversals": 0,
-      "total_costs_paid": 895.3628,
-      "final_equity": 893.2589,
+      "total_costs_paid": 892.922,
+      "final_equity": 874.7265,
       "insolvent": false
     },
     {
@@ -6073,17 +6073,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -92.638986,
-        "cagr_pct": -19.680173,
-        "sharpe_ratio": -0.782212,
-        "sortino_ratio": -1.227594,
-        "max_drawdown_pct": 95.386542,
-        "calmar": -0.20632
+        "total_return_pct": -67.319205,
+        "cagr_pct": -8.966639,
+        "sharpe_ratio": -0.505946,
+        "sortino_ratio": -0.710873,
+        "max_drawdown_pct": 75.90524,
+        "calmar": -0.118129
       },
-      "n_fills": 1267,
-      "n_reversals": 23,
-      "total_costs_paid": 2008.585,
-      "final_equity": 736.1014,
+      "n_fills": 559,
+      "n_reversals": 8,
+      "total_costs_paid": 1335.3447,
+      "final_equity": 3268.0795,
       "insolvent": false
     },
     {
@@ -6109,17 +6109,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -93.073914,
-        "cagr_pct": -20.090027,
-        "sharpe_ratio": -0.771089,
-        "sortino_ratio": -1.129074,
-        "max_drawdown_pct": 96.064277,
-        "calmar": -0.209131
+        "total_return_pct": -86.766684,
+        "cagr_pct": -15.62376,
+        "sharpe_ratio": -0.745362,
+        "sortino_ratio": -1.015663,
+        "max_drawdown_pct": 90.345296,
+        "calmar": -0.172934
       },
-      "n_fills": 930,
-      "n_reversals": 5,
-      "total_costs_paid": 1229.9425,
-      "final_equity": 692.6086,
+      "n_fills": 615,
+      "n_reversals": 1,
+      "total_costs_paid": 980.8126,
+      "final_equity": 1323.3316,
       "insolvent": false
     },
     {
@@ -6145,17 +6145,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -92.318822,
-        "cagr_pct": -19.39241,
-        "sharpe_ratio": -0.715807,
-        "sortino_ratio": -0.999274,
-        "max_drawdown_pct": 95.865294,
-        "calmar": -0.202288
+        "total_return_pct": -90.516824,
+        "cagr_pct": -17.952733,
+        "sharpe_ratio": -0.70901,
+        "sortino_ratio": -0.975866,
+        "max_drawdown_pct": 94.353526,
+        "calmar": -0.190271
       },
-      "n_fills": 750,
+      "n_fills": 675,
       "n_reversals": 0,
-      "total_costs_paid": 945.8585,
-      "final_equity": 768.1178,
+      "total_costs_paid": 930.2707,
+      "final_equity": 948.3176,
       "insolvent": false
     },
     {
@@ -6184,7 +6184,7 @@
         "total_return_pct": -70.665449,
         "cagr_pct": -9.788922,
         "sharpe_ratio": -0.000677,
-        "sortino_ratio": -0.000935,
+        "sortino_ratio": -0.000945,
         "max_drawdown_pct": 81.98014,
         "calmar": -0.119406
       },
@@ -6217,17 +6217,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -52.416297,
-        "cagr_pct": -6.0479,
-        "sharpe_ratio": 0.069853,
-        "sortino_ratio": 0.103403,
-        "max_drawdown_pct": 80.148995,
-        "calmar": -0.075458
+        "total_return_pct": -9.700391,
+        "cagr_pct": -0.853449,
+        "sharpe_ratio": 0.147412,
+        "sortino_ratio": 0.214127,
+        "max_drawdown_pct": 66.747306,
+        "calmar": -0.012786
       },
-      "n_fills": 1167,
-      "n_reversals": 82,
-      "total_costs_paid": 4209.6532,
-      "final_equity": 4758.3703,
+      "n_fills": 799,
+      "n_reversals": 51,
+      "total_costs_paid": 3806.511,
+      "final_equity": 9029.9609,
       "insolvent": false
     },
     {
@@ -6253,17 +6253,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -38.112941,
-        "cagr_pct": -3.95066,
-        "sharpe_ratio": 0.127625,
-        "sortino_ratio": 0.186285,
-        "max_drawdown_pct": 76.106768,
-        "calmar": -0.051909
+        "total_return_pct": 33.756845,
+        "cagr_pct": 2.473258,
+        "sharpe_ratio": 0.25985,
+        "sortino_ratio": 0.37954,
+        "max_drawdown_pct": 62.521721,
+        "calmar": 0.039558
       },
-      "n_fills": 1029,
-      "n_reversals": 16,
-      "total_costs_paid": 3925.3424,
-      "final_equity": 6188.7059,
+      "n_fills": 867,
+      "n_reversals": 13,
+      "total_costs_paid": 4729.6272,
+      "final_equity": 13375.6845,
       "insolvent": false
     },
     {
@@ -6289,17 +6289,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -60.917523,
-        "cagr_pct": -7.588399,
-        "sharpe_ratio": 0.043523,
-        "sortino_ratio": 0.063023,
-        "max_drawdown_pct": 79.985499,
-        "calmar": -0.094872
+        "total_return_pct": -35.365319,
+        "cagr_pct": -3.599539,
+        "sharpe_ratio": 0.129905,
+        "sortino_ratio": 0.185889,
+        "max_drawdown_pct": 73.04217,
+        "calmar": -0.04928
       },
-      "n_fills": 966,
+      "n_fills": 902,
       "n_reversals": 3,
-      "total_costs_paid": 3256.4226,
-      "final_equity": 3908.2477,
+      "total_costs_paid": 3839.4232,
+      "final_equity": 6463.4681,
       "insolvent": false
     },
     {
@@ -6325,17 +6325,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": 46.485473,
-        "cagr_pct": 3.258721,
-        "sharpe_ratio": 0.280118,
-        "sortino_ratio": 0.472446,
-        "max_drawdown_pct": 65.626834,
-        "calmar": 0.049655
+        "total_return_pct": 25.429904,
+        "cagr_pct": 1.921473,
+        "sharpe_ratio": 0.199747,
+        "sortino_ratio": 0.306317,
+        "max_drawdown_pct": 60.858443,
+        "calmar": 0.031573
       },
-      "n_fills": 1906,
-      "n_reversals": 142,
-      "total_costs_paid": 14420.1904,
-      "final_equity": 14648.5473,
+      "n_fills": 753,
+      "n_reversals": 51,
+      "total_costs_paid": 4584.7003,
+      "final_equity": 12542.9904,
       "insolvent": false
     },
     {
@@ -6361,17 +6361,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -43.699695,
-        "cagr_pct": -4.710971,
-        "sharpe_ratio": 0.095526,
-        "sortino_ratio": 0.145323,
-        "max_drawdown_pct": 73.271015,
-        "calmar": -0.064295
+        "total_return_pct": 31.058378,
+        "cagr_pct": 2.297976,
+        "sharpe_ratio": 0.230661,
+        "sortino_ratio": 0.343164,
+        "max_drawdown_pct": 71.134768,
+        "calmar": 0.032305
       },
-      "n_fills": 1331,
-      "n_reversals": 30,
-      "total_costs_paid": 5291.5894,
-      "final_equity": 5630.0305,
+      "n_fills": 828,
+      "n_reversals": 14,
+      "total_costs_paid": 5848.7253,
+      "final_equity": 13105.8378,
       "insolvent": false
     },
     {
@@ -6397,17 +6397,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -53.273489,
-        "cagr_pct": -6.191256,
-        "sharpe_ratio": 0.073149,
-        "sortino_ratio": 0.107778,
-        "max_drawdown_pct": 75.221381,
-        "calmar": -0.082307
+        "total_return_pct": -57.40988,
+        "cagr_pct": -6.918806,
+        "sharpe_ratio": 0.010037,
+        "sortino_ratio": 0.014321,
+        "max_drawdown_pct": 80.702598,
+        "calmar": -0.085732
       },
-      "n_fills": 1052,
-      "n_reversals": 6,
-      "total_costs_paid": 3864.167,
-      "final_equity": 4672.6511,
+      "n_fills": 876,
+      "n_reversals": 3,
+      "total_costs_paid": 2994.157,
+      "final_equity": 4259.012,
       "insolvent": false
     },
     {
@@ -6436,7 +6436,7 @@
         "total_return_pct": -93.179065,
         "cagr_pct": -20.192651,
         "sharpe_ratio": -0.271217,
-        "sortino_ratio": -0.372024,
+        "sortino_ratio": -0.375174,
         "max_drawdown_pct": 94.059233,
         "calmar": -0.21468
       },
@@ -6469,17 +6469,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -87.130882,
-        "cagr_pct": -15.821323,
-        "sharpe_ratio": -0.190694,
-        "sortino_ratio": -0.288687,
-        "max_drawdown_pct": 89.888926,
-        "calmar": -0.17601
+        "total_return_pct": -7.882104,
+        "cagr_pct": -0.687275,
+        "sharpe_ratio": 0.138792,
+        "sortino_ratio": 0.208389,
+        "max_drawdown_pct": 64.370643,
+        "calmar": -0.010677
       },
-      "n_fills": 1083,
-      "n_reversals": 74,
-      "total_costs_paid": 1597.3067,
-      "final_equity": 1286.9118,
+      "n_fills": 605,
+      "n_reversals": 37,
+      "total_costs_paid": 2299.9144,
+      "final_equity": 9211.7896,
       "insolvent": false
     },
     {
@@ -6505,17 +6505,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -84.731337,
-        "cagr_pct": -14.603655,
-        "sharpe_ratio": -0.148312,
-        "sortino_ratio": -0.217104,
-        "max_drawdown_pct": 88.693309,
-        "calmar": -0.164653
+        "total_return_pct": -42.759041,
+        "cagr_pct": -4.578249,
+        "sharpe_ratio": 0.058081,
+        "sortino_ratio": 0.08444,
+        "max_drawdown_pct": 65.75137,
+        "calmar": -0.06963
       },
-      "n_fills": 920,
-      "n_reversals": 13,
-      "total_costs_paid": 1171.6983,
-      "final_equity": 1526.8663,
+      "n_fills": 674,
+      "n_reversals": 10,
+      "total_costs_paid": 1714.9273,
+      "final_equity": 5724.0959,
       "insolvent": false
     },
     {
@@ -6541,17 +6541,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -85.625634,
-        "cagr_pct": -15.035511,
-        "sharpe_ratio": -0.151781,
-        "sortino_ratio": -0.221818,
-        "max_drawdown_pct": 90.105715,
-        "calmar": -0.166865
+        "total_return_pct": -83.302059,
+        "cagr_pct": -13.959349,
+        "sharpe_ratio": -0.175694,
+        "sortino_ratio": -0.251393,
+        "max_drawdown_pct": 86.51491,
+        "calmar": -0.161352
       },
-      "n_fills": 827,
+      "n_fills": 730,
       "n_reversals": 1,
-      "total_costs_paid": 922.8344,
-      "final_equity": 1437.4366,
+      "total_costs_paid": 1041.7089,
+      "final_equity": 1669.7941,
       "insolvent": false
     },
     {
@@ -6577,17 +6577,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -77.574788,
-        "cagr_pct": -11.801363,
-        "sharpe_ratio": -0.112741,
-        "sortino_ratio": -0.191392,
-        "max_drawdown_pct": 78.191706,
-        "calmar": -0.150929
+        "total_return_pct": -46.558566,
+        "cagr_pct": -5.127191,
+        "sharpe_ratio": -0.143229,
+        "sortino_ratio": -0.216159,
+        "max_drawdown_pct": 65.923429,
+        "calmar": -0.077775
       },
-      "n_fills": 1927,
-      "n_reversals": 147,
-      "total_costs_paid": 4327.1503,
-      "final_equity": 2242.5212,
+      "n_fills": 572,
+      "n_reversals": 38,
+      "total_costs_paid": 2036.569,
+      "final_equity": 5344.1434,
       "insolvent": false
     },
     {
@@ -6613,17 +6613,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -79.358772,
-        "cagr_pct": -12.413377,
-        "sharpe_ratio": -0.109551,
-        "sortino_ratio": -0.166886,
-        "max_drawdown_pct": 89.399833,
-        "calmar": -0.138852
+        "total_return_pct": -30.620633,
+        "cagr_pct": -3.024205,
+        "sharpe_ratio": 0.036075,
+        "sortino_ratio": 0.05425,
+        "max_drawdown_pct": 61.56308,
+        "calmar": -0.049124
       },
-      "n_fills": 1325,
-      "n_reversals": 29,
-      "total_costs_paid": 1873.4477,
-      "final_equity": 2064.1228,
+      "n_fills": 628,
+      "n_reversals": 10,
+      "total_costs_paid": 2289.3412,
+      "final_equity": 6937.9367,
       "insolvent": false
     },
     {
@@ -6649,17 +6649,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -85.334923,
-        "cagr_pct": -14.89249,
-        "sharpe_ratio": -0.153037,
-        "sortino_ratio": -0.22734,
-        "max_drawdown_pct": 88.924509,
-        "calmar": -0.167473
+        "total_return_pct": -39.266662,
+        "cagr_pct": -4.102369,
+        "sharpe_ratio": 0.07075,
+        "sortino_ratio": 0.103557,
+        "max_drawdown_pct": 68.604025,
+        "calmar": -0.059798
       },
-      "n_fills": 1002,
-      "n_reversals": 5,
-      "total_costs_paid": 1268.4698,
-      "final_equity": 1466.5077,
+      "n_fills": 699,
+      "n_reversals": 1,
+      "total_costs_paid": 1961.7707,
+      "final_equity": 6073.3338,
       "insolvent": false
     },
     {
@@ -6688,7 +6688,7 @@
         "total_return_pct": -85.74294,
         "cagr_pct": -15.093973,
         "sharpe_ratio": -0.140483,
-        "sortino_ratio": -0.196302,
+        "sortino_ratio": -0.196867,
         "max_drawdown_pct": 92.571062,
         "calmar": -0.163053
       },
@@ -6721,17 +6721,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -60.135877,
-        "cagr_pct": -7.434552,
-        "sharpe_ratio": 0.024831,
-        "sortino_ratio": 0.039275,
-        "max_drawdown_pct": 82.750324,
-        "calmar": -0.089843
+        "total_return_pct": 71.479478,
+        "cagr_pct": 4.634239,
+        "sharpe_ratio": 0.299925,
+        "sortino_ratio": 0.454657,
+        "max_drawdown_pct": 56.977539,
+        "calmar": 0.081334
       },
-      "n_fills": 930,
-      "n_reversals": 75,
-      "total_costs_paid": 3413.8689,
-      "final_equity": 3986.4123,
+      "n_fills": 489,
+      "n_reversals": 36,
+      "total_costs_paid": 3129.72,
+      "final_equity": 17147.9478,
       "insolvent": false
     },
     {
@@ -6757,17 +6757,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -56.541974,
-        "cagr_pct": -6.760941,
-        "sharpe_ratio": 0.049613,
-        "sortino_ratio": 0.075803,
-        "max_drawdown_pct": 80.453879,
-        "calmar": -0.084035
+        "total_return_pct": -52.376023,
+        "cagr_pct": -6.041223,
+        "sharpe_ratio": 0.002084,
+        "sortino_ratio": 0.003048,
+        "max_drawdown_pct": 82.224169,
+        "calmar": -0.073473
       },
-      "n_fills": 775,
-      "n_reversals": 14,
-      "total_costs_paid": 2391.6308,
-      "final_equity": 4345.8026,
+      "n_fills": 532,
+      "n_reversals": 9,
+      "total_costs_paid": 1751.8342,
+      "final_equity": 4762.3977,
       "insolvent": false
     },
     {
@@ -6793,17 +6793,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -74.405989,
-        "cagr_pct": -10.816683,
-        "sharpe_ratio": -0.047212,
-        "sortino_ratio": -0.070533,
-        "max_drawdown_pct": 87.563676,
-        "calmar": -0.123529
+        "total_return_pct": -73.840826,
+        "cagr_pct": -10.652909,
+        "sharpe_ratio": -0.081204,
+        "sortino_ratio": -0.117645,
+        "max_drawdown_pct": 87.12555,
+        "calmar": -0.122271
       },
-      "n_fills": 701,
-      "n_reversals": 1,
-      "total_costs_paid": 1575.966,
-      "final_equity": 2559.4011,
+      "n_fills": 596,
+      "n_reversals": 2,
+      "total_costs_paid": 1537.2885,
+      "final_equity": 2615.9174,
       "insolvent": false
     },
     {
@@ -6829,17 +6829,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -28.228128,
-        "cagr_pct": -2.747638,
-        "sharpe_ratio": 0.128036,
-        "sortino_ratio": 0.226843,
-        "max_drawdown_pct": 74.665341,
-        "calmar": -0.036799
+        "total_return_pct": -10.61134,
+        "cagr_pct": -0.937856,
+        "sharpe_ratio": 0.047604,
+        "sortino_ratio": 0.072699,
+        "max_drawdown_pct": 62.065648,
+        "calmar": -0.015111
       },
-      "n_fills": 1849,
-      "n_reversals": 149,
-      "total_costs_paid": 11071.494,
-      "final_equity": 7177.1872,
+      "n_fills": 453,
+      "n_reversals": 36,
+      "total_costs_paid": 2423.8615,
+      "final_equity": 8938.866,
       "insolvent": false
     },
     {
@@ -6865,17 +6865,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -57.960772,
-        "cagr_pct": -7.020545,
-        "sharpe_ratio": 0.035048,
-        "sortino_ratio": 0.055534,
-        "max_drawdown_pct": 78.004925,
-        "calmar": -0.090001
+        "total_return_pct": -32.315645,
+        "cagr_pct": -3.225482,
+        "sharpe_ratio": 0.010613,
+        "sortino_ratio": 0.01576,
+        "max_drawdown_pct": 81.415411,
+        "calmar": -0.039618
       },
-      "n_fills": 1239,
-      "n_reversals": 30,
-      "total_costs_paid": 3952.5072,
-      "final_equity": 4203.9228,
+      "n_fills": 502,
+      "n_reversals": 9,
+      "total_costs_paid": 2744.0079,
+      "final_equity": 6768.4355,
       "insolvent": false
     },
     {
@@ -6901,17 +6901,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": -74.443319,
-        "cagr_pct": -10.827617,
-        "sharpe_ratio": -0.044203,
-        "sortino_ratio": -0.068,
-        "max_drawdown_pct": 89.857163,
-        "calmar": -0.120498
+        "total_return_pct": -40.312426,
+        "cagr_pct": -4.24218,
+        "sharpe_ratio": 0.055424,
+        "sortino_ratio": 0.081282,
+        "max_drawdown_pct": 81.996711,
+        "calmar": -0.051736
       },
-      "n_fills": 922,
-      "n_reversals": 5,
-      "total_costs_paid": 2588.3913,
-      "final_equity": 2555.6681,
+      "n_fills": 556,
+      "n_reversals": 2,
+      "total_costs_paid": 2282.2256,
+      "final_equity": 5968.7574,
       "insolvent": false
     },
     {
@@ -6940,7 +6940,7 @@
         "total_return_pct": 79.492611,
         "cagr_pct": 5.03642,
         "sharpe_ratio": 0.357792,
-        "sortino_ratio": 0.517745,
+        "sortino_ratio": 0.521659,
         "max_drawdown_pct": 82.732001,
         "calmar": 0.060876
       },
@@ -6973,17 +6973,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": 396.794749,
-        "cagr_pct": 14.413921,
-        "sharpe_ratio": 0.518061,
-        "sortino_ratio": 0.833507,
-        "max_drawdown_pct": 78.806372,
-        "calmar": 0.182903
+        "total_return_pct": 160.039686,
+        "cagr_pct": 8.358586,
+        "sharpe_ratio": 0.399203,
+        "sortino_ratio": 0.612281,
+        "max_drawdown_pct": 69.465808,
+        "calmar": 0.120327
       },
-      "n_fills": 1207,
-      "n_reversals": 122,
-      "total_costs_paid": 25422.7135,
-      "final_equity": 49679.4749,
+      "n_fills": 789,
+      "n_reversals": 74,
+      "total_costs_paid": 9955.3597,
+      "final_equity": 26003.9686,
       "insolvent": false
     },
     {
@@ -7009,17 +7009,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": 95.730422,
-        "cagr_pct": 5.803321,
-        "sharpe_ratio": 0.363986,
-        "sortino_ratio": 0.554605,
-        "max_drawdown_pct": 78.909959,
-        "calmar": 0.073544
+        "total_return_pct": 108.978043,
+        "cagr_pct": 6.386974,
+        "sharpe_ratio": 0.36224,
+        "sortino_ratio": 0.539648,
+        "max_drawdown_pct": 69.448369,
+        "calmar": 0.091967
       },
-      "n_fills": 1049,
-      "n_reversals": 34,
-      "total_costs_paid": 9574.9826,
-      "final_equity": 19573.0422,
+      "n_fills": 842,
+      "n_reversals": 29,
+      "total_costs_paid": 8026.7597,
+      "final_equity": 20897.8043,
       "insolvent": false
     },
     {
@@ -7045,17 +7045,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": 136.224657,
-        "cagr_pct": 7.487836,
-        "sharpe_ratio": 0.397869,
-        "sortino_ratio": 0.59689,
-        "max_drawdown_pct": 79.760628,
-        "calmar": 0.093879
+        "total_return_pct": 114.77771,
+        "cagr_pct": 6.631887,
+        "sharpe_ratio": 0.375679,
+        "sortino_ratio": 0.557843,
+        "max_drawdown_pct": 77.137135,
+        "calmar": 0.085975
       },
-      "n_fills": 954,
-      "n_reversals": 12,
-      "total_costs_paid": 9434.0841,
-      "final_equity": 23622.4657,
+      "n_fills": 890,
+      "n_reversals": 11,
+      "total_costs_paid": 7774.9709,
+      "final_equity": 21477.771,
       "insolvent": false
     },
     {
@@ -7081,17 +7081,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": 2754.674952,
-        "cagr_pct": 32.515524,
-        "sharpe_ratio": 0.828964,
-        "sortino_ratio": 1.675504,
-        "max_drawdown_pct": 72.242008,
-        "calmar": 0.450092
+        "total_return_pct": 30.732748,
+        "cagr_pct": 2.276602,
+        "sharpe_ratio": 0.220466,
+        "sortino_ratio": 0.358036,
+        "max_drawdown_pct": 58.518644,
+        "calmar": 0.038904
       },
-      "n_fills": 2060,
-      "n_reversals": 222,
-      "total_costs_paid": 162613.9378,
-      "final_equity": 285467.4952,
+      "n_fills": 754,
+      "n_reversals": 74,
+      "total_costs_paid": 5156.0812,
+      "final_equity": 13073.2748,
       "insolvent": false
     },
     {
@@ -7117,17 +7117,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": 420.33495,
-        "cagr_pct": 14.859725,
-        "sharpe_ratio": 0.524661,
-        "sortino_ratio": 0.892733,
-        "max_drawdown_pct": 76.525743,
-        "calmar": 0.194179
+        "total_return_pct": 39.935649,
+        "cagr_pct": 2.862715,
+        "sharpe_ratio": 0.263619,
+        "sortino_ratio": 0.403769,
+        "max_drawdown_pct": 59.446528,
+        "calmar": 0.048156
       },
-      "n_fills": 1452,
-      "n_reversals": 56,
-      "total_costs_paid": 27750.8664,
-      "final_equity": 52033.495,
+      "n_fills": 805,
+      "n_reversals": 29,
+      "total_costs_paid": 5489.8018,
+      "final_equity": 13993.5649,
       "insolvent": false
     },
     {
@@ -7153,17 +7153,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": 716.850266,
-        "cagr_pct": 19.294375,
-        "sharpe_ratio": 0.598345,
-        "sortino_ratio": 0.963974,
-        "max_drawdown_pct": 77.394017,
-        "calmar": 0.249301
+        "total_return_pct": 29.740853,
+        "cagr_pct": 2.211191,
+        "sharpe_ratio": 0.273375,
+        "sortino_ratio": 0.411199,
+        "max_drawdown_pct": 76.715227,
+        "calmar": 0.028823
       },
-      "n_fills": 1097,
-      "n_reversals": 14,
-      "total_costs_paid": 31433.4467,
-      "final_equity": 81685.0266,
+      "n_fills": 861,
+      "n_reversals": 11,
+      "total_costs_paid": 5886.1741,
+      "final_equity": 12974.0853,
       "insolvent": false
     },
     {
@@ -7192,7 +7192,7 @@
         "total_return_pct": 882.486918,
         "cagr_pct": 21.158936,
         "sharpe_ratio": 0.628815,
-        "sortino_ratio": 0.956381,
+        "sortino_ratio": 0.947606,
         "max_drawdown_pct": 75.39584,
         "calmar": 0.280638
       },
@@ -7225,17 +7225,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": 878.737586,
-        "cagr_pct": 21.120029,
-        "sharpe_ratio": 0.631593,
-        "sortino_ratio": 1.035425,
-        "max_drawdown_pct": 70.752668,
-        "calmar": 0.298505
+        "total_return_pct": 164.469465,
+        "cagr_pct": 8.512444,
+        "sharpe_ratio": 0.404907,
+        "sortino_ratio": 0.631587,
+        "max_drawdown_pct": 56.188313,
+        "calmar": 0.151498
       },
-      "n_fills": 988,
-      "n_reversals": 116,
-      "total_costs_paid": 18437.1614,
-      "final_equity": 97873.7586,
+      "n_fills": 525,
+      "n_reversals": 49,
+      "total_costs_paid": 6879.852,
+      "final_equity": 26446.9465,
       "insolvent": false
     },
     {
@@ -7261,17 +7261,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": 788.471908,
-        "cagr_pct": 20.139569,
-        "sharpe_ratio": 0.614645,
-        "sortino_ratio": 0.96903,
-        "max_drawdown_pct": 69.711763,
-        "calmar": 0.288898
+        "total_return_pct": 213.804287,
+        "cagr_pct": 10.082769,
+        "sharpe_ratio": 0.436913,
+        "sortino_ratio": 0.669877,
+        "max_drawdown_pct": 67.960351,
+        "calmar": 0.148363
       },
-      "n_fills": 815,
-      "n_reversals": 28,
-      "total_costs_paid": 15962.9129,
-      "final_equity": 88847.1908,
+      "n_fills": 571,
+      "n_reversals": 15,
+      "total_costs_paid": 6553.8671,
+      "final_equity": 31380.4287,
       "insolvent": false
     },
     {
@@ -7297,17 +7297,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": 542.166485,
-        "cagr_pct": 16.907508,
-        "sharpe_ratio": 0.560106,
-        "sortino_ratio": 0.87219,
-        "max_drawdown_pct": 78.836655,
-        "calmar": 0.214463
+        "total_return_pct": 891.224025,
+        "cagr_pct": 21.249075,
+        "sharpe_ratio": 0.642491,
+        "sortino_ratio": 0.984391,
+        "max_drawdown_pct": 71.295926,
+        "calmar": 0.298041
       },
-      "n_fills": 710,
-      "n_reversals": 4,
-      "total_costs_paid": 10169.887,
-      "final_equity": 64216.6485,
+      "n_fills": 622,
+      "n_reversals": 1,
+      "total_costs_paid": 11255.5517,
+      "final_equity": 99122.4025,
       "insolvent": false
     },
     {
@@ -7333,17 +7333,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": 15385.306281,
-        "cagr_pct": 52.740168,
-        "sharpe_ratio": 1.128678,
-        "sortino_ratio": 2.47084,
-        "max_drawdown_pct": 59.158436,
-        "calmar": 0.891507
+        "total_return_pct": 43.869887,
+        "cagr_pct": 3.102565,
+        "sharpe_ratio": 0.245634,
+        "sortino_ratio": 0.40661,
+        "max_drawdown_pct": 33.237816,
+        "calmar": 0.093344
       },
-      "n_fills": 1993,
-      "n_reversals": 232,
-      "total_costs_paid": 444833.3706,
-      "final_equity": 1548530.6281,
+      "n_fills": 498,
+      "n_reversals": 49,
+      "total_costs_paid": 2905.266,
+      "final_equity": 14386.9887,
       "insolvent": false
     },
     {
@@ -7369,17 +7369,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": 1463.254397,
-        "cagr_pct": 25.979097,
-        "sharpe_ratio": 0.707693,
-        "sortino_ratio": 1.282692,
-        "max_drawdown_pct": 74.847334,
-        "calmar": 0.347094
+        "total_return_pct": 194.386905,
+        "cagr_pct": 9.493705,
+        "sharpe_ratio": 0.439339,
+        "sortino_ratio": 0.704268,
+        "max_drawdown_pct": 42.218112,
+        "calmar": 0.224873
       },
-      "n_fills": 1417,
-      "n_reversals": 58,
-      "total_costs_paid": 42150.3766,
-      "final_equity": 156325.4397,
+      "n_fills": 538,
+      "n_reversals": 15,
+      "total_costs_paid": 4703.319,
+      "final_equity": 29438.6905,
       "insolvent": false
     },
     {
@@ -7405,17 +7405,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": 3033.425452,
-        "cagr_pct": 33.556684,
-        "sharpe_ratio": 0.822776,
-        "sortino_ratio": 1.407893,
-        "max_drawdown_pct": 68.006557,
-        "calmar": 0.493433
+        "total_return_pct": 373.131498,
+        "cagr_pct": 13.945841,
+        "sharpe_ratio": 0.523436,
+        "sortino_ratio": 0.818228,
+        "max_drawdown_pct": 59.952216,
+        "calmar": 0.232616
       },
-      "n_fills": 959,
-      "n_reversals": 5,
-      "total_costs_paid": 52344.0462,
-      "final_equity": 313342.5452,
+      "n_fills": 593,
+      "n_reversals": 1,
+      "total_costs_paid": 7644.3554,
+      "final_equity": 47313.1498,
       "insolvent": false
     },
     {
@@ -7444,7 +7444,7 @@
         "total_return_pct": 1037.338327,
         "cagr_pct": 22.657676,
         "sharpe_ratio": 0.653664,
-        "sortino_ratio": 0.954906,
+        "sortino_ratio": 0.972421,
         "max_drawdown_pct": 75.249476,
         "calmar": 0.301101
       },
@@ -7477,17 +7477,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": 1859.930157,
-        "cagr_pct": 28.395029,
-        "sharpe_ratio": 0.750317,
-        "sortino_ratio": 1.178407,
-        "max_drawdown_pct": 73.817237,
-        "calmar": 0.384667
+        "total_return_pct": 144.624111,
+        "cagr_pct": 7.803767,
+        "sharpe_ratio": 0.390351,
+        "sortino_ratio": 0.586923,
+        "max_drawdown_pct": 57.206901,
+        "calmar": 0.136413
       },
-      "n_fills": 761,
-      "n_reversals": 80,
-      "total_costs_paid": 21083.332,
-      "final_equity": 195993.0157,
+      "n_fills": 373,
+      "n_reversals": 35,
+      "total_costs_paid": 3054.537,
+      "final_equity": 24462.4111,
       "insolvent": false
     },
     {
@@ -7513,17 +7513,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": 1557.354002,
-        "cagr_pct": 26.599177,
-        "sharpe_ratio": 0.719743,
-        "sortino_ratio": 1.10199,
-        "max_drawdown_pct": 77.737356,
-        "calmar": 0.342167
+        "total_return_pct": 260.443892,
+        "cagr_pct": 11.371576,
+        "sharpe_ratio": 0.468393,
+        "sortino_ratio": 0.695854,
+        "max_drawdown_pct": 65.116533,
+        "calmar": 0.174634
       },
-      "n_fills": 607,
-      "n_reversals": 17,
-      "total_costs_paid": 14861.2117,
-      "final_equity": 165735.4002,
+      "n_fills": 406,
+      "n_reversals": 9,
+      "total_costs_paid": 4375.9339,
+      "final_equity": 36044.3892,
       "insolvent": false
     },
     {
@@ -7549,17 +7549,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": 1148.902872,
-        "cagr_pct": 23.625599,
-        "sharpe_ratio": 0.670599,
-        "sortino_ratio": 0.999221,
-        "max_drawdown_pct": 73.930731,
-        "calmar": 0.319564
+        "total_return_pct": 356.282585,
+        "cagr_pct": 13.599298,
+        "sharpe_ratio": 0.50956,
+        "sortino_ratio": 0.753536,
+        "max_drawdown_pct": 67.921868,
+        "calmar": 0.20022
       },
-      "n_fills": 541,
-      "n_reversals": 4,
-      "total_costs_paid": 11188.9723,
-      "final_equity": 124890.2872,
+      "n_fills": 436,
+      "n_reversals": 2,
+      "total_costs_paid": 4388.0335,
+      "final_equity": 45628.2585,
       "insolvent": false
     },
     {
@@ -7585,17 +7585,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": 17049.382236,
-        "cagr_pct": 54.055381,
-        "sharpe_ratio": 1.151713,
-        "sortino_ratio": 2.414815,
-        "max_drawdown_pct": 59.785265,
-        "calmar": 0.904159
+        "total_return_pct": 12.250066,
+        "cagr_pct": 0.975422,
+        "sharpe_ratio": 0.145696,
+        "sortino_ratio": 0.229108,
+        "max_drawdown_pct": 33.312911,
+        "calmar": 0.029281
       },
-      "n_fills": 1900,
-      "n_reversals": 208,
-      "total_costs_paid": 411148.4418,
-      "final_equity": 1714938.2236,
+      "n_fills": 343,
+      "n_reversals": 35,
+      "total_costs_paid": 1535.0338,
+      "final_equity": 11225.0066,
       "insolvent": false
     },
     {
@@ -7621,17 +7621,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": 886.424388,
-        "cagr_pct": 21.199648,
-        "sharpe_ratio": 0.631911,
-        "sortino_ratio": 1.10999,
-        "max_drawdown_pct": 77.679633,
-        "calmar": 0.272911
+        "total_return_pct": 183.197571,
+        "cagr_pct": 9.137882,
+        "sharpe_ratio": 0.446882,
+        "sortino_ratio": 0.719188,
+        "max_drawdown_pct": 41.388506,
+        "calmar": 0.220783
       },
-      "n_fills": 1329,
-      "n_reversals": 58,
-      "total_costs_paid": 23022.5809,
-      "final_equity": 98642.4388,
+      "n_fills": 378,
+      "n_reversals": 9,
+      "total_costs_paid": 2878.7949,
+      "final_equity": 28319.7571,
       "insolvent": false
     },
     {
@@ -7657,17 +7657,17 @@
         "end": "2026-12-08"
       },
       "metrics": {
-        "total_return_pct": 3363.782253,
-        "cagr_pct": 34.685936,
-        "sharpe_ratio": 0.840614,
-        "sortino_ratio": 1.386513,
-        "max_drawdown_pct": 73.084356,
-        "calmar": 0.474601
+        "total_return_pct": 444.043894,
+        "cagr_pct": 15.290428,
+        "sharpe_ratio": 0.573115,
+        "sortino_ratio": 0.895762,
+        "max_drawdown_pct": 48.040944,
+        "calmar": 0.318279
       },
-      "n_fills": 847,
-      "n_reversals": 6,
-      "total_costs_paid": 37976.6021,
-      "final_equity": 346378.2253,
+      "n_fills": 408,
+      "n_reversals": 2,
+      "total_costs_paid": 5026.1007,
+      "final_equity": 54404.3894,
       "insolvent": false
     }
   ],
@@ -7678,10 +7678,10 @@
         "test_year": 2021,
         "validation_cutoff": "2020-12-31",
         "selected_config": {
-          "fast": 8,
-          "slow": 21,
-          "signal": 5,
-          "stop_mode": "fixed",
+          "fast": 19,
+          "slow": 39,
+          "signal": 9,
+          "stop_mode": "trailing",
           "stop_fraction": 0.03
         },
         "label": "retrospective"
@@ -7690,10 +7690,10 @@
         "test_year": 2022,
         "validation_cutoff": "2021-12-31",
         "selected_config": {
-          "fast": 8,
-          "slow": 21,
-          "signal": 5,
-          "stop_mode": "fixed",
+          "fast": 19,
+          "slow": 39,
+          "signal": 9,
+          "stop_mode": "trailing",
           "stop_fraction": 0.03
         },
         "label": "retrospective"
@@ -7705,7 +7705,7 @@
           "fast": 19,
           "slow": 39,
           "signal": 9,
-          "stop_mode": "fixed",
+          "stop_mode": "trailing",
           "stop_fraction": 0.03
         },
         "label": "retrospective"
@@ -7717,7 +7717,7 @@
           "fast": 8,
           "slow": 21,
           "signal": 5,
-          "stop_mode": "fixed",
+          "stop_mode": "trailing",
           "stop_fraction": 0.03
         },
         "label": "retrospective"
@@ -7726,10 +7726,10 @@
         "test_year": 2025,
         "validation_cutoff": "2024-12-31",
         "selected_config": {
-          "fast": 8,
-          "slow": 21,
-          "signal": 5,
-          "stop_mode": "fixed",
+          "fast": 19,
+          "slow": 39,
+          "signal": 9,
+          "stop_mode": "trailing",
           "stop_fraction": 0.03
         },
         "label": "retrospective"
