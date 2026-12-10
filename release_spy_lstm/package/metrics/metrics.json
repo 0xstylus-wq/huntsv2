@@ -1,0 +1,20 @@
+{
+  "evaluation_type": "retrospective (historical block; no posterior fresh block available \u2014 dataset ends 2026-12-08)",
+  "overlap_declaration": "Test targets are calendar year 2023. These dates were never scored in any prior artifact of this repo (previous evaluations only covered 2025-05..2026-12). The 100 inspected dates of the old 61/100 experiment (2026-07-20..2026-12-08) are NOT part of this test and are not reported here.",
+  "horizon": "1 trading day (next close)",
+  "directional_reference": "last observed close before the target date",
+  "ties_handling": "1 exact tie (actual==last_close on 2023-07-21) counted as a miss for the model; baselines reported both including it (always-up 56.00%) and excluding it (always-up 56.22% on the remaining 249). Model hits excluding that date: 118/249 = 47.39%.",
+  "n_predictions": 250,
+  "test_dates": [
+    "2023-01-03",
+    "2023-12-29"
+  ],
+  "directional_hits": 118,
+  "directional_accuracy_pct": 47.2,
+  "always_up_pct": 56.0,
+  "always_down_pct": 43.6,
+  "mae_model": 4.1063,
+  "rmse_model": 5.0432,
+  "mae_last_close": 2.6243,
+  "rmse_last_close": 3.3213
+}

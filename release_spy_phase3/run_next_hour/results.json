@@ -1,0 +1,143 @@
+{
+  "run": "phase3-next-hour-v1",
+  "seed": 20261212,
+  "hist_buckets": 3,
+  "design": "complete same-session hourly bucket pairs only; target=sign of next bucket return; features=last 6 bucket returns",
+  "folds": [
+    {
+      "train_year": 2019,
+      "test_year": "2020",
+      "n_test": 250,
+      "n_ties_excluded": 2,
+      "model": {
+        "hits": 131,
+        "accuracy_pct": 52.4,
+        "balanced_accuracy_pct": 49.67,
+        "roc_auc": 0.4811
+      },
+      "baselines": {
+        "always_up_pct": 52.8,
+        "always_down_pct": 47.2,
+        "repeat_last_bucket_pct": 54.8
+      },
+      "val_balanced_accuracy_pct": 53.7,
+      "per_hour_origin": {
+        "12": {
+          "n": 124,
+          "hits": 70,
+          "accuracy_pct": 56.45
+        },
+        "13": {
+          "n": 126,
+          "hits": 61,
+          "accuracy_pct": 48.41
+        }
+      }
+    },
+    {
+      "train_year": 2020,
+      "test_year": "2021",
+      "n_test": 253,
+      "n_ties_excluded": 1,
+      "model": {
+        "hits": 134,
+        "accuracy_pct": 52.96,
+        "balanced_accuracy_pct": 49.05,
+        "roc_auc": 0.5047
+      },
+      "baselines": {
+        "always_up_pct": 55.34,
+        "always_down_pct": 44.66,
+        "repeat_last_bucket_pct": 50.2
+      },
+      "val_balanced_accuracy_pct": 53.73,
+      "per_hour_origin": {
+        "12": {
+          "n": 127,
+          "hits": 73,
+          "accuracy_pct": 57.48
+        },
+        "13": {
+          "n": 126,
+          "hits": 61,
+          "accuracy_pct": 48.41
+        }
+      }
+    },
+    {
+      "train_year": 2021,
+      "test_year": "2022",
+      "n_test": 252,
+      "n_ties_excluded": 0,
+      "model": {
+        "hits": 122,
+        "accuracy_pct": 48.41,
+        "balanced_accuracy_pct": 46.44,
+        "roc_auc": 0.4361
+      },
+      "baselines": {
+        "always_up_pct": 53.97,
+        "always_down_pct": 46.03,
+        "repeat_last_bucket_pct": 53.57
+      },
+      "val_balanced_accuracy_pct": 54.84,
+      "per_hour_origin": {
+        "12": {
+          "n": 126,
+          "hits": 64,
+          "accuracy_pct": 50.79
+        },
+        "13": {
+          "n": 126,
+          "hits": 58,
+          "accuracy_pct": 46.03
+        }
+      }
+    },
+    {
+      "train_year": 2022,
+      "test_year": "2023",
+      "n_test": 248,
+      "n_ties_excluded": 0,
+      "model": {
+        "hits": 127,
+        "accuracy_pct": 51.21,
+        "balanced_accuracy_pct": 46.69,
+        "roc_auc": 0.5254
+      },
+      "baselines": {
+        "always_up_pct": 55.24,
+        "always_down_pct": 44.76,
+        "repeat_last_bucket_pct": 54.84
+      },
+      "val_balanced_accuracy_pct": 54.75,
+      "per_hour_origin": {
+        "12": {
+          "n": 124,
+          "hits": 62,
+          "accuracy_pct": 50.0
+        },
+        "13": {
+          "n": 124,
+          "hits": 65,
+          "accuracy_pct": 52.42
+        }
+      }
+    }
+  ],
+  "pooled_logreg": {
+    "hits": 514,
+    "total": 1003,
+    "accuracy_pct": 51.25,
+    "balanced_accuracy_pct": 47.92,
+    "roc_auc": 0.4678
+  },
+  "notes": {
+    "retrospective": "all folds historical (2020-2023); 2023-H2 overlaps previously inspected daily blocks at the calendar level but uses a different target/horizon",
+    "adjustment": "Syncster unadjusted; bucket returns are within-day ratios (adjustment-invariant)"
+  },
+  "environment": {
+    "torch": "2.15.0+cu132",
+    "run_at_utc": "2026-12-10T02:43:50.568397+00:00"
+  }
+}

@@ -1,0 +1,228 @@
+{
+  "architecture": "PriceLSTM",
+  "framework": "pytorch",
+  "input_size": 1,
+  "hidden_size": 64,
+  "num_layers": 2,
+  "dropout": 0.2,
+  "context_length": 60,
+  "target": "next trading day close (close of dates[i+ctx] given prices[i:i+ctx])",
+  "normalization": {
+    "type": "standardize",
+    "mean": 260.91635769504614,
+    "std": 81.50622488179984,
+    "fit_on": "prices[:1888] only (train targets and their inputs)",
+    "last_fit_date": "2022-07-01"
+  },
+  "splits_by_target_index": {
+    "train": [
+      60,
+      1888
+    ],
+    "val": [
+      1888,
+      2014
+    ],
+    "test": [
+      2014,
+      2264
+    ],
+    "train_dates": [
+      "2015-03-31",
+      "2022-07-01"
+    ],
+    "val_dates": [
+      "2022-07-05",
+      "2022-12-30"
+    ],
+    "test_dates": [
+      "2023-01-03",
+      "2023-12-29"
+    ]
+  },
+  "training": {
+    "seed": 20261209,
+    "epochs_max": 30,
+    "batch_size": 32,
+    "lr": 0.001,
+    "early_stopping_patience": 10,
+    "selection_metric": "validation MSE on normalized next-day close",
+    "best_val_mse_normalized": 0.007502236403524876,
+    "epochs_run": 30
+  },
+  "data": {
+    "path": "data/daily/spy_daily.parquet",
+    "sha256": "ea7c32c2ca15b8e634e377b068a0486e5a4d3158bb981d04f523e2f51ba1cfe7",
+    "rows": 3001,
+    "date_range": [
+      "2015-01-02",
+      "2026-12-08"
+    ],
+    "columns": [
+      "Close",
+      "High",
+      "Low",
+      "Open",
+      "Volume"
+    ]
+  },
+  "environment": {
+    "python": "3.14.8",
+    "torch": "2.15.0+cu132",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "trained_at_utc": "2026-12-10T02:14:50.878471+00:00"
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_mse_norm": 0.28466767194712983,
+      "val_mse_norm": 0.020969554781913757
+    },
+    {
+      "epoch": 2,
+      "train_mse_norm": 0.011278157371321115,
+      "val_mse_norm": 0.016377734020352364
+    },
+    {
+      "epoch": 3,
+      "train_mse_norm": 0.007207159567142612,
+      "val_mse_norm": 0.015218346379697323
+    },
+    {
+      "epoch": 4,
+      "train_mse_norm": 0.007092578862472598,
+      "val_mse_norm": 0.015844587236642838
+    },
+    {
+      "epoch": 5,
+      "train_mse_norm": 0.007001195837550893,
+      "val_mse_norm": 0.012800601311028004
+    },
+    {
+      "epoch": 6,
+      "train_mse_norm": 0.006539292208015405,
+      "val_mse_norm": 0.013774694874882698
+    },
+    {
+      "epoch": 7,
+      "train_mse_norm": 0.005758887760999516,
+      "val_mse_norm": 0.011613079346716404
+    },
+    {
+      "epoch": 8,
+      "train_mse_norm": 0.007182668962772807,
+      "val_mse_norm": 0.011316983960568905
+    },
+    {
+      "epoch": 9,
+      "train_mse_norm": 0.005605833263714509,
+      "val_mse_norm": 0.0162699855864048
+    },
+    {
+      "epoch": 10,
+      "train_mse_norm": 0.005735347374615356,
+      "val_mse_norm": 0.011591763235628605
+    },
+    {
+      "epoch": 11,
+      "train_mse_norm": 0.005533429822113751,
+      "val_mse_norm": 0.010070862248539925
+    },
+    {
+      "epoch": 12,
+      "train_mse_norm": 0.005878712793266208,
+      "val_mse_norm": 0.029011184349656105
+    },
+    {
+      "epoch": 13,
+      "train_mse_norm": 0.005665014634422701,
+      "val_mse_norm": 0.018422549590468407
+    },
+    {
+      "epoch": 14,
+      "train_mse_norm": 0.0061761280280891164,
+      "val_mse_norm": 0.009618728421628475
+    },
+    {
+      "epoch": 15,
+      "train_mse_norm": 0.005342623216886844,
+      "val_mse_norm": 0.01902313530445099
+    },
+    {
+      "epoch": 16,
+      "train_mse_norm": 0.004868234278923222,
+      "val_mse_norm": 0.010008523240685463
+    },
+    {
+      "epoch": 17,
+      "train_mse_norm": 0.004875847082263951,
+      "val_mse_norm": 0.011006688699126244
+    },
+    {
+      "epoch": 18,
+      "train_mse_norm": 0.004806715258445334,
+      "val_mse_norm": 0.010654086247086525
+    },
+    {
+      "epoch": 19,
+      "train_mse_norm": 0.005452880380948171,
+      "val_mse_norm": 0.009803926572203636
+    },
+    {
+      "epoch": 20,
+      "train_mse_norm": 0.004386841211114721,
+      "val_mse_norm": 0.008588004857301712
+    },
+    {
+      "epoch": 21,
+      "train_mse_norm": 0.004421960819384147,
+      "val_mse_norm": 0.008683396503329277
+    },
+    {
+      "epoch": 22,
+      "train_mse_norm": 0.00453455232340714,
+      "val_mse_norm": 0.01084867212921381
+    },
+    {
+      "epoch": 23,
+      "train_mse_norm": 0.004449181262692758,
+      "val_mse_norm": 0.008899489417672157
+    },
+    {
+      "epoch": 24,
+      "train_mse_norm": 0.004701436001502363,
+      "val_mse_norm": 0.016506746411323547
+    },
+    {
+      "epoch": 25,
+      "train_mse_norm": 0.005347862384073308,
+      "val_mse_norm": 0.010495842434465885
+    },
+    {
+      "epoch": 26,
+      "train_mse_norm": 0.004036776088218301,
+      "val_mse_norm": 0.007640576455742121
+    },
+    {
+      "epoch": 27,
+      "train_mse_norm": 0.003999017033493146,
+      "val_mse_norm": 0.0075737955048680305
+    },
+    {
+      "epoch": 28,
+      "train_mse_norm": 0.003711785903353051,
+      "val_mse_norm": 0.007502236403524876
+    },
+    {
+      "epoch": 29,
+      "train_mse_norm": 0.003913835835129279,
+      "val_mse_norm": 0.010283633135259151
+    },
+    {
+      "epoch": 30,
+      "train_mse_norm": 0.004354872536074756,
+      "val_mse_norm": 0.00915988814085722
+    }
+  ]
+}

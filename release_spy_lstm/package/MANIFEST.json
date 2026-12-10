@@ -1,0 +1,14 @@
+{
+  "package": "0xlean/spy-lstm-forecast",
+  "files": {
+    "MANIFEST.json": "d1c9bfa73ac96a7bf1be173fe73838bd0884b7d15f64693a6f621fdd54fc48b3",
+    "README.md": "5187e2c5316cd2aee3b9ee6da144806152f9bd2fad344e9d0417aa8cb48dd7c0",
+    "code/evaluate_and_package.py": "4622bc561efa66a35c53c03b092a7664ffa349071bb6dea17d854bb9b6f80d3a",
+    "code/infer_one_day.py": "471e7d2a183dd306c89de9c49a211e8b3da48b07d3e790e5a02d164b5893029a",
+    "code/train_lstm.py": "a2939fd54000e4fbc257f889c9c84a35709d2e2cbedb51bf32b065c24ce5c8ee",
+    "metrics/metrics.json": "1ed94adf0ba6f45e6bf84ce3dc242615ac9ff87ec7cd959646b0ee0dc1597bca",
+    "metrics/test_predictions.csv": "4178cdc971614c2c2cc33ee86414ff0cc231141e419820d1fed39f45765e3624",
+    "model/config.json": "16d1ff5bf41e11445d896bffa180401858e13893f85880abc0258066d13d2240",
+    "model/model.safetensors": "45eb61195bfb52db677d7c8de54cb30a18d2ddcb014aa30f9f5aef6f6ff291bb"
+  }
+}

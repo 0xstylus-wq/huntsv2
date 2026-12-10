@@ -1,0 +1,26 @@
+{
+  "status": "RECONSTRUCTED SNAPSHOT \u2014 the exact file used by the original experiment (8,523 rows since 1993-01-29) was lost; this is a rebuild.",
+  "source": "Yahoo Finance via yfinance Ticker('SPY').history(period='max', auto_adjust=True)",
+  "yfinance_version": "1.8.0",
+  "adjustment_criterion": "auto_adjust=True (closes adjusted for dividends and splits), same default criterion as the original experiment",
+  "rows": 8524,
+  "date_range": [
+    "1993-01-29 00:00:00",
+    "2026-12-09 00:00:00"
+  ],
+  "columns": [
+    "Open",
+    "High",
+    "Low",
+    "Close",
+    "Volume",
+    "Dividends",
+    "Stock Splits",
+    "Capital Gains"
+  ],
+  "sha256": "8427be4542bd83452c521a059576a071514fd0ee84579a4e3ac98d7bd26dd2c6",
+  "file": "release_spy_lstm_repro/spy_daily_1993_reconstructed_naive.parquet",
+  "original_run_evidence": "lstm_evaluation.log: 'Data: 8523 total records', 'Per\u00edodo: 1993-01-29 -> 2026-12-08'",
+  "reconstruction_note": "Rebuilt snapshot has 8,524 rows (one extra session vs the original 8,523 \u2014 Yahoo history depth changed). Overlap with surviving 2015+ parquet: 3,001 days, max |close diff| 0.000183 (float rounding), confirming same adjustment criterion.",
+  "note_tz": "Index normalized to naive midnight (same convention as data/daily/spy_daily.parquet); tz-aware original kept alongside for reference."
+}

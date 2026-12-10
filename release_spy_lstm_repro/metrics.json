@@ -1,0 +1,61 @@
+{
+  "run": "lstm-original-repro-v1",
+  "seed": 20261213,
+  "data": {
+    "path": "release_spy_lstm_repro/spy_daily_1993_reconstructed_naive.parquet",
+    "sha256": "8427be4542bd83452c521a059576a071514fd0ee84579a4e3ac98d7bd26dd2c6",
+    "status": "RECONSTRUCTED snapshot (original lost)",
+    "rows": 8524,
+    "range": [
+      "1993-01-29",
+      "2026-12-09"
+    ]
+  },
+  "protocol": {
+    "train_through_inclusive": "2026-07-17",
+    "test_window": [
+      "2026-07-20",
+      "2026-12-08"
+    ],
+    "n_test_wheels": 100,
+    "normalization": "mean/std of train segment only",
+    "weights_frozen_during_eval": true,
+    "rolling_origin_uses_known_test_closes": true,
+    "directional_reference": "last observed close before target date"
+  },
+  "architecture": {
+    "type": "PriceLSTM (identical to simple_lstm_baseline.py)",
+    "hidden": 64,
+    "layers": 2,
+    "dropout": 0.2,
+    "context": 60,
+    "epochs": 10,
+    "batch_size": 32,
+    "lr": 0.001
+  },
+  "results": {
+    "directional_hits": 59,
+    "total": 100,
+    "accuracy_pct": 59.0,
+    "ties_actual_eq_last_close": 0,
+    "always_down_reference": {
+      "hits": 54,
+      "pct": 54.0
+    },
+    "always_up_reference": {
+      "hits": 46,
+      "pct": 46.0
+    },
+    "mae_model": 9.8391,
+    "rmse_model": 12.5163,
+    "mae_last_close": 5.498
+  },
+  "comparison_to_original_61_100": "The original CSV's last-100 predictions scored 61/100 directional vs last close on the SAME window (2026-07-20..2026-12-08) under a leaky train/test split. This reproduction trains cleanly through 2026-07-17 and evaluates with frozen weights; results are reported separately below.",
+  "environment": {
+    "python": "3.14.8",
+    "torch": "2.15.0+cu132",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "run_at_utc": "2026-12-10T03:08:51.125138+00:00"
+  }
+}

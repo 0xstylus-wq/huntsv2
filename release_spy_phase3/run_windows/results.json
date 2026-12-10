@@ -1,0 +1,209 @@
+{
+  "run": "phase3-windows-v1",
+  "seed": 20261211,
+  "recent_window": 504,
+  "folds": [
+    {
+      "fold": 1,
+      "test_from_to": [
+        "2020-07-02",
+        "2021-01-04"
+      ],
+      "expanding": {
+        "logreg": {
+          "hits": 57,
+          "total": 128,
+          "accuracy_pct": 44.53,
+          "balanced_accuracy_pct": 42.98,
+          "roc_auc": 0.4058
+        },
+        "lstm": {
+          "hits": 75,
+          "total": 128,
+          "accuracy_pct": 58.59,
+          "balanced_accuracy_pct": 50.0,
+          "roc_auc": 0.5439
+        }
+      },
+      "recent504": {
+        "logreg": {
+          "hits": 64,
+          "total": 128,
+          "accuracy_pct": 50.0,
+          "balanced_accuracy_pct": 47.92,
+          "roc_auc": 0.4382
+        },
+        "lstm": {
+          "hits": 75,
+          "total": 128,
+          "accuracy_pct": 58.59,
+          "balanced_accuracy_pct": 50.0,
+          "roc_auc": 0.4737
+        }
+      }
+    },
+    {
+      "fold": 2,
+      "test_from_to": [
+        "2021-07-02",
+        "2022-01-03"
+      ],
+      "expanding": {
+        "logreg": {
+          "hits": 72,
+          "total": 128,
+          "accuracy_pct": 56.25,
+          "balanced_accuracy_pct": 57.41,
+          "roc_auc": 0.5421
+        },
+        "lstm": {
+          "hits": 75,
+          "total": 128,
+          "accuracy_pct": 58.59,
+          "balanced_accuracy_pct": 50.0,
+          "roc_auc": 0.5152
+        }
+      },
+      "recent504": {
+        "logreg": {
+          "hits": 71,
+          "total": 128,
+          "accuracy_pct": 55.47,
+          "balanced_accuracy_pct": 57.57,
+          "roc_auc": 0.5582
+        },
+        "lstm": {
+          "hits": 53,
+          "total": 128,
+          "accuracy_pct": 41.41,
+          "balanced_accuracy_pct": 50.0,
+          "roc_auc": 0.503
+        }
+      }
+    },
+    {
+      "fold": 3,
+      "test_from_to": [
+        "2022-07-05",
+        "2023-01-04"
+      ],
+      "expanding": {
+        "logreg": {
+          "hits": 75,
+          "total": 127,
+          "accuracy_pct": 59.06,
+          "balanced_accuracy_pct": 59.08,
+          "roc_auc": 0.5627
+        },
+        "lstm": {
+          "hits": 54,
+          "total": 127,
+          "accuracy_pct": 42.52,
+          "balanced_accuracy_pct": 50.0,
+          "roc_auc": 0.5274
+        }
+      },
+      "recent504": {
+        "logreg": {
+          "hits": 73,
+          "total": 127,
+          "accuracy_pct": 57.48,
+          "balanced_accuracy_pct": 57.71,
+          "roc_auc": 0.5619
+        },
+        "lstm": {
+          "hits": 54,
+          "total": 127,
+          "accuracy_pct": 42.52,
+          "balanced_accuracy_pct": 50.0,
+          "roc_auc": 0.5071
+        }
+      }
+    },
+    {
+      "fold": 4,
+      "test_from_to": [
+        "2023-07-05",
+        "2024-01-03"
+      ],
+      "expanding": {
+        "logreg": {
+          "hits": 70,
+          "total": 126,
+          "accuracy_pct": 55.56,
+          "balanced_accuracy_pct": 53.04,
+          "roc_auc": 0.511
+        },
+        "lstm": {
+          "hits": 70,
+          "total": 126,
+          "accuracy_pct": 55.56,
+          "balanced_accuracy_pct": 50.0,
+          "roc_auc": 0.4181
+        }
+      },
+      "recent504": {
+        "logreg": {
+          "hits": 65,
+          "total": 126,
+          "accuracy_pct": 51.59,
+          "balanced_accuracy_pct": 51.25,
+          "roc_auc": 0.5574
+        },
+        "lstm": {
+          "hits": 70,
+          "total": 126,
+          "accuracy_pct": 55.56,
+          "balanced_accuracy_pct": 50.0,
+          "roc_auc": 0.5809
+        }
+      }
+    }
+  ],
+  "pooled": [
+    {
+      "window": "expanding",
+      "model": "logreg",
+      "hits": 274,
+      "total": 509,
+      "accuracy_pct": 53.83,
+      "balanced_accuracy_pct": 53.39,
+      "roc_auc": 0.5092
+    },
+    {
+      "window": "expanding",
+      "model": "lstm",
+      "hits": 274,
+      "total": 509,
+      "accuracy_pct": 53.83,
+      "balanced_accuracy_pct": 50.0,
+      "roc_auc": 0.4782
+    },
+    {
+      "window": "recent504",
+      "model": "logreg",
+      "hits": 273,
+      "total": 509,
+      "accuracy_pct": 53.63,
+      "balanced_accuracy_pct": 53.57,
+      "roc_auc": 0.5337
+    },
+    {
+      "window": "recent504",
+      "model": "lstm",
+      "hits": 252,
+      "total": 509,
+      "accuracy_pct": 49.51,
+      "balanced_accuracy_pct": 47.59,
+      "roc_auc": 0.5201
+    }
+  ],
+  "notes": {
+    "identical_val_test": "validation and test segments identical between windows; only training length differs",
+    "fold4_overlap": "2023-H2 test overlaps previously inspected blocks (retrospective)"
+  },
+  "environment": {
+    "torch": "2.15.0+cu132",
+    "run_at_utc": "2026-12-10T02:42:21.652943+00:00"
+  }
+}

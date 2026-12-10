@@ -1,0 +1,58 @@
+{
+  "source_csv": "/home/qwen/Documents/huntsv2/release_spy_lstm_directional/run/predictions_all_folds.csv",
+  "n_rows_total": 511,
+  "n_ties": 2,
+  "tie_dates": [
+    "2022-08-11",
+    "2023-07-21"
+  ],
+  "n_non_tie": 509,
+  "control_cases": {
+    "perfect_ranking": 1.0,
+    "inverted_ranking": 0.0,
+    "constant_scores": 0.5
+  },
+  "per_fold": [
+    {
+      "fold": 1,
+      "n": 128,
+      "n_up": 75,
+      "n_down": 53,
+      "auc_lstm": 0.4631,
+      "auc_logreg": 0.5753
+    },
+    {
+      "fold": 2,
+      "n": 128,
+      "n_up": 75,
+      "n_down": 53,
+      "auc_lstm": 0.5208,
+      "auc_logreg": 0.4687
+    },
+    {
+      "fold": 3,
+      "n": 127,
+      "n_up": 54,
+      "n_down": 73,
+      "auc_lstm": 0.5294,
+      "auc_logreg": 0.5332
+    },
+    {
+      "fold": 4,
+      "n": 126,
+      "n_up": 70,
+      "n_down": 56,
+      "auc_lstm": 0.4158,
+      "auc_logreg": 0.4173
+    }
+  ],
+  "mean_auc_lstm": 0.4823,
+  "mean_auc_logreg": 0.4986,
+  "duplicate_probability_values_per_fold": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0
+  },
+  "negative_value_explanation": "Previous per-fold AUCs (-0.073, +0.0075, +0.0784, -0.0181) came from a hand-rolled Mann-Whitney implementation with an indexing bug: it summed ranks built over sorted scores using labels in their original order (r[y==1] instead of r[order][y[order]==1]). That scrambles the rank-to-label mapping and yields arbitrary statistics, including negatives. Reproduction confirms: with corrected indexing the same fold-1 data gives 0.46314465408805033, matching sklearn.metrics.roc_auc_score to machine precision. There are no duplicate probability values within any fold (see counts), so tie handling was not a factor."
+}

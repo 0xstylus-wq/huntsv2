@@ -1,0 +1,25 @@
+{
+  "source": "data/syncster/raw/data/stocks/1m/S/SPY.parquet (HF syncster-data/historical-market-data)",
+  "rows": 1114594,
+  "range_utc": [
+    "2016-01-04 14:30:00+00:00",
+    "2026-10-23 19:59:00+00:00"
+  ],
+  "timezone": "stored UTC; session logic in America/New_York",
+  "duplicate_timestamps": 0,
+  "rth_bars": 1057528,
+  "rth_days": 2718,
+  "days_with_interior_minute_gaps": 20,
+  "interior_missing_minutes_total": 669,
+  "early_close_days": 30,
+  "adjustment": "Syncster UNADJUSTED; ratio to adjusted parquet steps at ex-div dates (47 steps >0.3%, 37 within \u00b12d of approx ex-div Fridays). Daily log-returns agree: mean |\u0394|=0.00025, max 0.0101 (crash days, close-time diffs).",
+  "n_1h_candles": 18996,
+  "n_partial_candles": 2753,
+  "candle_rule": "anchored 09:30 NY open; [HH:30, HH+1:30) buckets; final bucket of early-close days partial; no cross-session candles",
+  "early_close_note": "days with !=390 RTH bars (holiday/early closes); last-bar check confirms same set ends before 15:59",
+  "session_anomalies": {
+    "true_early_close_sessions_end_before_1559": 14,
+    "interior_minute_gaps_full_span_days": 16,
+    "note": "30 days total deviate from a clean 390 contiguous RTH minutes; 1h candle construction uses available bars per bucket and marks <60-min buckets partial."
+  }
+}

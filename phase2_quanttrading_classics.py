@@ -151,7 +151,10 @@ def evaluate_causal_strategy(df, targets, cost_bps=COST_BPS):
     # Run the shared causal engine (no stops; phase 2 strategies are signal-only).
     bt = CausalBacktester(df, cost_bps=cost_bps, slippage_bps=0.0,
                           initial_capital=10_000.0, stop_mode="none")
-    result = bt.run(targets.astype(int), warmup=0)
+    
+    # A05-07 FIX: Pass continuous targets to engine (not just int direction).
+    # Engine should handle fractional weights with absolute limit 1x.
+    result = bt.run(targets, warmup=0)
 
     # Reconstruct daily net-return series from the engine's equity curve so that
     # downstream code (plotting, aggregation) keeps working unchanged.
@@ -161,10 +164,28 @@ def evaluate_causal_strategy(df, targets, cost_bps=COST_BPS):
     else:
         net_returns = pd.Series(0.0, index=df.index)
 
-    # Gross returns: rebuild by adding back costs to the net series is complex;
-    # instead recompute gross from positions earned causally at open-to-open.
-    # For reporting parity we approximate gross as net + daily cost drag.
-    gross_returns = net_returns  # conservative: report net-based curve as primary
+    # A05-08 FIX: Properly separate gross and net using P&L of same executed positions.
+    # Gross returns = price movement only (no costs).
+    # Net returns = price movement - costs (what engine reports in equity curve).
+    
+    if len(result.records) > 0:
+        # Build actual executed position series from engine records (signed shares).
+        record_dates = [r.date for r in result.records]
+        
+        # Positions are signed shares; normalize by initial capital to get weight-like values.
+        positions_series = pd.Series(
+            [r.shares_close / 10_000.0 for r in result.records],
+            index=record_dates)
+        
+        # Daily returns from prices (close-to-close).
+        daily_price_returns = df['Close'].pct_change().reindex(record_dates).fillna(0.0)
+        
+        # Gross return per day = position * price_return (before costs).
+        gross_returns = positions_series.shift(1, fill_value=0.0) * daily_price_returns
+        
+    else:
+        # No records - edge case.
+        gross_returns = pd.Series(0.0, index=df.index)
 
     cumulative_net = float((1 + net_returns).prod() - 1)
     cum_series = (1 + net_returns).cumprod()
@@ -178,14 +199,27 @@ def evaluate_causal_strategy(df, targets, cost_bps=COST_BPS):
     n_trades = result.n_fills
     total_costs_pct = float(result.total_costs_paid / 10_000.0 * 100)
 
+    # A05-06 FIX: Use effective index from records, not df.index.
+    # When insolvency halts the simulation early, engine returns fewer records than df has dates.
+    # We must use the actual record dates to avoid length mismatch ValueError.
+    if len(result.records) > 0:
+        record_dates = [r.date for r in result.records]
+        positions_executed = pd.Series(
+            [int(r.shares_close > 0) - int(r.shares_close < 0) for r in result.records],
+            index=record_dates)
+    else:
+        # Edge case: no records at all (shouldn't happen, but be defensive)
+        positions_executed = pd.Series(dtype=float)
+
+    # Compute cumulative gross return from gross_returns series.
+    cumulative_gross = float((1 + gross_returns).prod() - 1) if len(gross_returns) > 0 else 0.0
+
     return {
         "gross_returns": gross_returns,
         "net_returns": net_returns,
-        "positions_executed": pd.Series(
-            [int(r.shares_close > 0) - int(r.shares_close < 0) for r in result.records],
-            index=df.index),
-        "total_return_gross_pct": cumulative_net * 100,  # net is primary honest figure
-        "total_return_net_pct": cumulative_net * 100,
+        "positions_executed": positions_executed,
+        "total_return_gross_pct": cumulative_gross * 100,  # A05-08: actual gross before costs
+        "total_return_net_pct": cumulative_net * 100,      # Net after costs (primary honest figure)
         "max_drawdown_pct": max_drawdown * 100,
         "sharpe_ratio": metrics.get("sharpe_ratio"),
         "n_trades": n_trades,

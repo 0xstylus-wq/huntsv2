@@ -479,6 +479,36 @@ class CausalBacktester:
                     # New cross occurred — release lockout.
                     post_stop_lockout = False
 
+            # A05-01 FIX: Check insolvency at OPEN before stops/targets/adjustments.
+            # Value cash + signed shares at open price. If equity <= 0, liquidate once
+            # at open price, debit costs, cancel pending, and halt (no more fills).
+            if not self.insolvent and self.shares != 0:
+                equity_at_open = self._equity(open_price)
+                if equity_at_open <= 0:
+                    # Insolvency detected at open — liquidate immediately at open price.
+                    self._close_position(i, signal_date, "eod_liquidation", 
+                                         "insolvency_halt_open", exec_price=open_price)
+                    self.insolvent = True
+                    equity = self.cash  # Preserve the deficit; do NOT reset to initial
+                    
+                    # Record this bar and halt immediately.
+                    for f in self.fills[fills_before:]:
+                        comm_today += f.commission
+                        slip_today += f.slippage
+                    
+                    self.records.append(DayRecord(
+                        date=self.data.index[i], open=open_price, close=close_price,
+                        target=int(self.shares > 0) - int(self.shares < 0),
+                        executed=True, trade_side="BUY" if desired == LONG else "SELL",
+                        commission_paid=comm_today, slippage_paid=slip_today,
+                        cash_close=self.cash, shares_close=self.shares, equity_close=equity,
+                    ))
+                    break
+            
+            # If we're already insolvent from a previous bar, don't execute anything.
+            if self.insolvent:
+                break
+
             # 1) Resolve stop gaps at the open (before applying pending order).
             stopped_at_open = self._check_stop_at_open(i, signal_date)
             if stopped_at_open:
@@ -535,11 +565,44 @@ class CausalBacktester:
 
         # Terminal liquidation at final close (explicit event with costs).
         # A04-02 FIX: Must use CLOSE price, not open. Pass it explicitly.
+        # A05-05 FIX: Consolidate the last record AFTER terminal liquidation to include its costs and position change.
         self._i = n - 1
+        
         if self.shares != 0 and not self.insolvent:
             final_close = float(self.data["Close"].iloc[n - 1])
+            
+            # Save signed quantity before mutating position (for audit trail).
+            shares_before_liquidation = self.shares
+            
+            # Get the number of fills before terminal liquidation.
+            fills_before_terminal = len(self.fills)
+            
             self._close_position(n - 1, self.data.index[n - 2] if n >= 2 else None,
                                  "eod_liquidation", "end_of_window", exec_price=final_close)
+            
+            # A05-05 FIX: Update the last record to reflect terminal liquidation.
+            # This ensures the last record's costs and position match all fills including liquidation.
+            if self.records:
+                last_record = self.records[-1]
+                
+                # Accumulate costs from ALL terminal liquidation fill(s).
+                comm_terminal = sum(f.commission for f in self.fills[fills_before_terminal:])
+                slip_terminal = sum(f.slippage for f in self.fills[fills_before_terminal:])
+                
+                # Update the last record with consolidated information.
+                # Note: We use object.__setattr__ because DayRecord may be frozen/namedtuple-like.
+                object.__setattr__(last_record, 'commission_paid', 
+                                   last_record.commission_paid + comm_terminal)
+                object.__setattr__(last_record, 'slippage_paid', 
+                                   last_record.slippage_paid + slip_terminal)
+                
+                # CRITICAL: Update cash_close and shares_close to reflect post-liquidation state.
+                # After terminal liquidation, shares=0 and cash=final_equity.
+                object.__setattr__(last_record, 'cash_close', self.cash)
+                object.__setattr__(last_record, 'shares_close', self.shares)  # Now zero after liquidation
+                
+                # Equity should equal cash when position is flat (shares=0).
+                object.__setattr__(last_record, 'equity_close', self.cash)
 
         return CausalResult(
             records=self.records, fills=self.fills,
@@ -720,22 +783,49 @@ def build_result_record(asset: str, result: CausalResult, fast: int, slow: int, 
 # ─────────────────────────────────────────────
 
 def _count_closed_operations(result) -> int:
-    """A04-06 FIX: Count CLOSED round-trip operations, not raw fills.
-
-    A reversal is two fills but one operation transition; an entry+exit is one
-    closed operation. We approximate closed operations by counting position
-    transitions from non-zero back to zero (a completed round trip), which is the
-    meaningful 'trade' unit for the >=10 threshold.
+    """A05-03 FIX: Count CLOSED round-trip operations by reconstructing cycles from fills.
+    
+    A reversal closes one operation and opens another (counts as 1 closed op).
+    Entry + complete exit = one operation. Terminal liquidation closes the last.
+    Partial adjustment does NOT complete cycle.
+    
+    We track position direction through ordered fills:
+    - When we go from non-zero to zero, that's a completed round trip (+1)
+    - When we reverse (e.g., long->short), that closes one op and opens another (+1 closed)
+    - Terminal liquidation at end counts if there was an open position
+    
+    This correctly handles reversals which the old implementation missed.
     """
-    closed = 0
-    prev_dir = 0
-    for rec in result.records:
-        cur_dir = 1 if rec.shares_close > 0 else (-1 if rec.shares_close < 0 else 0)
-        # A round trip completes when we return to flat from a non-flat state.
-        if prev_dir != 0 and cur_dir == 0:
-            closed += 1
-        prev_dir = cur_dir
-    return closed
+    from week1_macd_refinement import FillRecord
+    
+    # Sort fills by date to ensure correct ordering
+    sorted_fills = sorted(result.fills, key=lambda f: (f.date, f.signal_date))
+    
+    closed_ops = 0
+    prev_direction = 0  # Start flat
+    
+    for fill in sorted_fills:
+        current_dir = fill.direction_after
+        
+        # A cycle completes when we return to flat from any non-flat state
+        if prev_direction != 0 and current_dir == 0:
+            closed_ops += 1
+        
+        # A reversal also counts as closing the previous operation
+        # (e.g., long -> short closes the long, then opens a new short)
+        elif prev_direction != 0 and current_dir != 0 and current_dir != prev_direction:
+            # This is a reversal: close previous op (+1), open new one
+            closed_ops += 1
+        
+        prev_direction = current_dir
+    
+    # Terminal liquidation: if we end with an open position, that's the final close
+    # Note: The backtester should always liquidate at terminal, so this may not trigger
+    # But we check anyway for completeness
+    if prev_direction != 0:
+        closed_ops += 1
+    
+    return closed_ops
 
 
 def _config_turnover(result) -> float:
@@ -755,7 +845,7 @@ def _config_id(cand: dict) -> str:
 
 def select_config_walk_forward(df: pd.DataFrame, train_end: str | None, val_end: str,
                                candidates: list[dict] | None = None,
-                               min_trades: int = 10) -> dict | None:
+                               min_trades: int = 10, cost_bps: float = 5.0) -> dict | None:
     """Select the best config using ONLY data up to `val_end` (no test peeking).
 
     A04-06 FIXES:
@@ -766,6 +856,10 @@ def select_config_walk_forward(df: pd.DataFrame, train_end: str | None, val_end:
       - Tie-breaks by: higher net Sharpe, then lower drawdown, then lower turnover,
         then stable config id (deterministic ordering).
       - A zero drawdown is treated as a large finite value, never infinity.
+
+    A05-02 FIX:
+      - Added cost_bps parameter to propagate CLI cost to selection stage.
+      - Previously hardcoded to 5.0 bps regardless of user input.
 
     Returns the chosen candidate dict or None if no positive-Sharpe candidate with
     enough closed operations qualifies (caller should stay CASH).
@@ -795,7 +889,7 @@ def select_config_walk_forward(df: pd.DataFrame, train_end: str | None, val_end:
     for cand in candidates:
         res = run_causal_backtest(
             df_val, fast=cand["fast"], slow=cand["slow"], signal=cand["signal"],
-            cost_bps=5.0, stop_mode=cand.get("stop_mode", "none"),
+            cost_bps=cost_bps, stop_mode=cand.get("stop_mode", "none"),
             stop_fraction=cand.get("stop_fraction"),
         )
         closed_ops = _count_closed_operations(res)
@@ -967,7 +1061,7 @@ def run_walk_forward_windows(df: pd.DataFrame, cost_bps: float = 5.0) -> dict:
     for test_year in range(2021, 2026):
         val_end = pd.Timestamp(f"{test_year - 1}-12-31")
         chosen = select_config_walk_forward(df, train_end=None, val_end=str(val_end.date()),
-                                            candidates=candidates, min_trades=10)
+                                            candidates=candidates, min_trades=10, cost_bps=cost_bps)
         windows.append({
             "test_year": test_year,
             "validation_cutoff": str(val_end.date()),

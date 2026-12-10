@@ -1,0 +1,19 @@
+{
+  "package": "0xlean/spy-lstm-forecast",
+  "files": {
+    "LICENSE": "164a6d429025ad852e37df093b686bbbe300da8bd74106e39930650b73c12874",
+    "README.md": "e6fe333d717a5379df28656e8af3d5b509aeb0541678854fc8ba979a03af1ada",
+    "code/evaluate_repro.py": "bb563f2416022e2179a525c5f59cc242e5e4b508f7046a162349ac63bb6ea405",
+    "code/infer_one_day.py": "4ca07174e2bbddf01962320fb63d9cecd1534cb16ed01d9693c62e275fbc1ac2",
+    "code/prospective_predict.py": "1ce914c8759cfe19c1a6c75fa21191f80baced4324a20149f6ae1b7e476d93a1",
+    "code/smoke_test.py": "f1b9937186d6dafeb352d5860f5c99a865a778fd2d17122eb274e63304ec3cab",
+    "code/train_repro.py": "b8d48b101b92ae59eab243954bcada81c045c2ea2df0bed10ece97fc653464ad",
+    "docs/AUDIT_REPORT.md": "630576c766f570b6db51d7cbfedaa8dcc219bd8f5e435a7a2afa227efa8f8e33",
+    "docs/PROSPECTIVE_PROTOCOL.md": "e8a6459d5b957de499eec542f080b1a675c354db92068f3f4ce39d69ce0cc30b",
+    "docs/metrics_retrospective.json": "41742de9ec0ca2a93e9caa21fb080b89df35efc4d03df2e16204a52e452125b0",
+    "docs/reconstruction_meta.json": "f254a757ac52f06a52c596cc00d264ccd3526889c6097dc12d08342185a45bd3",
+    "model/config.json": "a951679fc15e7d4c6008c0605457b5b75020d39811d34afd0f288020d5a5dae1",
+    "model/model.safetensors": "dddab7ecb8bd54375c52725587dcc066a85d51792b9343e8b6510dc0857ea411",
+    "requirements.txt": "1db02cfc9c5f3b114b3366df2665fd0deda3091f6a646cb6c51ccc2804dc93b7"
+  }
+}

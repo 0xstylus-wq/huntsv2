@@ -489,11 +489,15 @@ class RiskMergerAgent:
         self.evaluation_results = {r.strategy_id: r for r in evaluation_results}
         
     def compute_risk_parity_weights(self) -> dict[str, float]:
-        """Calcula pesos para risk parity (igual contribución al riesgo)."""
+        """Calcula pesos para risk parity (igual contribución al riesgo).
+        
+        A05-04 FIX: Handle None volatility gracefully. Only include strategies with
+        valid positive volatility; exclude undefined or zero values to avoid division errors.
+        """
         # Risk Parity: asignar peso inversamente proporcional a la volatilidad
         volatilities = {
             sid: r.volatility for sid, r in self.evaluation_results.items()
-            if r.status == "success" and r.volatility > 0
+            if r.status == "success" and r.volatility is not None and r.volatility > 0
         }
         
         if not volatilities:
@@ -509,12 +513,16 @@ class RiskMergerAgent:
         return weights
     
     def compute_sharpe_optimal_weights(self) -> dict[str, float]:
-        """Calcula pesos óptimos maximizando Sharpe del portafolio."""
+        """Calcula pesos óptimos maximizando Sharpe del portafolio.
+        
+        A05-04 FIX: Handle None sharpe_ratio gracefully. Only include strategies with
+        valid positive Sharpe ratio; exclude undefined values from weighting.
+        """
         # Optimización simple: peso proporcional a Sharpe^2
         sharpe_scores = {
             sid: max(0.0, r.sharpe_ratio) ** 2 
             for sid, r in self.evaluation_results.items()
-            if r.status == "success"
+            if r.status == "success" and r.sharpe_ratio is not None
         }
         
         if not sharpe_scores or sum(sharpe_scores.values()) == 0:
@@ -526,13 +534,21 @@ class RiskMergerAgent:
         return weights
     
     def compute_drawdown_adjusted_weights(self) -> dict[str, float]:
-        """Pesos que penalizan drawdowns grandes."""
+        """Pesos que penalizan drawdowns grandes.
+        
+        A05-04 FIX: Handle None sharpe_ratio gracefully. Only include strategies with
+        valid Sharpe ratio; exclude undefined values from scoring.
+        """
         # Score = Sharpe - λ * MaxDD (λ = 0.5 típico)
         lambda_penalty = 0.5
         
         scores = {}
         for sid, r in self.evaluation_results.items():
             if r.status != "success":
+                continue
+            
+            # Skip strategies with undefined Sharpe ratio
+            if r.sharpe_ratio is None:
                 continue
                 
             dd_penalty = abs(r.max_drawdown_pct) / 100.0
@@ -588,18 +604,28 @@ class RiskMergerAgent:
         return merged_portfolio
     
     def _compute_portfolio_metrics(self, strategies: list[EvaluationResult]) -> dict[str, float]:
-        """Calcula métricas del portafolio igual ponderado."""
+        """Calcula métricas del portafolio igual ponderado.
+        
+        A05-04 FIX: Handle None metrics gracefully when computing averages.
+        Only include valid (non-None) values in each metric's average.
+        """
         if not strategies:
             return {}
             
-        # Promedio simple (igual ponderación)
+        # Promedio simple (igual ponderación), excluding None values per metric
         avg_return = np.mean([s.total_return_pct for s in strategies])
-        avg_sharpe = np.mean([s.sharpe_ratio for s in strategies])
+        
+        sharpe_values = [s.sharpe_ratio for s in strategies if s.sharpe_ratio is not None]
+        avg_sharpe = np.mean(sharpe_values) if sharpe_values else 0.0
+        
+        cagr_values = [s.cagr for s in strategies if s.cagr is not None]
+        avg_cagr = float(np.mean(cagr_values)) if cagr_values else 0.0
+        
         avg_dd = np.mean([s.max_drawdown_pct for s in strategies])
         
         return {
             "avg_total_return_pct": float(avg_return),
-            "avg_cagr": float(np.mean([s.cagr for s in strategies])),
+            "avg_cagr": avg_cagr,
             "avg_sharpe_ratio": float(avg_sharpe),
             "avg_max_drawdown_pct": float(avg_dd),
             "n_strategies": len(strategies),

@@ -307,12 +307,12 @@ def reinforcement_learning_sizing(df, base_signal):
     # Scale position by inverse volatility (risk parity principle)
     vol_adjusted_size = signal_strength / vol_series
     
-    # Cap at maximum position size of 2x leverage
-    max_position = 2.0
+    # A05-07 FIX: Cap at maximum position size of 1x leverage (audit requirement).
+    max_position = 1.0
     rl_positions = np.clip(vol_adjusted_size * base_signal.fillna(0.0), -max_position, max_position)
     
     print(f"✅ RL-based sizing implemented")
-    print(f"   Max position: {max_position}x leverage")
+    print(f"   Max position: {max_position}x leverage (A05-07 fix)")
     print(f"   Average |position|: {np.mean(np.abs(rl_positions)):.3f}")
     
     return pd.Series(rl_positions, index=df.index)
@@ -368,15 +368,13 @@ def evaluate_advanced_strategies(df, phase3_results):
         ("Sentiment-Filtered Ensemble", phase3_results['sentiment_positions']),
         ("RL-Based Position Sizing", phase3_results['rl_positions']),
     ]:
-        # Round continuous RL positions to {-1, 0, +1} direction for the engine.
+        # A05-07 FIX: Pass continuous targets to engine (not rounded direction).
+        # Engine should handle fractional weights with absolute limit 1x.
         tgt = pd.Series(targets, index=df.index)
-        direction = pd.Series(0, index=df.index, dtype=int)
-        direction[tgt > 0.5] = 1
-        direction[tgt < -0.5] = -1
 
         bt = CausalBacktester(df, cost_bps=COST_BPS, slippage_bps=0.0,
                               initial_capital=10_000.0, stop_mode="none")
-        result = bt.run(direction, warmup=0)
+        result = bt.run(tgt, warmup=0)
 
         equity = result.equity_curve()
         net_ret = equity.pct_change().fillna(0.0) if len(equity) >= 2 else pd.Series(0.0, index=df.index)

@@ -1,0 +1,20 @@
+{
+  "architecture": "PriceLSTM",
+  "input_size": 1,
+  "hidden_size": 64,
+  "num_layers": 2,
+  "dropout": 0.2,
+  "context_length": 60,
+  "normalization": {
+    "mean": 172.32662591862874,
+    "std": 161.82900370713793,
+    "fit_on": "rows with date <= 2026-07-17 only"
+  },
+  "training": {
+    "seed": 20261213,
+    "epochs": 10,
+    "batch_size": 32,
+    "lr": 0.001
+  },
+  "data_sha256": "8427be4542bd83452c521a059576a071514fd0ee84579a4e3ac98d7bd26dd2c6"
+}

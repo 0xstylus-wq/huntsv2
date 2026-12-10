@@ -1,0 +1,419 @@
+{
+  "run": "spy-directional-walkforward-v1",
+  "seed": 20261210,
+  "context_returns": 60,
+  "hidden": 32,
+  "data_sha256": "ea7c32c2ca15b8e634e377b068a0486e5a4d3158bb981d04f523e2f51ba1cfe7",
+  "protocol_file": "PROTOCOL.md (fixed before training)",
+  "folds": [
+    {
+      "fold": 1,
+      "train_origins_upto": "2019-12-31",
+      "val": [
+        "2020-01-01",
+        "2020-06-30"
+      ],
+      "test_targets_from_to": [
+        "2020-07-02",
+        "2021-01-04"
+      ],
+      "val_balanced_accuracy_lstm_pct": 50.0,
+      "models": [
+        {
+          "model": "lstm",
+          "hits": 75,
+          "total": 128,
+          "ties_excluded": 0,
+          "accuracy_pct": 58.59,
+          "balanced_accuracy_pct": 50.0,
+          "confusion_tn_fp_fn_tp": [
+            0,
+            53,
+            0,
+            75
+          ]
+        },
+        {
+          "model": "logistic_regression",
+          "hits": 73,
+          "total": 128,
+          "ties_excluded": 0,
+          "accuracy_pct": 57.03,
+          "balanced_accuracy_pct": 55.86,
+          "confusion_tn_fp_fn_tp": [
+            26,
+            27,
+            28,
+            47
+          ]
+        },
+        {
+          "model": "always_up",
+          "hits": 75,
+          "total": 128,
+          "ties_excluded": 0,
+          "accuracy_pct": 58.59,
+          "balanced_accuracy_pct": 50.0,
+          "confusion_tn_fp_fn_tp": [
+            0,
+            53,
+            0,
+            75
+          ]
+        },
+        {
+          "model": "always_down",
+          "hits": 53,
+          "total": 128,
+          "ties_excluded": 0,
+          "accuracy_pct": 41.41,
+          "balanced_accuracy_pct": 50.0,
+          "confusion_tn_fp_fn_tp": [
+            53,
+            0,
+            75,
+            0
+          ]
+        },
+        {
+          "model": "repeat_last_direction",
+          "hits": 59,
+          "total": 128,
+          "ties_excluded": 0,
+          "accuracy_pct": 46.09,
+          "balanced_accuracy_pct": 44.31,
+          "confusion_tn_fp_fn_tp": [
+            18,
+            35,
+            34,
+            41
+          ]
+        }
+      ]
+    },
+    {
+      "fold": 2,
+      "train_origins_upto": "2020-12-31",
+      "val": [
+        "2021-01-01",
+        "2021-06-30"
+      ],
+      "test_targets_from_to": [
+        "2021-07-02",
+        "2022-01-03"
+      ],
+      "val_balanced_accuracy_lstm_pct": 50.0,
+      "models": [
+        {
+          "model": "lstm",
+          "hits": 75,
+          "total": 128,
+          "ties_excluded": 0,
+          "accuracy_pct": 58.59,
+          "balanced_accuracy_pct": 50.0,
+          "confusion_tn_fp_fn_tp": [
+            0,
+            53,
+            0,
+            75
+          ]
+        },
+        {
+          "model": "logistic_regression",
+          "hits": 67,
+          "total": 128,
+          "ties_excluded": 0,
+          "accuracy_pct": 52.34,
+          "balanced_accuracy_pct": 49.65,
+          "confusion_tn_fp_fn_tp": [
+            18,
+            35,
+            26,
+            49
+          ]
+        },
+        {
+          "model": "always_up",
+          "hits": 75,
+          "total": 128,
+          "ties_excluded": 0,
+          "accuracy_pct": 58.59,
+          "balanced_accuracy_pct": 50.0,
+          "confusion_tn_fp_fn_tp": [
+            0,
+            53,
+            0,
+            75
+          ]
+        },
+        {
+          "model": "always_down",
+          "hits": 53,
+          "total": 128,
+          "ties_excluded": 0,
+          "accuracy_pct": 41.41,
+          "balanced_accuracy_pct": 50.0,
+          "confusion_tn_fp_fn_tp": [
+            53,
+            0,
+            75,
+            0
+          ]
+        },
+        {
+          "model": "repeat_last_direction",
+          "hits": 66,
+          "total": 128,
+          "ties_excluded": 0,
+          "accuracy_pct": 51.56,
+          "balanced_accuracy_pct": 50.09,
+          "confusion_tn_fp_fn_tp": [
+            22,
+            31,
+            31,
+            44
+          ]
+        }
+      ]
+    },
+    {
+      "fold": 3,
+      "train_origins_upto": "2021-12-31",
+      "val": [
+        "2022-01-01",
+        "2022-06-30"
+      ],
+      "test_targets_from_to": [
+        "2022-07-05",
+        "2023-01-04"
+      ],
+      "val_balanced_accuracy_lstm_pct": 50.0,
+      "models": [
+        {
+          "model": "lstm",
+          "hits": 54,
+          "total": 127,
+          "ties_excluded": 1,
+          "accuracy_pct": 42.52,
+          "balanced_accuracy_pct": 50.0,
+          "confusion_tn_fp_fn_tp": [
+            0,
+            73,
+            0,
+            54
+          ]
+        },
+        {
+          "model": "logistic_regression",
+          "hits": 62,
+          "total": 127,
+          "ties_excluded": 1,
+          "accuracy_pct": 48.82,
+          "balanced_accuracy_pct": 51.62,
+          "confusion_tn_fp_fn_tp": [
+            24,
+            49,
+            16,
+            38
+          ]
+        },
+        {
+          "model": "always_up",
+          "hits": 54,
+          "total": 127,
+          "ties_excluded": 1,
+          "accuracy_pct": 42.52,
+          "balanced_accuracy_pct": 50.0,
+          "confusion_tn_fp_fn_tp": [
+            0,
+            73,
+            0,
+            54
+          ]
+        },
+        {
+          "model": "always_down",
+          "hits": 73,
+          "total": 127,
+          "ties_excluded": 1,
+          "accuracy_pct": 57.48,
+          "balanced_accuracy_pct": 50.0,
+          "confusion_tn_fp_fn_tp": [
+            73,
+            0,
+            54,
+            0
+          ]
+        },
+        {
+          "model": "repeat_last_direction",
+          "hits": 66,
+          "total": 127,
+          "ties_excluded": 1,
+          "accuracy_pct": 51.97,
+          "balanced_accuracy_pct": 50.75,
+          "confusion_tn_fp_fn_tp": [
+            43,
+            30,
+            31,
+            23
+          ]
+        }
+      ]
+    },
+    {
+      "fold": 4,
+      "train_origins_upto": "2022-12-31",
+      "val": [
+        "2023-01-01",
+        "2023-06-30"
+      ],
+      "test_targets_from_to": [
+        "2023-07-05",
+        "2024-01-03"
+      ],
+      "val_balanced_accuracy_lstm_pct": 50.0,
+      "models": [
+        {
+          "model": "lstm",
+          "hits": 70,
+          "total": 126,
+          "ties_excluded": 1,
+          "accuracy_pct": 55.56,
+          "balanced_accuracy_pct": 50.0,
+          "confusion_tn_fp_fn_tp": [
+            0,
+            56,
+            0,
+            70
+          ]
+        },
+        {
+          "model": "logistic_regression",
+          "hits": 61,
+          "total": 126,
+          "ties_excluded": 1,
+          "accuracy_pct": 48.41,
+          "balanced_accuracy_pct": 47.14,
+          "confusion_tn_fp_fn_tp": [
+            20,
+            36,
+            29,
+            41
+          ]
+        },
+        {
+          "model": "always_up",
+          "hits": 70,
+          "total": 126,
+          "ties_excluded": 1,
+          "accuracy_pct": 55.56,
+          "balanced_accuracy_pct": 50.0,
+          "confusion_tn_fp_fn_tp": [
+            0,
+            56,
+            0,
+            70
+          ]
+        },
+        {
+          "model": "always_down",
+          "hits": 56,
+          "total": 126,
+          "ties_excluded": 1,
+          "accuracy_pct": 44.44,
+          "balanced_accuracy_pct": 50.0,
+          "confusion_tn_fp_fn_tp": [
+            56,
+            0,
+            70,
+            0
+          ]
+        },
+        {
+          "model": "repeat_last_direction",
+          "hits": 67,
+          "total": 126,
+          "ties_excluded": 1,
+          "accuracy_pct": 53.17,
+          "balanced_accuracy_pct": 52.5,
+          "confusion_tn_fp_fn_tp": [
+            26,
+            30,
+            29,
+            41
+          ]
+        }
+      ]
+    }
+  ],
+  "pooled": [
+    {
+      "model": "lstm",
+      "hits": 274,
+      "total": 509,
+      "accuracy_pct": 53.83,
+      "balanced_accuracy_pct": 50.0,
+      "confusion_tn_fp_fn_tp": [
+        0,
+        235,
+        0,
+        274
+      ]
+    },
+    {
+      "model": "logistic_regression",
+      "hits": 263,
+      "total": 509,
+      "accuracy_pct": 51.67,
+      "balanced_accuracy_pct": 50.66,
+      "confusion_tn_fp_fn_tp": [
+        88,
+        147,
+        99,
+        175
+      ]
+    },
+    {
+      "model": "always_up",
+      "hits": 274,
+      "total": 509,
+      "accuracy_pct": 53.83,
+      "balanced_accuracy_pct": 50.0
+    },
+    {
+      "model": "always_down",
+      "hits": 235,
+      "total": 509,
+      "accuracy_pct": 46.17,
+      "balanced_accuracy_pct": 50.0
+    },
+    {
+      "model": "repeat_last_direction",
+      "hits": 258,
+      "total": 509,
+      "accuracy_pct": 50.69,
+      "balanced_accuracy_pct": 50.38
+    }
+  ],
+  "pre_registered_criterion": {
+    "rule": "acc > max(always_up, repeat) by >=2pp AND balanced_acc >= 52% AND wins in >=3/4 folds",
+    "lstm_advantage_pp_vs_best_baseline": 0.0,
+    "balanced_accuracy_pct": 50.0,
+    "folds_won": "0/4",
+    "criterion_met": false
+  },
+  "freeze_decision": "DO NOT FREEZE: references win or criterion not met; report as negative result",
+  "previously_analyzed_segments": {
+    "fold4_overlap": "Fold 4 test (2023-07..2023-12) overlaps run-1 absolute-price LSTM test block (year 2023). Labeled partially retrospective.",
+    "folds_1_3": "Target dates 2020-H2, 2021-H2, 2022-H2 never scored in prior repo artifacts.",
+    "old_61_100": "Exploratory observation only (2026-07..2026-12); not a test segment here."
+  },
+  "environment": {
+    "python": "3.14.8",
+    "torch": "2.15.0+cu132",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "run_at_utc": "2026-12-10T02:24:18.106166+00:00"
+  }
+}
