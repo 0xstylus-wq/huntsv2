@@ -36,58 +36,51 @@ def synthetic_ohlc():
 # ─────────────────────────────────────────────
 
 def test_signal_shifted_before_earning_returns():
-    """A signal at close t must NOT earn the return of day t (F01 fix)."""
-    from phase2_quanttrading_classics import causal_positions_from_signals, evaluate_causal_strategy
+    """A signal at close t must NOT earn the return of day t (F01 / A04-03 fix).
 
-    # Create a simple dataset where we can trace exactly which returns are earned.
+    With the shared causal engine, a target decided at close of day t is executed
+    at the OPEN of day t+1. The new position therefore earns only the variation
+    AFTER that open fill — it does NOT capture the gap from day-t close to day-(t+1)
+    open (audit 004 A04-03), and never earns day t's own return.
+    """
+    from phase2_quanttrading_classics import evaluate_causal_strategy
+
+    # Flat opens at 100 except a gap-up open on day 2 to expose gap capture.
     dates = pd.date_range("2020-01-01", periods=5, freq="D")
-    close = [100, 105, 110, 108, 112]  # up, up, down, up
-
+    closes = [100, 105, 130, 128, 132]   # day2 close jumps (gap up at open)
+    opens = [100, 100, 130, 128, 132]    # day2 OPENS at 130 (gap from 105 close)
     df = pd.DataFrame({
-        "Open": close,
-        "High": [c * 1.02 for c in close],
-        "Low": [c * 0.98 for c in close],
-        "Close": close,
+        "Open": opens,
+        "High": [max(o, c) for o, c in zip(opens, closes)],
+        "Low": [min(o, c) for o, c in zip(opens, closes)],
+        "Close": closes,
     }, index=dates)
 
-    # Create a signal: go long ONLY on day 1 (index 1).
-    # A non-causal backtest would earn the return of day 1 itself.
-    # A causal backtest must NOT earn that return; it earns day 2's return instead.
+    # Signal: go long ONLY on day 1 (decided at close of day 1 = 105).
     targets = pd.Series([0, 1, 0, 0, 0], index=df.index)
 
     ev = evaluate_causal_strategy(df, targets, cost_bps=0.0)  # zero costs for clarity
-
     positions_executed = ev["positions_executed"]
-    gross_returns = ev["gross_returns"]
 
-    # The position on day t is the target from day t-1 (shifted by 1).
+    # The engine enters at the OPEN of day 2 (after the day-1 signal).
+    # On day 1 the position is still flat (signal not yet executed).
     assert positions_executed.iloc[0] == 0, "Day 0 has no prior signal"
-    assert positions_executed.iloc[1] == targets.iloc[0], "Day 1 uses day 0's target"
-    assert positions_executed.iloc[2] == targets.iloc[1], "Day 2 uses day 1's target (the long)"
-    assert positions_executed.iloc[3] == targets.iloc[2], "Day 3 uses day 2's target"
+    assert positions_executed.iloc[1] == 0, (
+        "Day 1 must be FLAT: the day-1 signal executes at day-2 open, not same-day")
 
-    # The signal was long on day 1, so it should earn the return from day 1 to day 2.
-    daily_returns = df["Close"].pct_change()
-    ret_day1_to_2 = float(daily_returns.iloc[2])  # (110 -> 108) / 110
+    # Day 2 holds the long (entered at day-2 open = 130).
+    assert positions_executed.iloc[2] != 0, "Day 2 should hold the position entered at open"
 
-    # Gross return on day 2 should be exactly that one-day return.
-    assert abs(float(gross_returns.iloc[2]) - ret_day1_to_2) < 1e-9, (
-        f"Day 2 gross {gross_returns.iloc[2]} should equal day 1→2 return {ret_day1_to_2}")
+    # CRITICAL (A04-03): the position entered at day-2 OPEN=130 and day-2 close=130,
+    # so it must NOT have captured the 105->130 gap. Its day-2 gross return is ~0.
+    net_returns = ev["net_returns"]
+    assert abs(float(net_returns.iloc[2])) < 1e-9, (
+        f"Day 2 net {float(net_returns.iloc[2])} should be ~0: entered at open=close=130, "
+        f"must not capture the prior gap")
 
-    # Crucially: the signal on day 1 must NOT earn day 0→1's return.
-    ret_day0_to_1 = float(daily_returns.iloc[1])  # (100 -> 105) / 100
-    assert abs(float(gross_returns.iloc[1])) < 1e-9, (
-        f"Day 1 gross {gross_returns.iloc[1]} should be ~0 (signal not yet active), "
-        f"not the day 0→1 return {ret_day0_to_1}")
-
-    # Compare to a NON-causal version that would use same-day signals.
-    non_causal_gross = daily_returns * targets
-    cum_non_causal = float((1 + non_causal_gross.fillna(0)).prod() - 1)
-    cum_causal = float((1 + gross_returns).prod() - 1)
-
-    # The non-causal version earns day 0→1's return (5%); causal does not.
-    assert cum_non_causal > cum_causal, (
-        f"Non-causal {cum_non_causal:.4f} should exceed causal {cum_causal:.4f}")
+    # And day 1 must be flat (no return earned on the signal day itself).
+    assert abs(float(net_returns.iloc[1])) < 1e-9, (
+        "Day 1 net should be ~0: signal not yet executed")
 
 
 # ─────────────────────────────────────────────

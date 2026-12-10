@@ -222,23 +222,32 @@ class ComparisonResult:
 
 
 def compute_metrics(equity: pd.Series, periods_per_year: int = 252) -> dict:
-    """Métricas estándar sobre una curva de equity al cierre."""
+    """Métricas estándar sobre una curva de equity al cierre.
+
+    A04-08 FIX: Emite BOTH `"sharpe"` (legacy contract used by existing tests and
+    the strategy_spec pipeline) AND `"sharpe_ratio"` (the contract expected by the
+    multi-agent orchestrator and newer reports), so a single value reaches every
+    caller without loss. Undefined Sharpe is reported as None, never a fictitious 0.
+    """
     eq = np.asarray(equity.values, dtype=float)
     if len(eq) < 2:
-        return {"total_return_pct": 0.0, "sharpe": 0.0, "max_drawdown_pct": 0.0}
+        return {"total_return_pct": 0.0, "sharpe": None, "sharpe_ratio": None,
+                "max_drawdown_pct": 0.0}
 
     total_return = (eq[-1] / eq[0]) - 1.0
     rets = np.diff(eq) / eq[:-1]
     std = float(np.std(rets))
-    sharpe = float(np.mean(rets) / std * np.sqrt(periods_per_year)) if std > 0 else 0.0
+    sharpe = float(np.mean(rets) / std * np.sqrt(periods_per_year)) if std > 0 else None
 
     roll_max = np.maximum.accumulate(eq)
     dd = (eq - roll_max) / roll_max
     max_dd = float(abs(dd.min()))
 
+    sharpe_rounded = round(sharpe, 4) if sharpe is not None else None
     return {
         "total_return_pct": round(total_return * 100, 4),
-        "sharpe": round(sharpe, 4),
+        "sharpe": sharpe_rounded,          # legacy key (backward compatible)
+        "sharpe_ratio": sharpe_rounded,   # new contract key (A04-08)
         "max_drawdown_pct": round(max_dd * 100, 4),
     }
 

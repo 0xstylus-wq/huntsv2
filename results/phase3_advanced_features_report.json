@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generated_at": "2026-12-09T20:48:57.609091",
+    "generated_at": "2026-12-09T21:57:29.579767",
     "phase": "Phase 3 - Advanced Features",
     "components_implemented": [
       "Market Regime Detection (causal expanding-window thresholds)",
@@ -56,19 +56,19 @@
   "advanced_strategies_evaluation": [
     {
       "strategy_name": "Sentiment-Filtered Ensemble",
-      "total_return_pct": -4.87125392376202,
-      "max_drawdown_pct": 10.17119536837523,
-      "sharpe_ratio": -0.101863,
-      "sharpe": -0.101863,
-      "return_dd_ratio": -0.4789263943260747
+      "total_return_pct": -0.40089993236516186,
+      "max_drawdown_pct": 10.467933308800005,
+      "sharpe_ratio": 0.011557,
+      "sharpe": 0.011557,
+      "return_dd_ratio": -0.038297906620033594
     },
     {
       "strategy_name": "RL-Based Position Sizing",
-      "total_return_pct": -11.02385599852197,
-      "max_drawdown_pct": 19.546438307606973,
-      "sharpe_ratio": -0.101863,
-      "sharpe": -0.101863,
-      "return_dd_ratio": -0.5639828507391942
+      "total_return_pct": -0.40089993236516186,
+      "max_drawdown_pct": 10.467933308800005,
+      "sharpe_ratio": 0.011557,
+      "sharpe": 0.011557,
+      "return_dd_ratio": -0.038297906620033594
     }
   ]
 }

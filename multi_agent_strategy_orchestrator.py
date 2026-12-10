@@ -60,28 +60,32 @@ class NormalizedStrategy:
 
 @dataclass
 class EvaluationResult:
-    """Resultado de evaluación de una estrategia."""
+    """Resultado de evaluación de una estrategia.
+
+    A04-08 FIX: metric fields are Optional[float] so undefined values stay None
+    rather than being coerced to a fictitious 0.0 that corrupts rankings.
+    """
     strategy_id: str
     config_hash: str
     window_id: str
-    
-    # Métricas principales
+
+    # Métricas principales (None = indefinido, nunca 0 ficticio)
     total_return_pct: float
-    cagr: float
-    sharpe_ratio: float
+    cagr: "float | None"
+    sharpe_ratio: "float | None"
     max_drawdown_pct: float
-    win_rate: float
+    win_rate: "float | None"
     n_trades: int
-    
+
     # Métricas de riesgo
-    volatility: float
-    var_95: float  # Value at Risk 95%
-    cvar_95: float  # Conditional VaR (Expected Shortfall)
-    
+    volatility: "float | None"
+    var_95: "float | None"  # Value at Risk 95%
+    cvar_95: "float | None"  # Conditional VaR (Expected Shortfall)
+
     # Leverage info
     max_leverage_used: float
     avg_exposure: float
-    
+
     # Metadata
     execution_time_sec: float
     status: str  # "success" | "failed" | "timeout"
@@ -398,21 +402,23 @@ class EvaluatorAgent:
             strategy_id=strategy.spec_id,
             config_hash=strategy.source.raw_data.get("config_hash", ""),
             window_id="full_sample",  # O ventanas walk-forward
-            
+
             total_return_pct=metrics.get("total_return_pct", 0.0),
-            cagr=metrics.get("cagr", 0.0),
-            sharpe_ratio=metrics.get("sharpe_ratio", 0.0),
+            cagr=metrics.get("cagr"),
+            # A04-08 FIX: read the unified sharpe key; preserve None for undefined
+            # instead of substituting a fictitious 0.0 that corrupts rankings.
+            sharpe_ratio=metrics.get("sharpe_ratio", metrics.get("sharpe")),
             max_drawdown_pct=metrics.get("max_drawdown_pct", 0.0),
-            win_rate=metrics.get("win_rate", 0.0),
+            win_rate=metrics.get("win_rate"),
             n_trades=result_dict.get("n_trades", 0),
-            
-            volatility=metrics.get("volatility", 0.0),
-            var_95=metrics.get("var_95", 0.0),
-            cvar_95=metrics.get("cvar_95", 0.0),
-            
+
+            volatility=metrics.get("volatility"),
+            var_95=metrics.get("var_95"),
+            cvar_95=metrics.get("cvar_95"),
+
             max_leverage_used=result_dict.get("max_leverage", 1.0),
             avg_exposure=result_dict.get("exposure_fraction", 0.0),
-            
+
             execution_time_sec=0.0,  # Medir en producción
             status="success",
         )
@@ -553,9 +559,10 @@ class RiskMergerAgent:
             if r.status == "success"
         ]
         
+        # A04-08 FIX: sort with None-safe key (undefined Sharpe ranks last, not first).
         sorted_by_sharpe = sorted(
-            successful_results, 
-            key=lambda x: x.sharpe_ratio, 
+            successful_results,
+            key=lambda x: (x.sharpe_ratio is not None, x.sharpe_ratio if x.sharpe_ratio is not None else float("-inf")),
             reverse=True
         )
         
@@ -618,10 +625,13 @@ class ReportGenerator:
         print("REPORT GENERATOR - CREANDO REPORTE FINAL")
         print("="*70 + "\n")
         
-        # Ordenar resultados por Sharpe
+        # Ordenar resultados por Sharpe (A04-08: None-safe, undefined ranks last).
         sorted_results = sorted(
             self.evaluation_results,
-            key=lambda x: x.sharpe_ratio if x.status == "success" else 0,
+            key=lambda x: (
+                x.status == "success" and x.sharpe_ratio is not None,
+                x.sharpe_ratio if (x.status == "success" and x.sharpe_ratio is not None) else float("-inf"),
+            ),
             reverse=True
         )
         
@@ -653,7 +663,10 @@ class ReportGenerator:
             "portfolio_construction": self.merged_portfolio,
             
             "summary_statistics": {
-                "best_sharpe": max((r.sharpe_ratio for r in sorted_results if r.status == "success"), default=0),
+                # A04-08: exclude None Sharpe values from the max; report None if all undefined.
+                "best_sharpe": (lambda vals: max(vals) if vals else None)(
+                    [r.sharpe_ratio for r in sorted_results
+                     if r.status == "success" and r.sharpe_ratio is not None]),
                 "worst_drawdown": min((r.max_drawdown_pct for r in sorted_results if r.status == "success"), default=0),
                 "median_return": np.median([r.total_return_pct for r in sorted_results if r.status == "success"]),
             }

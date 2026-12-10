@@ -350,33 +350,36 @@ def run_phase3_analysis(df):
 
 
 def evaluate_advanced_strategies(df, phase3_results):
-    """Evaluate the advanced strategies CAUSALLY with net-of-cost metrics."""
-    
+    """Evaluate the advanced strategies using the SHARED causal engine (audit 004 A04-16).
+
+    Delegates to `week1_macd_refinement.CausalBacktester` for one execution clock,
+    fill model and cost accounting across Week 1 / Phase 2 / Phase 3. Fixes A04-03
+    (no gap capture before entry) and A04-04 (costs only on executed notional).
+    """
+    from week1_macd_refinement import CausalBacktester, compute_metrics as _engine_metrics
+
     print("\n" + "="*80)
-    print("EVALUATING ADVANCED STRATEGIES (CAUSAL)")
+    print("EVALUATING ADVANCED STRATEGIES (SHARED CAUSAL ENGINE)")
     print("="*80 + "\n")
 
-    daily_returns = df['Close'].pct_change().fillna(0.0)
     results = []
 
     for name, targets in [
         ("Sentiment-Filtered Ensemble", phase3_results['sentiment_positions']),
         ("RL-Based Position Sizing", phase3_results['rl_positions']),
     ]:
-        # CAUSAL: target decided at close t earns the return of day t+1 only.
-        positions_exec = pd.Series(targets, index=df.index).shift(1, fill_value=0.0)
-        gross_ret = daily_returns * positions_exec
+        # Round continuous RL positions to {-1, 0, +1} direction for the engine.
+        tgt = pd.Series(targets, index=df.index)
+        direction = pd.Series(0, index=df.index, dtype=int)
+        direction[tgt > 0.5] = 1
+        direction[tgt < -0.5] = -1
 
-        # Turnover-based costs (entry + liquidation legs counted; reversals pay 2).
-        targets_s = pd.Series(targets, index=df.index)
-        turnover = targets_s.diff().abs()
-        if len(turnover) > 0:
-            turnover.iloc[0] = abs(targets_s.iloc[0])
-            turnover.iloc[-1] += abs(targets_s.iloc[-1])
-        costs = (turnover * COST_BPS / 1e4).fillna(0.0)
+        bt = CausalBacktester(df, cost_bps=COST_BPS, slippage_bps=0.0,
+                              initial_capital=10_000.0, stop_mode="none")
+        result = bt.run(direction, warmup=0)
 
-        # Volatility and Sharpe from NET returns (audit step 9).
-        net_ret = gross_ret - costs
+        equity = result.equity_curve()
+        net_ret = equity.pct_change().fillna(0.0) if len(equity) >= 2 else pd.Series(0.0, index=df.index)
 
         cum_return_net = float((1 + net_ret).prod() - 1)
         cum_series = (1 + net_ret).cumprod()
@@ -384,20 +387,20 @@ def evaluate_advanced_strategies(df, phase3_results):
         drawdown = (cum_series - running_max) / running_max
         max_dd = abs(float(drawdown.min()))
 
-        metrics = compute_metrics(net_ret, COST_BPS)  # dual sharpe keys, None-safe
+        metrics = _engine_metrics(equity, 10_000.0)
 
         results.append({
             "strategy_name": name,
             "total_return_pct": cum_return_net * 100,
             "max_drawdown_pct": max_dd * 100,
-            "sharpe_ratio": metrics["sharpe_ratio"],   # new key contract
-            "sharpe": metrics["sharpe"],               # legacy alias (same value)
+            "sharpe_ratio": metrics.get("sharpe_ratio"),   # new key contract
+            "sharpe": metrics.get("sharpe_ratio"),          # legacy alias (same value)
             "return_dd_ratio": ((cum_return_net * 100) / (max_dd * 100) if max_dd > 0 else None),
         })
 
         print(f"✅ {name}")
         sharpe_str = (f"{metrics['sharpe_ratio']:.3f}"
-                      if metrics["sharpe_ratio"] is not None else "N/A")
+                      if metrics.get("sharpe_ratio") is not None else "N/A")
         print(f"   Return (net): {results[-1]['total_return_pct']:>7.2f}%")
         print(f"   MaxDD:      {results[-1]['max_drawdown_pct']:>6.2f}%")
         print(f"   Sharpe(net):{sharpe_str:>8}")

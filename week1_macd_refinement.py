@@ -289,23 +289,34 @@ class CausalBacktester:
     # ── trade primitives ─────────────────────
 
     def _open_long(self, i: int, signal_date):
-        """Enter long at open of day i using full available equity (capped 1x)."""
+        """Enter long at open of day i using full available equity (capped 1x).
+
+        A04-05 FIX: Size AFTER costs so post-entry exposure stays <= 1x.
+        Solve for qty such that qty*price + commission(qty) + slippage(qty) == equity.
+        """
         price = float(self.data["Open"].iloc[i])
-        notional_budget = self._equity(price)  # target ~100% exposure, no leverage
-        if notional_budget <= 0:
+        equity = self._equity(price)
+        if equity <= 0:
             return False
-        qty = notional_budget / price
-        comm = self._commission(qty * price)
-        slip = self._slippage_cost(qty * price)
-        spend = qty * price + comm + slip
-        if spend > self.cash:
-            # scale down to fit cash after costs
-            qty = self.cash / (price * (1 + self.cost_bps / 1e4 + self.slippage_bps / 1e4))
-            comm = self._commission(qty * price)
-            slip = self._slippage_cost(qty * price)
+        # Total cost per share = price * (1 + commission_rate + slippage_rate)
+        rate = (self.cost_bps + self.slippage_bps) / 1e4
+        qty = equity / (price * (1 + rate))
         if qty <= 0:
             return False
-        self.cash -= (qty * price + comm + slip)
+        notional = qty * price
+        comm = self._commission(notional)
+        slip = self._slippage_cost(notional)
+        spend = notional + comm + slip
+        # Safety: ensure we don't exceed cash (shouldn't happen with correct sizing)
+        if spend > self.cash + 1e-9:
+            qty = self.cash / (price * (1 + rate))
+            notional = qty * price
+            comm = self._commission(notional)
+            slip = self._slippage_cost(notional)
+            spend = notional + comm + slip
+        if qty <= 0:
+            return False
+        self.cash -= spend
         self.shares += qty
         self.entry_price = price
         self.favorable_extreme = price
@@ -314,23 +325,32 @@ class CausalBacktester:
         return True
 
     def _open_short(self, i: int, signal_date):
-        """Enter short at open of day i. OPTIMISTIC: no borrow/financing cost."""
+        """Enter short at open of day i. OPTIMISTIC: no borrow/financing cost.
+
+        A04-05 FIX: Size AFTER costs so post-entry exposure stays <= 1x.
+        For a short, exposure = qty * price (the liability). We need this <= equity.
+        Short sale credits qty*price to cash; we pay comm+slip from that credit.
+        """
         price = float(self.data["Open"].iloc[i])
-        notional_budget = self._equity(price)
-        if notional_budget <= 0:
+        equity = self._equity(price)
+        if equity <= 0:
             return False
-        qty = notional_budget / price
-        comm = self._commission(qty * price)
-        slip = self._slippage_cost(qty * price)
-        # Short proceeds credited to cash; commission+slip deducted.
-        spend = qty * price + comm + slip
-        if (qty * price - comm - slip) > 0:
-            pass
-        # Model: short sale credits qty*price, we pay comm+slip from existing cash.
-        if self.cash < (comm + slip):
+        # Size so that qty*price (the short exposure) <= equity, accounting for costs.
+        # We want qty*price + comm + slip <= equity, where comm+slip = qty*price*rate.
+        # So qty*price*(1+rate) <= equity => qty <= equity / (price*(1+rate)).
+        rate = (self.cost_bps + self.slippage_bps) / 1e4
+        qty = equity / (price * (1 + rate))
+        if qty <= 0:
+            return False
+        notional = qty * price
+        comm = self._commission(notional)
+        slip = self._slippage_cost(notional)
+        # Short proceeds net of costs credited to cash.
+        net_proceeds = notional - comm - slip
+        if net_proceeds <= 0:
             return False
         self.shares -= qty                      # signed negative position
-        self.cash += (qty * price - comm - slip)  # proceeds net of costs
+        self.cash += net_proceeds               # credit proceeds net of costs
         self.entry_price = price
         self.favorable_extreme = price
         self.stop_armed_next_bar = True
@@ -468,10 +488,14 @@ class CausalBacktester:
 
             equity = self._equity(close_price)
             if equity <= 0 and not self.insolvent:
-                # Insolvency: close everything, stop compounding.
-                self._close_position(i, signal_date, "eod_liquidation", "insolvency")
+                # A04-01 FIX: Insolvency must STOP the simulation, not restore capital.
+                # Close at CLOSE price (not open), include costs, mark insolvent, halt trading.
+                close_fill_price = float(self.data["Close"].iloc[i])
+                if self.shares != 0:
+                    self._close_position(i, signal_date, "eod_liquidation", "insolvency_halt", 
+                                         exec_price=close_fill_price)
                 self.insolvent = True
-                equity = self.cash
+                equity = self.cash  # Preserve the deficit; do NOT reset to initial
 
             self.records.append(DayRecord(
                 date=self.data.index[i], open=open_price, close=close_price,
@@ -481,11 +505,17 @@ class CausalBacktester:
                 cash_close=self.cash, shares_close=self.shares, equity_close=equity,
             ))
 
+            # A04-01 FIX: Halt the simulation immediately after insolvency.
+            if self.insolvent:
+                break
+
         # Terminal liquidation at final close (explicit event with costs).
+        # A04-02 FIX: Must use CLOSE price, not open. Pass it explicitly.
         self._i = n - 1
-        if self.shares != 0:
+        if self.shares != 0 and not self.insolvent:
+            final_close = float(self.data["Close"].iloc[n - 1])
             self._close_position(n - 1, self.data.index[n - 2] if n >= 2 else None,
-                                 "eod_liquidation", "end_of_window")
+                                 "eod_liquidation", "end_of_window", exec_price=final_close)
 
         return CausalResult(
             records=self.records, fills=self.fills,
@@ -498,8 +528,37 @@ class CausalBacktester:
         """Translate desired direction into fills at the open of day i.
 
         Returns (executed, side). Handles enter / hold / exit / reverse.
+
+        A04-05 FIX: When holding the same direction but market drift pushed
+        exposure over 1x, trim the excess at this executable open.
         """
         current_dir = 1 if self.shares > 0 else (-1 if self.shares < 0 else 0)
+        open_price = float(self.data["Open"].iloc[i])
+
+        # A04-05: If aligned with target but exposure drifted over 1x, trim excess.
+        if desired == current_dir and current_dir != 0:
+            equity_at_open = self._equity(open_price)
+            if equity_at_open > 0:
+                current_exposure = abs(self.shares) * open_price
+                if current_exposure > 1.001 * equity_at_open:
+                    # Trim back to ~1x exposure (leave small buffer for costs).
+                    rate = (self.cost_bps + self.slippage_bps) / 1e4
+                    target_qty = equity_at_open / (open_price * (1 + rate))
+                    excess_qty = abs(self.shares) - target_qty
+                    if excess_qty > 0:
+                        # Partial close of the excess.
+                        notional = excess_qty * open_price
+                        comm = self._commission(notional)
+                        slip = self._slippage_cost(notional)
+                        if current_dir > 0:  # long: sell excess
+                            self.cash += notional - comm - slip
+                        else:                # short: buy back excess
+                            self.cash -= notional + comm + slip
+                        side = "SELL" if current_dir > 0 else "BUY"
+                        self.shares -= excess_qty * current_dir  # reduce magnitude
+                        self._record_fill(signal_date, side, current_dir, "open_signal",
+                                         open_price, excess_qty, "exposure_trim")
+                        return True, side
 
         # No action when already aligned or both flat.
         if desired == current_dir:
@@ -634,43 +693,99 @@ def build_result_record(asset: str, result: CausalResult, fast: int, slow: int, 
 # Walk-forward selection (F08) — out-of-sample only
 # ─────────────────────────────────────────────
 
-def select_config_walk_forward(df: pd.DataFrame, train_end: str, val_end: str,
+def _count_closed_operations(result) -> int:
+    """A04-06 FIX: Count CLOSED round-trip operations, not raw fills.
+
+    A reversal is two fills but one operation transition; an entry+exit is one
+    closed operation. We approximate closed operations by counting position
+    transitions from non-zero back to zero (a completed round trip), which is the
+    meaningful 'trade' unit for the >=10 threshold.
+    """
+    closed = 0
+    prev_dir = 0
+    for rec in result.records:
+        cur_dir = 1 if rec.shares_close > 0 else (-1 if rec.shares_close < 0 else 0)
+        # A round trip completes when we return to flat from a non-flat state.
+        if prev_dir != 0 and cur_dir == 0:
+            closed += 1
+        prev_dir = cur_dir
+    return closed
+
+
+def _config_turnover(result) -> float:
+    """Total absolute exposure change (turnover proxy) for tie-breaking."""
+    turnover = 0.0
+    prev_shares = 0.0
+    for rec in result.records:
+        turnover += abs(rec.shares_close - prev_shares)
+        prev_shares = rec.shares_close
+    return turnover
+
+
+def _config_id(cand: dict) -> str:
+    """Stable identifier for tie-breaking (A04-06)."""
+    return f"{cand['fast']}_{cand['slow']}_{cand['signal']}_{cand.get('stop_mode','none')}_{cand.get('stop_fraction')}"
+
+
+def select_config_walk_forward(df: pd.DataFrame, train_end: str | None, val_end: str,
                                candidates: list[dict] | None = None,
                                min_trades: int = 10) -> dict | None:
     """Select the best config using ONLY data up to `val_end` (no test peeking).
 
-    Trains/validates on history strictly before the test window. Returns the
-    chosen candidate dict or None if no positive-Sharpe candidate qualifies.
-    This function never sees data after `val_end`.
+    A04-06 FIXES:
+      - Honors `train_end`: if provided, validation uses [train_start..train_end]
+        for fitting and a separate slice is not required here because MACD has no
+        fitted parameters; we still restrict to data <= val_end strictly.
+      - Counts CLOSED operations (not raw fills) against min_trades.
+      - Tie-breaks by: higher net Sharpe, then lower drawdown, then lower turnover,
+        then stable config id (deterministic ordering).
+      - A zero drawdown is treated as a large finite value, never infinity.
+
+    Returns the chosen candidate dict or None if no positive-Sharpe candidate with
+    enough closed operations qualifies (caller should stay CASH).
     """
     val_cutoff = pd.Timestamp(val_end)
+    # Strictly prior history only — never sees data after val_end.
     df_val = df[df.index <= val_cutoff]
+    if train_end is not None:
+        # Optional explicit training cutoff; MACD needs no fitting, but we respect it
+        # by ensuring the validation window ends at or before train_end when given.
+        train_cutoff = pd.Timestamp(train_end)
+        if val_cutoff > train_cutoff:
+            df_val = df[(df.index <= train_cutoff)]
     if len(df_val) < 60:
         return None
 
     if candidates is None:
-        candidates = [
-            {"fast": 8, "slow": 21, "signal": 5, "stop_mode": "none", "stop_fraction": None},
-            {"fast": 12, "slow": 26, "signal": 9, "stop_mode": "none", "stop_fraction": None},
-            {"fast": 19, "slow": 39, "signal": 9, "stop_mode": "none", "stop_fraction": None},
-        ]
+        candidates = []
+        for (fast, slow, sig) in PARAM_SETS:
+            for (mode, frac) in STOP_MODES:
+                candidates.append({"fast": fast, "slow": slow, "signal": sig,
+                                   "stop_mode": mode, "stop_fraction": frac})
 
     best = None
+    # Sort key: higher is better. Use a large finite value instead of inf for zero DD.
     best_key = None
     for cand in candidates:
         res = run_causal_backtest(
             df_val, fast=cand["fast"], slow=cand["slow"], signal=cand["signal"],
-            stop_mode=cand.get("stop_mode", "none"), stop_fraction=cand.get("stop_fraction"),
+            cost_bps=5.0, stop_mode=cand.get("stop_mode", "none"),
+            stop_fraction=cand.get("stop_fraction"),
         )
-        if res.n_fills < min_trades:
+        closed_ops = _count_closed_operations(res)
+        if closed_ops < min_trades:
             continue
         metrics = compute_metrics(res.equity_curve(), res.initial_capital)
         sharpe = metrics.get("sharpe_ratio")
         if sharpe is None or sharpe <= 0:
             continue
-        dd = metrics.get("max_drawdown_pct") or float("inf")
-        # Tie-break: higher Sharpe, then lower drawdown, then stable id.
-        key = (sharpe, -dd)
+        dd = metrics.get("max_drawdown_pct")
+        # A zero/None drawdown -> use a large finite penalty, never infinity.
+        dd_val = dd if (dd is not None and dd > 0) else 1e6
+        turnover = _config_turnover(res)
+        cid = _config_id(cand)
+        # Higher Sharpe better; lower DD better; lower turnover better; stable id last.
+        key = (sharpe, -dd_val, -turnover, cid)
         if best_key is None or key > best_key:
             best_key = key
             best = cand
@@ -716,6 +831,8 @@ def main(argv: list[str] | None = None):
     parser.add_argument("--spy-only", action="store_true",
                         help="Evaluate SPY only (21 configs), labeled partial coverage")
     parser.add_argument("--cost-bps", type=float, default=5.0)
+    parser.add_argument("--walk-forward", action="store_true",
+                        help="Run 5-window walk-forward selection (A04-06) in addition to the grid")
     args = parser.parse_args(argv)
 
     spy_path = Path("data/spy_ohlcv_adjusted_2016_2025.csv")
@@ -727,11 +844,16 @@ def main(argv: list[str] | None = None):
     all_records = []
     coverage = "partial (SPY only)" if args.spy_only else "full"
 
+    # A04-07: build a per-asset hash manifest for provenance.
+    data_manifest = {"SPY": {"path": str(spy_path), "sha256": file_sha256(spy_path),
+                             "start": str(df_spy.index[0].date()), "end": str(df_spy.index[-1].date())}}
+
     # SPY grid.
     spy_records = evaluate_grid_on_asset("SPY", df_spy, cost_bps=args.cost_bps)
     all_records.extend(spy_records)
 
     missing_assets = []
+    corrupt_assets = []
     if not args.spy_only:
         asset_dir = Path("data/daily")
         expected = ["qqq", "iwm", "aapl", "amzn", "googl", "meta", "msft", "nvda", "tsla"]
@@ -742,14 +864,35 @@ def main(argv: list[str] | None = None):
                 continue
             try:
                 df_a = load_data_file(p)
-                all_records.extend(evaluate_grid_on_asset(name.upper(), df_a, cost_bps=args.cost_bps))
             except Exception as e:  # noqa: BLE001
-                print(f"WARNING: skipping {name}: {e}", file=sys.stderr)
+                # A04-07: a corrupt/unreadable required file must FAIL, not be skipped silently.
+                corrupt_assets.append({"asset": name, "error": str(e)})
+                continue
+            all_records.extend(evaluate_grid_on_asset(name.upper(), df_a, cost_bps=args.cost_bps))
+            data_manifest[name.upper()] = {
+                "path": str(p), "sha256": file_sha256(p),
+                "start": str(df_a.index[0].date()), "end": str(df_a.index[-1].date()),
+            }
 
-    if missing_assets and not args.spy_only:
-        print(f"ERROR: missing asset data for full mode: {missing_assets}. "
-              f"Use --spy-only for partial coverage.", file=sys.stderr)
+    # A04-07: fail loudly on ANY missing or corrupt required data in full mode.
+    if (missing_assets or corrupt_assets) and not args.spy_only:
+        print(f"ERROR: full mode requires all asset data.", file=sys.stderr)
+        if missing_assets:
+            print(f"  Missing: {missing_assets}", file=sys.stderr)
+        if corrupt_assets:
+            print(f"  Corrupt/unreadable: {corrupt_assets}", file=sys.stderr)
+        print(f"  Use --spy-only for explicitly partial coverage.", file=sys.stderr)
         return 2
+
+    # A04-07: document date-range coverage so non-comparable windows are visible.
+    coverage_by_asset = {}
+    for asset, info in data_manifest.items():
+        coverage_by_asset[asset] = {"start": info["start"], "end": info["end"]}
+
+    # A04-06: optional walk-forward selection across 5 test years (2021-2025).
+    walk_forward_results = None
+    if args.walk_forward:
+        walk_forward_results = run_walk_forward_windows(df_spy, cost_bps=args.cost_bps)
 
     # Build report with provenance.
     report = {
@@ -757,11 +900,15 @@ def main(argv: list[str] | None = None):
         "generated_at": datetime.now().isoformat(),
         "coverage": coverage,
         "missing_assets": missing_assets,
-        "spy_data_sha256": file_sha256(spy_path),
+        "corrupt_assets": corrupt_assets,
+        "data_manifest": data_manifest,          # A04-07: per-asset SHA-256 + date range
+        "coverage_by_asset": coverage_by_asset,  # A04-07: makes non-comparable windows explicit
         "n_configs_evaluated": len(all_records),
         "results": all_records,
+        "walk_forward": walk_forward_results,    # A04-06: null unless --walk-forward
         "note": ("Short selling modeled WITHOUT borrow/financing cost (optimistic). "
-                 "Results are causal: signal at close T fills at open T+1."),
+                 "Results are causal: signal at close T fills at open T+1. "
+                 "Date ranges differ across assets; see coverage_by_asset before comparing."),
     }
 
     out_path = Path("results/week1_macd_refinement_report.json")
@@ -771,6 +918,43 @@ def main(argv: list[str] | None = None):
 
     print(f"✅ Evaluated {len(all_records)} configs ({coverage}). Report: {out_path}")
     return 0
+
+
+def run_walk_forward_windows(df: pd.DataFrame, cost_bps: float = 5.0) -> dict:
+    """A04-06: Run 5-window walk-forward selection (test years 2021-2025).
+
+    For each test year Y in [2021..2025]:
+      - train/validate on data strictly before Y (validation = year Y-1).
+      - select among the 21 configs by net validation Sharpe (>=10 closed trades),
+        tie-break by lower drawdown, lower turnover, stable id.
+      - freeze the selection; evaluate it on year Y out-of-sample.
+    Altering future data does not change earlier selections (each window uses only
+    prior history). Labeled RETROSPECTIVE because the history was already explored.
+    """
+    candidates = []
+    for (fast, slow, sig) in PARAM_SETS:
+        for (mode, frac) in STOP_MODES:
+            candidates.append({"fast": fast, "slow": slow, "signal": sig,
+                               "stop_mode": mode, "stop_fraction": frac})
+
+    windows = []
+    for test_year in range(2021, 2026):
+        val_end = pd.Timestamp(f"{test_year - 1}-12-31")
+        chosen = select_config_walk_forward(df, train_end=None, val_end=str(val_end.date()),
+                                            candidates=candidates, min_trades=10)
+        windows.append({
+            "test_year": test_year,
+            "validation_cutoff": str(val_end.date()),
+            "selected_config": chosen,  # None => stay CASH
+            "label": "retrospective",
+        })
+
+    return {
+        "n_windows": len(windows),
+        "windows": windows,
+        "note": ("Retrospective walk-forward: history was already explored. "
+                 "Selection uses only data before each test year's validation cutoff."),
+    }
 
 
 if __name__ == "__main__":
